@@ -3,330 +3,422 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CoinDCX 4:30 High Screener</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>4:30 AM Daily High Screener</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;padding:18px;background:#0b1220;color:#e5e7eb;font-family:Arial}
-.container{max-width:1100px;margin:auto}
-h1{color:#38bdf8}
-.sub{color:#94a3b8;font-size:13px;line-height:1.8}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
-.stat{background:#172337;padding:15px;border-radius:9px;flex:1;min-width:110px}
-.stat strong{display:block;color:#38bdf8;font-size:23px;margin-top:8px}
-button{background:#0284c7;color:white;border:0;padding:13px 22px;border-radius:8px;font-weight:bold}
-button:disabled{opacity:.5}
-.status{margin:18px 0;color:#fbbf24;font-size:13px}
-.tablewrap{overflow-x:auto;background:#172337;border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:720px}
-th,td{padding:12px;border-bottom:1px solid #26364d;text-align:left;font-size:13px}
-th{color:#38bdf8}
-.green{color:#4ade80;font-weight:bold}
-.error{color:#fb7185}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 18px;
+  background: #0b1220;
+  color: #e5e7eb;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+h1 { color: #38bdf8; }
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+
+.stat {
+  background: #172337;
+  padding: 16px;
+  border-radius: 10px;
+  flex: 1;
+  min-width: 120px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  color: #38bdf8;
+  margin-top: 8px;
+}
+
+button {
+  background: #0284c7;
+  color: white;
+  border: 0;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.status {
+  margin: 16px 0;
+  color: #fbbf24;
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  background: #172337;
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+th, td {
+  padding: 13px;
+  border-bottom: 1px solid #26364d;
+  text-align: left;
+  font-size: 13px;
+}
+
+th { color: #38bdf8; }
+
+.green {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: #94a3b8;
+}
 </style>
 </head>
+
 <body>
 <div class="container">
 
-<h1>CoinDCX 4:30 AM High Screener</h1>
+<h1>4:30 AM Daily High Screener</h1>
 
-<p class="sub">
-Exchange: CoinDCX Futures (USDT)<br>
+<p class="subtitle">
+Market: Binance USDT-M Futures<br>
 Timeframe: 1 Hour<br>
-Reference: 4:30 AM – 5:30 AM IST<br>
-Trading Day: 4:30 AM to Next Day 4:30 AM<br>
-Minimum Movement: 7%<br>
-Lookback: Last 3 Completed Trading Days
+Trading Day: 4:30 AM IST to Next Day 4:30 AM IST<br>
+Reference Candle: 4:30 AM – 5:30 AM IST<br>
+Minimum Daily Movement: 7%<br>
+Lookback: Last 15 Completed Trading Days
 </p>
 
 <div class="stats">
-<div class="stat">Total Pairs<strong id="total">0</strong></div>
-<div class="stat">Scanned<strong id="scanned">0</strong></div>
-<div class="stat">Matches<strong id="matches">0</strong></div>
-<div class="stat">Errors<strong id="errors">0</strong></div>
+  <div class="stat">
+    Total Coins
+    <strong id="total">0</strong>
+  </div>
+  <div class="stat">
+    Scanned
+    <strong id="scanned">0</strong>
+  </div>
+  <div class="stat">
+    Matches
+    <strong id="matches">0</strong>
+  </div>
 </div>
 
 <button id="scanBtn" onclick="startScan()">START SCAN</button>
 
 <div class="status" id="status">Ready to scan.</div>
 
-<div class="tablewrap">
+<div class="table-wrap">
 <table>
 <thead>
 <tr>
 <th>Coin</th>
 <th>Trading Day</th>
-<th>4:30 High</th>
+<th>4:30 Candle High</th>
 <th>Day Low</th>
 <th>Day High</th>
 <th>Movement</th>
 </tr>
 </thead>
+
 <tbody id="results">
-<tr><td colspan="6" style="text-align:center">Click START SCAN</td></tr>
+<tr>
+<td colspan="6" class="empty">Click START SCAN</td>
+</tr>
 </tbody>
 </table>
 </div>
+
 </div>
 
 <script>
-const BASE = "https://public.coindcx.com";
-const ACTIVE =
-"https://api.coindcx.com/exchange/v1/derivatives/futures/data/active_instruments";
+const API = "https://fapi.binance.com";
 
-const DAYS = 3;
-const MIN_MOVE = 7;
+const LOOKBACK_DAYS = 15;
+const MIN_MOVEMENT = 7;
 const CONCURRENCY = 4;
-const DELAY = 300;
+const REQUEST_DELAY = 200;
 
-const HOUR = 3600000;
-const DAY = 86400000;
-const IST_OFFSET = 330 * 60000;
+let running = false;
 
-// Most recent 4:30 AM IST boundary
-function latestBoundary(now) {
-  return Math.floor((now + HOUR) / DAY) * DAY - HOUR;
-}
+const sleep = ms =>
+  new Promise(resolve => setTimeout(resolve, ms));
 
-function dayLabel(ms) {
-  return new Date(ms + IST_OFFSET)
-    .toISOString().slice(0,10);
-}
-
-function setText(id,value) {
-  document.getElementById(id).textContent = value;
-}
-
-async function getJSON(url) {
+async function fetchJSON(url) {
   const response = await fetch(url);
 
   if (!response.ok) {
-    throw new Error("HTTP " + response.status);
+    throw new Error("API Error: " + response.status);
   }
 
   return response.json();
 }
 
-// Fetch active CoinDCX USDT Futures pairs
-async function getPairs() {
-  const url = ACTIVE + "?margin_currency_short_name%5B%5D=USDT";
-  const data = await getJSON(url);
-
-  if (!Array.isArray(data)) {
-    throw new Error("Invalid active instruments response");
-  }
-
-  return data;
-}
-
-// Fetch actual CoinDCX Futures 1H candles
-async function getCandles(pair, from, to) {
-
-  const url = new URL(BASE + "/market_data/candlesticks");
-
-  url.searchParams.set("pair", pair);
-  url.searchParams.set("from", Math.floor(from / 1000));
-  url.searchParams.set("to", Math.floor(to / 1000));
-  url.searchParams.set("resolution", "60");
-  url.searchParams.set("pcode", "f");
-
-  const response = await getJSON(url.toString());
-
-  if (response.s !== "ok" || !Array.isArray(response.data)) {
-    throw new Error("Invalid candle response");
-  }
-
-  return response.data.map(c => ({
-    time: Number(c.time) < 1e12
-      ? Number(c.time) * 1000
-      : Number(c.time),
-    high: Number(c.high),
-    low: Number(c.low),
-    open: Number(c.open),
-    close: Number(c.close)
-  })).filter(c =>
-    Number.isFinite(c.time) &&
-    Number.isFinite(c.high) &&
-    Number.isFinite(c.low) &&
-    c.high > 0 && c.low > 0
+// Get all USDT perpetual futures
+async function getSymbols() {
+  const data = await fetchJSON(
+    API + "/fapi/v1/exchangeInfo"
   );
+
+  return data.symbols
+    .filter(s =>
+      s.quoteAsset === "USDT" &&
+      s.contractType === "PERPETUAL" &&
+      s.status === "TRADING"
+    )
+    .map(s => s.symbol);
 }
 
-// Assign candle to trading day beginning at 4:30 AM IST
-function sessionStart(candleTime) {
-  return Math.floor((candleTime + HOUR) / DAY) * DAY - HOUR;
+// Get 1H candles aligned to IST half-hour boundaries
+async function getCandles(symbol) {
+
+  const url =
+    API + "/fapi/v1/klines?" +
+    "symbol=" + symbol +
+    "&interval=1h" +
+    "&limit=400" +
+    "&timeZone=%2B05%3A30";
+
+  return fetchJSON(url);
 }
 
-// Check all 3 completed trading days
-function checkStrategy(pair, candles, boundary) {
+// Group candles into trading days:
+// 4:30 AM IST to next day 4:30 AM IST
+function groupTradingDays(candles, now) {
 
   const groups = {};
 
   candles.forEach(c => {
 
-    // Ignore candles outside the completed scan window
-    if (c.time >= boundary) return;
-    if (c.time < boundary - DAYS * DAY) return;
+    const openTime = Number(c[0]);
+    const closeTime = Number(c[6]);
 
-    const start = sessionStart(c.time);
+    // Ignore currently forming candles
+    if (closeTime >= now) return;
 
-    if (!groups[start]) groups[start] = [];
+    // IST = UTC + 5 hours 30 minutes
+    // Shift back 4 hours 30 minutes to find trading-day key
+    const shiftedTime =
+      openTime + (60 * 60 * 1000);
 
-    groups[start].push(c);
+    const dayKey =
+      new Date(shiftedTime)
+        .toISOString()
+        .slice(0, 10);
+
+    if (!groups[dayKey]) {
+      groups[dayKey] = [];
+    }
+
+    groups[dayKey].push(c);
   });
+
+  return groups;
+}
+
+// Check strategy conditions
+function checkStrategy(symbol, candles, now) {
+
+  const groups = groupTradingDays(candles, now);
+
+  const days = Object.keys(groups).sort().reverse();
 
   const matches = [];
 
-  for (let i = 1; i <= DAYS; i++) {
+  for (const day of days) {
 
-    const start = boundary - i * DAY;
-    const day = groups[start] || [];
+    const dayCandles = groups[day];
 
-    // Require exactly 24 unique hourly candles
-    const unique = new Map();
+    // A complete trading day must have exactly 24 candles
+    if (dayCandles.length !== 24) continue;
 
-    day.forEach(c => unique.set(c.time, c));
+    // Find 4:30 AM IST reference candle
+    const reference = dayCandles.find(c => {
 
-    const candles24 = Array.from(unique.values())
-      .sort((a,b) => a.time - b.time);
+      const istTime = Number(c[0]) +
+        (330 * 60 * 1000);
 
-    if (candles24.length !== 24) continue;
+      const date = new Date(istTime);
 
-    // Verify exact hourly continuity
-    let complete = true;
+      return date.getUTCHours() === 4 &&
+             date.getUTCMinutes() === 30;
+    });
 
-    for (let j = 0; j < 24; j++) {
-      if (candles24[j].time !== start + j * HOUR) {
-        complete = false;
-        break;
-      }
-    }
-
-    if (!complete) continue;
-
-    // First candle = 4:30 AM IST
-    const reference = candles24[0];
+    if (!reference) continue;
 
     const dayHigh = Math.max(
-      ...candles24.map(c => c.high)
+      ...dayCandles.map(c => Number(c[2]))
     );
 
     const dayLow = Math.min(
-      ...candles24.map(c => c.low)
+      ...dayCandles.map(c => Number(c[3]))
     );
 
-    // 4:30 candle must have the day's highest high
-    if (reference.high !== dayHigh) continue;
+    const referenceHigh = Number(reference[2]);
 
-    // Full day range percentage
+    // Condition 1:
+    // 4:30 candle high must be the highest of the day
+    if (referenceHigh < dayHigh) continue;
+
+    // Condition 2:
+    // Minimum daily movement 7%
     const movement =
       ((dayHigh - dayLow) / dayLow) * 100;
 
-    if (movement < MIN_MOVE) continue;
+    if (movement < MIN_MOVEMENT) continue;
 
     matches.push({
-      pair,
-      date: dayLabel(start),
-      refHigh: reference.high,
+      symbol,
+      day,
+      referenceHigh,
       dayHigh,
       dayLow,
       movement
     });
+
   }
 
-  return matches;
+  // Latest matching day first
+  return matches.length
+    ? matches[0]
+    : null;
 }
 
-async function scanPair(pair, boundary) {
+// Scan one coin
+async function scanCoin(symbol) {
 
-  const from = boundary - DAYS * DAY;
+  try {
 
-  const candles = await getCandles(pair, from, boundary);
+    const candles = await getCandles(symbol);
 
-  return checkStrategy(pair, candles, boundary);
+    return checkStrategy(
+      symbol,
+      candles,
+      Date.now()
+    );
+
+  } catch (error) {
+    return null;
+  }
 }
 
+// Main scanning function
 async function startScan() {
 
-  const button = document.getElementById("scanBtn");
+  if (running) return;
 
-  if (button.disabled) return;
+  running = true;
+
+  const button = document.getElementById("scanBtn");
 
   button.disabled = true;
   button.textContent = "SCANNING...";
 
   const tbody = document.getElementById("results");
+
   tbody.innerHTML = "";
 
-  ["total","scanned","matches","errors"].forEach(id =>
-    setText(id,0)
-  );
+  document.getElementById("total").textContent = "0";
+  document.getElementById("scanned").textContent = "0";
+  document.getElementById("matches").textContent = "0";
 
   try {
 
-    const boundary = latestBoundary(Date.now());
+    const symbols = await getSymbols();
 
-    const pairs = await getPairs();
+    document.getElementById("total").textContent =
+      symbols.length;
 
-    setText("total",pairs.length);
+    let scanned = 0;
+    let found = 0;
 
     const results = [];
 
-    let scanned = 0;
-    let errors = 0;
-    let next = 0;
+    let nextIndex = 0;
 
     async function worker() {
 
       while (true) {
 
-        const index = next++;
+        const index = nextIndex++;
 
-        if (index >= pairs.length) break;
+        if (index >= symbols.length) break;
 
-        const pair = pairs[index];
+        const symbol = symbols[index];
 
-        try {
-
-          const matches = await scanPair(pair,boundary);
-
-          matches.forEach(m => results.push(m));
-
-        } catch (e) {
-          errors++;
-        }
+        const result = await scanCoin(symbol);
 
         scanned++;
 
-        setText("scanned",scanned);
-        setText("matches",results.length);
-        setText("errors",errors);
+        if (result) {
+          results.push(result);
+          found++;
+        }
 
-        setText(
-          "status",
-          "Scanning " + scanned + " / " + pairs.length
-        );
+        document.getElementById("scanned").textContent =
+          scanned;
 
-        await new Promise(resolve =>
-          setTimeout(resolve,DELAY)
-        );
+        document.getElementById("matches").textContent =
+          found;
+
+        document.getElementById("status").textContent =
+          "Scanning " + scanned + " / " + symbols.length;
+
+        await sleep(REQUEST_DELAY);
       }
     }
 
-    await Promise.all(
-      Array.from(
-        {length:Math.min(CONCURRENCY,pairs.length)},
-        () => worker()
-      )
+    const workers = [];
+
+    for (let i = 0; i < CONCURRENCY; i++) {
+      workers.push(worker());
+    }
+
+    await Promise.all(workers);
+
+    // Sort by highest daily movement
+    results.sort((a, b) =>
+      b.movement - a.movement
     );
 
-    results.sort((a,b) => b.movement-a.movement);
-
-    if (!results.length) {
+    if (results.length === 0) {
 
       tbody.innerHTML =
-        '<tr><td colspan="6" style="text-align:center">' +
-        'No matching coins found.</td></tr>';
+        '<tr><td colspan="6" class="empty">' +
+        'No coins found matching the strategy.' +
+        '</td></tr>';
 
     } else {
 
@@ -334,44 +426,54 @@ async function startScan() {
 
         const tr = document.createElement("tr");
 
-        [
-          r.pair,
-          r.date,
-          r.refHigh,
+        const values = [
+          r.symbol,
+          r.day,
+          r.referenceHigh,
           r.dayLow,
           r.dayHigh,
           r.movement.toFixed(2) + "%"
-        ].forEach((value,index) => {
+        ];
+
+        values.forEach((value, index) => {
 
           const td = document.createElement("td");
+
           td.textContent = value;
 
-          if (index === 5) td.className = "green";
+          if (index === 5) {
+            td.className = "green";
+          }
 
           tr.appendChild(td);
+
         });
 
         tbody.appendChild(tr);
+
       });
+
     }
 
-    setText(
-      "status",
-      "Scan completed. " + results.length +
-      " matches. API errors: " + errors
-    );
+    document.getElementById("status").textContent =
+      "Scan completed! " + found + " matching coins found.";
 
-  } catch(e) {
+  } catch (error) {
 
-    setText("status","ERROR: " + e.message);
-    tbody.innerHTML =
-      '<tr><td colspan="6" class="error">' +
-      e.message + '</td></tr>';
+    document.getElementById("status").textContent =
+      "Error: " + error.message;
+
+  } finally {
+
+    running = false;
+
+    button.disabled = false;
+    button.textContent = "START SCAN";
+
   }
 
-  button.disabled = false;
-  button.textContent = "START SCAN";
 }
 </script>
+
 </body>
 </html>
