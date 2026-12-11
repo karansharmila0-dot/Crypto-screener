@@ -1,1 +1,276 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Volume Screener</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#0b1120;color:#e5e7eb;font-family:Arial,sans-serif}
+.container{max-width:1100px;margin:auto}
+h1{font-size:25px;margin-bottom:6px}
+.sub{color:#94a3b8;font-size:13px;margin-bottom:20px}
+.panel{background:#151f32;border:1px solid #29364d;border-radius:12px;padding:15px;margin-bottom:15px}
+.stats{display:flex;gap:12px;flex-wrap:wrap}
+.stat{flex:1;min-width:120px;background:#202d43;padding:13px;border-radius:9px}
+.stat small{display:block;color:#94a3b8;margin-bottom:7px}
+.stat strong{font-size:21px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+input,button{padding:12px;border-radius:8px;border:1px solid #40516d;background:#0d1728;color:white;font-size:14px}
+input{flex:1;min-width:170px}
+button{background:#2563eb;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}
+.status{font-size:13px;color:#94a3b8;margin-top:12px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:570px}
+th,td{text-align:right;padding:13px 10px;border-bottom:1px solid #29364d;font-size:13px}
+th{color:#94a3b8;font-weight:600}
+th:first-child,td:first-child{text-align:left}
+.coin{font-weight:bold;color:#fff}
+.green{color:#4ade80;font-weight:bold}
+.empty{text-align:center;padding:30px;color:#94a3b8}
+.footer{color:#64748b;font-size:12px;margin-top:15px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>📊 Daily Volume Screener</h1>
+  <div class="sub">Binance USDT Perpetual Futures · 1 Day Timeframe</div>
+
+  <div class="panel">
+    <div class="stats">
+      <div class="stat"><small>Coins Scanned</small><strong id="scanned">0</strong></div>
+      <div class="stat"><small>Matching Coins</small><strong id="matches">0</strong></div>
+      <div class="stat"><small>Last Updated</small><strong id="updated" style="font-size:14px">--</strong></div>
+    </div>
+    <div class="controls">
+      <input id="search" type="text" placeholder="Search coin, e.g. BTCUSDT">
+      <button id="scanBtn" onclick="startScan()">Scan Now</button>
+    </div>
+    <div class="status" id="status">Ready to scan.</div>
+  </div>
+
+  <div class="panel">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Coin</th>
+            <th>Today's Volume</th>
+            <th>Previous 15 Days</th>
+            <th>Volume Ratio</th>
+          </tr>
+        </thead>
+        <tbody id="results">
+          <tr><td colspan="4" class="empty">Press Scan Now to begin.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer">
+    Condition: Today's live USDT volume ≥ combined USDT volume of the previous 15 completed daily candles.<br>
+    Current day's candle is not included in the previous 15-day calculation.
+    Data source: Binance Futures API.
+  </div>
+</div>
+
+<script>
+const API = "https://fapi.binance.com";
+const CONCURRENCY = 4;
+const REQUEST_DELAY = 200;
+const REFRESH_INTERVAL = 60000;
+
+let allResults = [];
+let isScanning = false;
+let nextRefresh = null;
+
+const $ = id => document.getElementById(id);
+
+function formatVolume(value) {
+  if (!Number.isFinite(value)) return "--";
+  if (value >= 1e9) return (value / 1e9).toFixed(2) + "B";
+  if (value >= 1e6) return (value / 1e6).toFixed(2) + "M";
+  if (value >= 1e3) return (value / 1e3).toFixed(2) + "K";
+  return value.toFixed(2);
+}
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function getJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("API error: " + response.status);
+  }
+  return response.json();
+}
+
+async function getSymbols() {
+  const data = await getJSON(API + "/fapi/v1/exchangeInfo");
+
+  return data.symbols
+    .filter(s =>
+      s.status === "TRADING" &&
+      s.contractType === "PERPETUAL" &&
+      s.quoteAsset === "USDT"
+    )
+    .map(s => s.symbol);
+}
+
+async function checkCoin(symbol) {
+  const url = API + "/fapi/v1/klines?symbol=" +
+    encodeURIComponent(symbol) + "&interval=1d&limit=16";
+
+  const candles = await getJSON(url);
+
+  if (!Array.isArray(candles) || candles.length < 16) {
+    return null;
+  }
+
+  // Binance returns candles from oldest to newest.
+  // Last candle = today's running daily candle.
+  const previous15 = candles.slice(-16, -1);
+  const today = candles[candles.length - 1];
+
+  // Kline index 7 = quote asset volume (USDT turnover).
+  const previousVolume = previous15.reduce(
+    (sum, candle) => sum + Number(candle[7]), 0
+  );
+
+  const todayVolume = Number(today[7]);
+
+  if (
+    !Number.isFinite(previousVolume) ||
+    !Number.isFinite(todayVolume) ||
+    previousVolume <= 0
+  ) {
+    return null;
+  }
+
+  if (todayVolume >= previousVolume) {
+    return {
+      symbol,
+      todayVolume,
+      previousVolume,
+      ratio: todayVolume / previousVolume
+    };
+  }
+
+  return null;
+}
+
+function renderResults() {
+  const query = $("search").value.trim().toUpperCase();
+
+  const filtered = allResults
+    .filter(item => item.symbol.includes(query))
+    .sort((a, b) => b.ratio - a.ratio);
+
+  $("matches").textContent = allResults.length;
+
+  if (!filtered.length) {
+    $("results").innerHTML =
+      '<tr><td colspan="4" class="empty">No matching coins found.</td></tr>';
+    return;
+  }
+
+  $("results").innerHTML = filtered.map(item => `
+    <tr>
+      <td class="coin">${item.symbol}</td>
+      <td class="green">${formatVolume(item.todayVolume)} USDT</td>
+      <td>${formatVolume(item.previousVolume)} USDT</td>
+      <td class="green">${item.ratio.toFixed(2)}x</td>
+    </tr>
+  `).join("");
+}
+
+async function startScan() {
+  if (isScanning) return;
+
+  isScanning = true;
+  $("scanBtn").disabled = true;
+  $("status").textContent = "Connecting to Binance Futures...";
+  $("results").innerHTML =
+    '<tr><td colspan="4" class="empty">Scanning coins. Please wait...</td></tr>';
+
+  allResults = [];
+  $("matches").textContent = "0";
+  $("scanned").textContent = "0";
+
+  try {
+    const symbols = await getSymbols();
+    let completed = 0;
+    let cursor = 0;
+    let errors = 0;
+
+    $("status").textContent =
+      "Scanning " + symbols.length + " USDT perpetual coins...";
+
+    async function worker() {
+      while (true) {
+        const index = cursor++;
+        if (index >= symbols.length) return;
+
+        const symbol = symbols[index];
+
+        try {
+          const result = await checkCoin(symbol);
+          if (result) allResults.push(result);
+        } catch (error) {
+          errors++;
+        }
+
+        completed++;
+        $("scanned").textContent = completed;
+
+        if (completed % 10 === 0 || completed === symbols.length) {
+          $("status").textContent =
+            "Scanning: " + completed + " / " + symbols.length +
+            " · Matches: " + allResults.length;
+          renderResults();
+        }
+
+        await sleep(REQUEST_DELAY);
+      }
+    }
+
+    const workers = [];
+    for (let i = 0; i < CONCURRENCY; i++) {
+      workers.push(worker());
+    }
+
+    await Promise.all(workers);
+
+    renderResults();
+    $("updated").textContent =
+      new Date().toLocaleTimeString();
+
+    $("status").textContent =
+      "Scan complete. " + completed + " coins checked · " +
+      allResults.length + " matches · " + errors + " skipped.";
+
+  } catch (error) {
+    $("status").textContent =
+      "Could not connect to Binance. Please try again. " + error.message;
+    $("results").innerHTML =
+      '<tr><td colspan="4" class="empty">Scan failed. Check your internet connection and try again.</td></tr>';
+  } finally {
+    isScanning = false;
+    $("scanBtn").disabled = false;
+
+    clearTimeout(nextRefresh);
+    nextRefresh = setTimeout(startScan, REFRESH_INTERVAL);
+  }
+}
+
+$("search").addEventListener("input", renderResults);
+
+// Start the first scan automatically.
+startScan();
+</script>
+</body>
+</html>
