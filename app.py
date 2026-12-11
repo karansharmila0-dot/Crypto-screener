@@ -3,183 +3,221 @@ import streamlit as st
 import pandas as pd
 import requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from streamlit_autorefresh import st_autorefresh
+
+# ---------------- SETTINGS ----------------
 
 BASE_URL = "https://fapi.binance.com"
+TIMEFRAME = "4h"
+MIN_GREEN = 6
+REFRESH_SECONDS = 60
+MAX_WORKERS = 10
 
 st.set_page_config(
-    page_title="Crypto Screener",
-    page_icon="📊",
+    page_title="4H Crypto Screener",
+    page_icon="🟢",
     layout="wide"
 )
 
-st.title("📊 BINANCE FUTURES SCREENER")
-st.caption("Custom Crypto Scanner | Live Public Market Data")
+# Automatic refresh every 60 seconds
+st_autorefresh(
+    interval=REFRESH_SECONDS * 1000,
+    key="crypto_refresh"
+)
 
-@st.cache_data(ttl=60)
+st.title("🟢 4H GREEN CANDLE SCREENER")
+st.caption("Binance USDT-M Perpetual Futures | 6+ Continuous Green Candles")
+
+# ---------------- GET SYMBOLS ----------------
+
+@st.cache_data(ttl=3600)
 def get_symbols():
-    url = f"{BASE_URL}/fapi/v1/exchangeInfo"
-    response = requests.get(url, timeout=15)
+    response = requests.get(
+        f"{BASE_URL}/fapi/v1/exchangeInfo",
+        timeout=20
+    )
     response.raise_for_status()
 
-    return [
-        s["symbol"]
-        for s in response.json()["symbols"]
-        if s["quoteAsset"] == "USDT"
-        and s["contractType"] == "PERPETUAL"
-        and s["status"] == "TRADING"
-    ]
+    symbols = []
 
-@st.cache_data(ttl=60)
-def get_tickers():
-    url = f"{BASE_URL}/fapi/v1/ticker/24hr"
-    response = requests.get(url, timeout=15)
-    response.raise_for_status()
-    return {x["symbol"]: x for x in response.json()}
+    for item in response.json()["symbols"]:
+        if (
+            item["quoteAsset"] == "USDT"
+            and item["contractType"] == "PERPETUAL"
+            and item["status"] == "TRADING"
+        ):
+            symbols.append(item["symbol"])
 
-def scan_coin(symbol, interval):
+    return symbols
+
+# ---------------- SCAN COIN ----------------
+
+def scan_coin(symbol):
+
     try:
-        url = f"{BASE_URL}/fapi/v1/klines"
-        params = {
-            "symbol": symbol,
-            "interval": interval,
-            "limit": 3
-        }
-        response = requests.get(url, params=params, timeout=12)
+        response = requests.get(
+            f"{BASE_URL}/fapi/v1/klines",
+            params={
+                "symbol": symbol,
+                "interval": TIMEFRAME,
+                "limit": 100
+            },
+            timeout=12
+        )
+
         response.raise_for_status()
         candles = response.json()
 
-        # Last candle may still be forming.
-        # Use the previous, fully closed candle.
-        candle = candles[-2]
+        if len(candles) < MIN_GREEN + 1:
+            return None
 
-        open_price = float(candle[1])
-        high = float(candle[2])
-        low = float(candle[3])
-        close = float(candle[4])
-        volume = float(candle[5])
+        # Last candle is currently forming.
+        closed_candles = candles[:-1]
+        live_candle = candles[-1]
 
-        candle_range = high - low
-        body = abs(close - open_price)
+        # Count all consecutive completed green candles
+        streak = 0
 
-        body_percent = (
-            body / candle_range * 100
-            if candle_range > 0 else 0
-        )
+        for candle in reversed(closed_candles):
 
-        direction = (
-            "BULLISH" if close > open_price
-            else "BEARISH" if close < open_price
-            else "DOJI"
-        )
+            open_price = float(candle[1])
+            close_price = float(candle[4])
+
+            if close_price > open_price:
+                streak += 1
+            else:
+                break
+
+        # Minimum six completed green candles
+        if streak < MIN_GREEN:
+            return None
+
+        # Monitor current running candle
+        live_open = float(live_candle[1])
+        live_price = float(live_candle[4])
+
+        # Remove immediately if running candle turns red
+        if live_price < live_open:
+            return None
+
+        if live_price > live_open:
+            live_status = "🟢 LIVE GREEN"
+        else:
+            live_status = "⏳ WAITING"
+
+        last_closed = closed_candles[-1]
 
         return {
             "Coin": symbol,
-            "Direction": direction,
-            "Open": open_price,
-            "High": high,
-            "Low": low,
-            "Close": close,
-            "Body %": round(body_percent, 2),
-            "Volume": volume,
+            "Completed Green Candles": streak,
+            "Current Candle": live_status,
+            "Live Open": live_open,
+            "Live Price": live_price,
+            "Last Closed Candle": pd.to_datetime(
+                last_closed[6],
+                unit="ms",
+                utc=True
+            )
         }
 
     except Exception:
         return None
 
-st.sidebar.header("Scanner Settings")
-
-interval = st.sidebar.selectbox(
-    "Timeframe",
-    ["1h", "15m", "30m", "4h", "1d"],
-    index=0
-)
-
-coin_limit = st.sidebar.selectbox(
-    "Coins to scan",
-    [20, 30, 50, 100],
-    index=1
-)
-
-if st.button("🔄 SCAN MARKET", type="primary"):
-    try:
-        with st.spinner("Connecting to Binance Futures..."):
-            symbols = get_symbols()
-            tickers = get_tickers()
-
-            # Initially scan the most active coins.
-            available = [
-                s for s in symbols if s in tickers
-            ]
-
-            available.sort(
-                key=lambda s: float(
-                    tickers[s].get("quoteVolume", 0)
-                ),
-                reverse=True
-            )
-
-            selected = available[:coin_limit]
-
-            results = []
-            progress = st.progress(0)
-
-            with ThreadPoolExecutor(max_workers=5) as pool:
-                futures = {
-                    pool.submit(scan_coin, symbol, interval): symbol
-                    for symbol in selected
-                }
-
-                for i, future in enumerate(as_completed(futures)):
-                    result = future.result()
-                    if result:
-                        result["24h Change %"] = round(
-                            float(tickers[result["Coin"]]["priceChangePercent"]),
-                            2
-                        )
-                        result["24h Quote Volume"] = round(
-                            float(tickers[result["Coin"]]["quoteVolume"]),
-                            2
-                        )
-                        results.append(result)
-
-                    progress.progress((i + 1) / len(selected))
-
-        if results:
-            df = pd.DataFrame(results)
-            df = df.sort_values("24h Quote Volume", ascending=False)
-
-            st.success(f"Successfully scanned {len(df)} coins!")
-
-            col1, col2, col3 = st.columns(3)
-            col1.metric("Eligible USDT Perpetuals", len(symbols))
-            col2.metric("Coins Scanned", len(df))
-            col3.metric("Timeframe", interval)
-
-            direction_filter = st.selectbox(
-                "Filter candle direction",
-                ["ALL", "BULLISH", "BEARISH", "DOJI"]
-            )
-
-            if direction_filter != "ALL":
-                df = df[df["Direction"] == direction_filter]
-
-            st.dataframe(
-                df,
-                use_container_width=True,
-                hide_index=True
-            )
-
-            st.caption(
-                "Candle values use the last fully closed candle. "
-                "This initial version scans the highest-volume coins."
-            )
-        else:
-            st.warning("No candle data received. Try again later.")
-
-    except Exception as e:
-        st.error(f"Connection error: {e}")
+# ---------------- DASHBOARD ----------------
 
 st.info(
-    "Next upgrade: Your custom candle-pattern conditions, "
-    "automatic signals and advanced filters."
-          )
+    "Rule: Minimum 6 completed consecutive green 4H candles. "
+    "The current forming candle is monitored live."
+)
+
+col1, col2 = st.columns(2)
+
+col1.metric("Timeframe", "4 Hours")
+col2.metric("Minimum Green Candles", "6")
+
+st.divider()
+
+# ---------------- AUTOMATIC SCANNING ----------------
+
+try:
+
+    with st.spinner("Scanning Binance Futures market..."):
+
+        symbols = get_symbols()
+        results = []
+
+        progress = st.progress(0)
+        status = st.empty()
+
+        with ThreadPoolExecutor(
+            max_workers=MAX_WORKERS
+        ) as executor:
+
+            futures = {
+                executor.submit(scan_coin, symbol): symbol
+                for symbol in symbols
+            }
+
+            total = len(futures)
+
+            for index, future in enumerate(as_completed(futures)):
+
+                result = future.result()
+
+                if result is not None:
+                    results.append(result)
+
+                progress.progress((index + 1) / total)
+
+                status.write(
+                    f"Scanning: {index + 1}/{total} coins"
+                )
+
+    st.divider()
+
+    if results:
+
+        df = pd.DataFrame(results)
+
+        df = df.sort_values(
+            "Completed Green Candles",
+            ascending=False
+        )
+
+        a, b, c = st.columns(3)
+
+        a.metric("Total Futures Coins", len(symbols))
+        b.metric("Matching Coins", len(df))
+        c.metric("Timeframe", "4H")
+
+        st.success(
+            f"{len(df)} coins match your strategy!"
+        )
+
+        st.dataframe(
+            df,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.download_button(
+            "📥 Download Scanner Results",
+            data=df.to_csv(index=False),
+            file_name="4h_crypto_signals.csv",
+            mime="text/csv"
+        )
+
+    else:
+
+        st.warning(
+            "Currently no coins match your strategy."
+        )
+
+    st.caption(
+        "Automatic refresh: Every 60 seconds | "
+        "Market data only | No trade execution"
+    )
+
+except Exception as error:
+
+    st.error(f"Scanner error: {error}")
