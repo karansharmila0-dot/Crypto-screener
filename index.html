@@ -1,1 +1,338 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4H Crypto Screener</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#e5e7eb;font-family:Arial,sans-serif}
+header{padding:22px 16px;background:#111c30;border-bottom:1px solid #26344c}
+h1{font-size:23px;margin:0 0 8px}
+.sub{color:#94a3b8;font-size:13px}
+main{padding:16px;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.card{background:#17243a;padding:15px;border-radius:10px}
+.card small{color:#94a3b8}
+.card strong{display:block;font-size:23px;margin-top:8px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+input,select,button{padding:12px;border-radius:8px;border:1px solid #334155;background:#17243a;color:white}
+input{flex:1;min-width:150px}
+button{background:#2563eb;border:0;cursor:pointer}
+.tablewrap{overflow-x:auto;background:#111c30;border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #26344c;font-size:13px}
+th{color:#94a3b8}
+.green{color:#4ade80;font-weight:bold}
+.wait{color:#facc15}
+.muted{color:#94a3b8}
+#status{padding:12px;background:#17243a;border-radius:8px;margin:12px 0;color:#cbd5e1;font-size:13px}
+footer{color:#64748b;font-size:12px;padding:20px 0}
+@media(max-width:500px){h1{font-size:19px}.cards{gap:7px}.card{padding:10px}.card strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+<h1>🟢 4H GREEN CANDLE SCREENER</h1>
+<div class="sub">Binance USDT-M Perpetual Futures · Minimum 6 consecutive green candles</div>
+</header>
+
+<main>
+<div id="status">Connecting to Binance Futures...</div>
+
+<div class="cards">
+<div class="card"><small>Eligible Coins</small><strong id="total">--</strong></div>
+<div class="card"><small>Matching Coins</small><strong id="matches">--</strong></div>
+<div class="card"><small>Timeframe</small><strong>4H</strong></div>
+</div>
+
+<div class="controls">
+<input id="search" placeholder="Search coin e.g. BTCUSDT">
+<select id="sort">
+<option value="desc">Most green candles first</option>
+<option value="asc">Least green candles first</option>
+</select>
+<button onclick="startScanner()">Rescan</button>
+</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Coin</th>
+<th>Green Candles</th>
+<th>Current Candle</th>
+<th>Live Price</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td colspan="4" class="muted">Waiting for scan...</td></tr>
+</tbody>
+</table>
+</div>
+
+<footer>
+Only closed candles count toward the minimum six. The current 4H candle is monitored live. A red live candle removes the coin; a doji is kept pending until it closes.
+</footer>
+</main>
+
+<script>
+const API = "https://fapi.binance.com";
+const WS = "wss://fstream.binance.com/stream?streams=";
+
+let histories = {};
+let matches = {};
+let symbols = [];
+let sockets = [];
+let scanRunning = false;
+
+const statusEl = document.getElementById("status");
+
+function setStatus(message){
+  statusEl.textContent = message;
+}
+
+function number(value){
+  return Number(value).toLocaleString("en-US",{
+    maximumFractionDigits:8
+  });
+}
+
+async function getJSON(url){
+  const response = await fetch(url);
+  if(!response.ok){
+    throw new Error("Binance API error: " + response.status);
+  }
+  return response.json();
+}
+
+function parseCandle(c){
+  return {
+    time:Number(c[0]),
+    open:Number(c[1]),
+    high:Number(c[2]),
+    low:Number(c[3]),
+    close:Number(c[4]),
+    closeTime:Number(c[6]),
+    closed:Number(c[6]) < Date.now()
+  };
+}
+
+function updateCoin(symbol){
+  const candles = histories[symbol] || [];
+
+  const closed = candles.filter(c => c.closed);
+  let streak = 0;
+
+  for(let i=closed.length-1;i>=0;i--){
+    if(closed[i].close > closed[i].open){
+      streak++;
+    }else{
+      break;
+    }
+  }
+
+  if(streak < 6){
+    delete matches[symbol];
+    return;
+  }
+
+  const current = candles.find(c => !c.closed);
+
+  if(current && current.close < current.open){
+    delete matches[symbol];
+    return;
+  }
+
+  let state = "WAITING";
+
+  if(current && current.close > current.open){
+    state = "LIVE GREEN";
+  }
+
+  matches[symbol] = {
+    symbol,
+    streak,
+    state,
+    price:current ? current.close : closed[closed.length-1].close
+  };
+}
+
+function handleKline(symbol,k){
+  if(!histories[symbol]) return;
+
+  const candle = {
+    time:Number(k.t),
+    open:Number(k.o),
+    high:Number(k.h),
+    low:Number(k.l),
+    close:Number(k.c),
+    closeTime:Number(k.T),
+    closed:Boolean(k.x)
+  };
+
+  const list = histories[symbol];
+  const index = list.findIndex(c => c.time === candle.time);
+
+  if(index >= 0){
+    list[index] = candle;
+  }else{
+    list.push(candle);
+  }
+
+  if(list.length > 12){
+    list.splice(0,list.length-12);
+  }
+
+  updateCoin(symbol);
+  render();
+}
+
+function connectWebSockets(){
+  sockets.forEach(s=>s.close());
+  sockets=[];
+
+  // Keep each combined stream URL manageable.
+  for(let i=0;i<symbols.length;i+=80){
+    const group=symbols.slice(i,i+80);
+    const streams=group.map(s=>s.toLowerCase()+"@kline_4h");
+    const socket=new WebSocket(WS+streams.join("/"));
+
+    socket.onopen=()=>{
+      setStatus("Live connection active · Monitoring "+symbols.length+" coins");
+    };
+
+    socket.onmessage=(event)=>{
+      try{
+        const msg=JSON.parse(event.data);
+        if(msg.data && msg.data.k){
+          handleKline(msg.data.s,msg.data.k);
+        }
+      }catch(e){}
+    };
+
+    socket.onerror=()=>{
+      setStatus("WebSocket connection issue. Trying to reconnect...");
+    };
+
+    socket.onclose=()=>{
+      setStatus("A live connection closed. Press Rescan to reconnect.");
+    };
+
+    sockets.push(socket);
+  }
+}
+
+function render(){
+  const query=document.getElementById("search").value.toUpperCase();
+  const sort=document.getElementById("sort").value;
+
+  let rows=Object.values(matches).filter(x=>
+    x.symbol.includes(query)
+  );
+
+  rows.sort((a,b)=>
+    sort==="desc" ? b.streak-a.streak : a.streak-b.streak
+  );
+
+  document.getElementById("matches").textContent=rows.length;
+
+  const body=document.getElementById("results");
+
+  if(!rows.length){
+    body.innerHTML='<tr><td colspan="4" class="muted">No matching coins right now.</td></tr>';
+    return;
+  }
+
+  body.innerHTML=rows.map(x=>`
+    <tr>
+      <td><strong>${x.symbol}</strong></td>
+      <td class="green">${x.streak}</td>
+      <td class="${x.state==="LIVE GREEN"?"green":"wait"}">${x.state}</td>
+      <td>${number(x.price)}</td>
+    </tr>
+  `).join("");
+}
+
+async function startScanner(){
+  if(scanRunning) return;
+  scanRunning=true;
+
+  sockets.forEach(s=>s.close());
+  sockets=[];
+
+  histories={};
+  matches={};
+  symbols=[];
+
+  document.getElementById("results").innerHTML=
+    '<tr><td colspan="4">Loading Binance symbols and candles...</td></tr>';
+
+  try{
+    setStatus("Getting eligible Binance USDT perpetual symbols...");
+
+    const info=await getJSON(API+"/fapi/v1/exchangeInfo");
+
+    symbols=info.symbols
+      .filter(s=>
+        s.quoteAsset==="USDT" &&
+        s.contractType==="PERPETUAL" &&
+        s.status==="TRADING"
+      )
+      .map(s=>s.symbol);
+
+    document.getElementById("total").textContent=symbols.length;
+
+    let completed=0;
+    let next=0;
+
+    async function worker(){
+      while(next<symbols.length){
+        const symbol=symbols[next++];
+
+        try{
+          const data=await getJSON(
+            API+"/fapi/v1/klines?symbol="+symbol+"&interval=4h&limit=10"
+          );
+
+          histories[symbol]=data.map(parseCandle);
+          updateCoin(symbol);
+
+        }catch(e){
+          // Skip a coin if its data cannot be fetched.
+        }
+
+        completed++;
+        if(completed%10===0 || completed===symbols.length){
+          setStatus("Initial scan: "+completed+" / "+symbols.length+" coins");
+        }
+      }
+    }
+
+    await Promise.all(
+      Array.from({length:8},()=>worker())
+    );
+
+    render();
+    connectWebSockets();
+
+    setStatus(
+      "Initial scan complete · Live monitoring active · "+symbols.length+" coins"
+    );
+
+  }catch(error){
+    setStatus("ERROR: "+error.message);
+  }
+
+  scanRunning=false;
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("sort").addEventListener("change",render);
+
+startScanner();
+</script>
+</body>
+</html>
