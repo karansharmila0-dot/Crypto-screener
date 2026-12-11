@@ -4,476 +4,246 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>4:30 AM Daily High Screener</title>
-
+<title>Crypto Screener - 1H</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 18px;
-  background: #0b1220;
-  color: #e5e7eb;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-}
-
-h1 { color: #38bdf8; }
-
-.subtitle {
-  color: #94a3b8;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.stats {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 20px 0;
-}
-
-.stat {
-  background: #172337;
-  padding: 16px;
-  border-radius: 10px;
-  flex: 1;
-  min-width: 120px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 24px;
-  color: #38bdf8;
-  margin-top: 8px;
-}
-
-button {
-  background: #0284c7;
-  color: white;
-  border: 0;
-  padding: 13px 22px;
-  border-radius: 8px;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:disabled {
-  opacity: 0.5;
-}
-
-.status {
-  margin: 16px 0;
-  color: #fbbf24;
-  font-size: 14px;
-}
-
-.table-wrap {
-  overflow-x: auto;
-  background: #172337;
-  border-radius: 10px;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 650px;
-}
-
-th, td {
-  padding: 13px;
-  border-bottom: 1px solid #26364d;
-  text-align: left;
-  font-size: 13px;
-}
-
-th { color: #38bdf8; }
-
-.green {
-  color: #4ade80;
-  font-weight: bold;
-}
-
-.empty {
-  padding: 25px;
-  text-align: center;
-  color: #94a3b8;
-}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:#10151f;color:#f1f5f9;font-family:Arial,sans-serif}
+.container{max-width:900px;margin:auto}
+h2{margin:8px 0;color:#fff}
+.sub{color:#9ca3af;font-size:13px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.stat{background:#1c2635;padding:14px;border-radius:10px}
+.stat small{color:#9ca3af}
+.stat strong{display:block;font-size:22px;margin-top:6px}
+button{background:#16a36a;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.status{margin:15px 0;color:#fbbf24;font-size:14px}
+.result{background:#1c2635;padding:14px;margin:10px 0;border-radius:10px;border-left:4px solid #16a36a}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.symbol{font-weight:bold;font-size:17px}
+.move{color:#34d399;font-weight:bold}
+.details{color:#aeb9c8;font-size:13px;margin-top:9px;line-height:1.7}
+.empty{color:#9ca3af;text-align:center;padding:25px}
+@media(max-width:500px){body{padding:12px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:18px}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
-<h1>4:30 AM Daily High Screener</h1>
-
-<p class="subtitle">
-Market: Binance USDT-M Futures<br>
-Timeframe: 1 Hour<br>
-Trading Day: 4:30 AM IST to Next Day 4:30 AM IST<br>
-Reference Candle: 4:30 AM – 5:30 AM IST<br>
-Minimum Daily Movement: 7%<br>
-Lookback: Last 15 Completed Trading Days
-</p>
-
-<div class="stats">
-  <div class="stat">
-    Total Coins
-    <strong id="total">0</strong>
-  </div>
-  <div class="stat">
-    Scanned
-    <strong id="scanned">0</strong>
-  </div>
-  <div class="stat">
-    Matches
-    <strong id="matches">0</strong>
-  </div>
-</div>
+<h2>🚀 Crypto Screener</h2>
+<div class="sub">Binance USDT Futures | 1 Hour | 5:30 AM IST Trading Day</div>
 
 <button id="scanBtn" onclick="startScan()">START SCAN</button>
 
-<div class="status" id="status">Ready to scan.</div>
-
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>Coin</th>
-<th>Trading Day</th>
-<th>4:30 Candle High</th>
-<th>Day Low</th>
-<th>Day High</th>
-<th>Movement</th>
-</tr>
-</thead>
-
-<tbody id="results">
-<tr>
-<td colspan="6" class="empty">Click START SCAN</td>
-</tr>
-</tbody>
-</table>
+<div class="stats">
+ <div class="stat"><small>Scanned</small><strong id="scanned">0</strong></div>
+ <div class="stat"><small>Matches</small><strong id="matches">0</strong></div>
+ <div class="stat"><small>Lookback</small><strong>3 Days</strong></div>
 </div>
 
+<div class="status" id="status">Ready to scan.</div>
+<div id="results"></div>
 </div>
 
 <script>
-const API = "https://fapi.binance.com";
+const BASE = "https://fapi.binance.com";
+const DAY = 24 * 60 * 60 * 1000;
+const HOUR = 60 * 60 * 1000;
+const MIN_MOVE = 10;
+const LOOKBACK_DAYS = 3;
+const CONCURRENCY = 6;
 
-const LOOKBACK_DAYS = 15;
-const MIN_MOVEMENT = 7;
-const CONCURRENCY = 4;
-const REQUEST_DELAY = 200;
+let stopScan = false;
 
-let running = false;
+function dateLabel(timestamp) {
+  return new Date(timestamp).toLocaleDateString("en-IN", {
+    day:"2-digit", month:"short", year:"numeric",
+    timeZone:"Asia/Kolkata"
+  });
+}
 
-const sleep = ms =>
-  new Promise(resolve => setTimeout(resolve, ms));
+function price(value) {
+  return Number(value).toLocaleString("en-US", {
+    maximumFractionDigits: 8
+  });
+}
 
-async function fetchJSON(url) {
+async function getJSON(url) {
   const response = await fetch(url);
-
   if (!response.ok) {
-    throw new Error("API Error: " + response.status);
+    throw new Error("API error: " + response.status);
+  }
+  return await response.json();
+}
+
+async function scanSymbol(symbol, startTime, endTime) {
+  const url = `${BASE}/fapi/v1/klines?symbol=${symbol}&interval=1h&startTime=${startTime}&endTime=${endTime}&limit=72`;
+
+  const candles = await getJSON(url);
+
+  if (!Array.isArray(candles)) return [];
+
+  const days = new Map();
+
+  for (const candle of candles) {
+    const openTime = Number(candle[0]);
+    const dayStart = Math.floor(openTime / DAY) * DAY;
+
+    if (!days.has(dayStart)) days.set(dayStart, []);
+    days.get(dayStart).push({
+      time: openTime,
+      high: Number(candle[2]),
+      low: Number(candle[3])
+    });
   }
 
-  return response.json();
-}
+  const found = [];
 
-// Get all USDT perpetual futures
-async function getSymbols() {
-  const data = await fetchJSON(
-    API + "/fapi/v1/exchangeInfo"
-  );
-
-  return data.symbols
-    .filter(s =>
-      s.quoteAsset === "USDT" &&
-      s.contractType === "PERPETUAL" &&
-      s.status === "TRADING"
-    )
-    .map(s => s.symbol);
-}
-
-// Get 1H candles aligned to IST half-hour boundaries
-async function getCandles(symbol) {
-
-  const url =
-    API + "/fapi/v1/klines?" +
-    "symbol=" + symbol +
-    "&interval=1h" +
-    "&limit=400" +
-    "&timeZone=%2B05%3A30";
-
-  return fetchJSON(url);
-}
-
-// Group candles into trading days:
-// 4:30 AM IST to next day 4:30 AM IST
-function groupTradingDays(candles, now) {
-
-  const groups = {};
-
-  candles.forEach(c => {
-
-    const openTime = Number(c[0]);
-    const closeTime = Number(c[6]);
-
-    // Ignore currently forming candles
-    if (closeTime >= now) return;
-
-    // IST = UTC + 5 hours 30 minutes
-    // Shift back 4 hours 30 minutes to find trading-day key
-    const shiftedTime =
-      openTime + (60 * 60 * 1000);
-
-    const dayKey =
-      new Date(shiftedTime)
-        .toISOString()
-        .slice(0, 10);
-
-    if (!groups[dayKey]) {
-      groups[dayKey] = [];
-    }
-
-    groups[dayKey].push(c);
-  });
-
-  return groups;
-}
-
-// Check strategy conditions
-function checkStrategy(symbol, candles, now) {
-
-  const groups = groupTradingDays(candles, now);
-
-  const days = Object.keys(groups).sort().reverse();
-
-  const matches = [];
-
-  for (const day of days) {
-
-    const dayCandles = groups[day];
-
-    // A complete trading day must have exactly 24 candles
+  for (const [dayStart, dayCandles] of days) {
+    // Only complete 24-candle trading days
     if (dayCandles.length !== 24) continue;
 
-    // Find 4:30 AM IST reference candle
-    const reference = dayCandles.find(c => {
+    dayCandles.sort((a,b) => a.time - b.time);
 
-      const istTime = Number(c[0]) +
-        (330 * 60 * 1000);
+    // Last candle: 4:30 AM to 5:30 AM IST
+    const lastCandle = dayCandles[23];
 
-      const date = new Date(istTime);
+    if (lastCandle.time !== dayStart + 23 * HOUR) continue;
 
-      return date.getUTCHours() === 4 &&
-             date.getUTCMinutes() === 30;
-    });
+    const dayHigh = Math.max(...dayCandles.map(c => c.high));
+    const dayLow = Math.min(...dayCandles.map(c => c.low));
 
-    if (!reference) continue;
+    if (!dayLow || dayLow <= 0) continue;
 
-    const dayHigh = Math.max(
-      ...dayCandles.map(c => Number(c[2]))
-    );
+    const movement = ((dayHigh - dayLow) / dayLow) * 100;
 
-    const dayLow = Math.min(
-      ...dayCandles.map(c => Number(c[3]))
-    );
+    // Last 1H candle must make the day's highest high
+    const isLastCandleHigh =
+      Math.abs(lastCandle.high - dayHigh) <= Math.max(dayHigh * 1e-10, 1e-12);
 
-    const referenceHigh = Number(reference[2]);
-
-    // Condition 1:
-    // 4:30 candle high must be the highest of the day
-    if (referenceHigh < dayHigh) continue;
-
-    // Condition 2:
-    // Minimum daily movement 7%
-    const movement =
-      ((dayHigh - dayLow) / dayLow) * 100;
-
-    if (movement < MIN_MOVEMENT) continue;
-
-    matches.push({
-      symbol,
-      day,
-      referenceHigh,
-      dayHigh,
-      dayLow,
-      movement
-    });
-
+    if (movement >= MIN_MOVE && isLastCandleHigh) {
+      found.push({
+        symbol,
+        dayStart,
+        movement,
+        dayHigh,
+        dayLow,
+        lastHigh: lastCandle.high
+      });
+    }
   }
 
-  // Latest matching day first
-  return matches.length
-    ? matches[0]
-    : null;
+  return found;
 }
 
-// Scan one coin
-async function scanCoin(symbol) {
-
-  try {
-
-    const candles = await getCandles(symbol);
-
-    return checkStrategy(
-      symbol,
-      candles,
-      Date.now()
-    );
-
-  } catch (error) {
-    return null;
-  }
-}
-
-// Main scanning function
 async function startScan() {
-
-  if (running) return;
-
-  running = true;
+  stopScan = false;
 
   const button = document.getElementById("scanBtn");
+  const status = document.getElementById("status");
+  const resultsBox = document.getElementById("results");
 
   button.disabled = true;
-  button.textContent = "SCANNING...";
-
-  const tbody = document.getElementById("results");
-
-  tbody.innerHTML = "";
-
-  document.getElementById("total").textContent = "0";
+  resultsBox.innerHTML = "";
   document.getElementById("scanned").textContent = "0";
   document.getElementById("matches").textContent = "0";
 
   try {
+    status.textContent = "Loading Binance Futures symbols...";
 
-    const symbols = await getSymbols();
+    const exchangeInfo = await getJSON(BASE + "/fapi/v1/exchangeInfo");
 
-    document.getElementById("total").textContent =
-      symbols.length;
+    const symbols = exchangeInfo.symbols
+      .filter(s =>
+        s.status === "TRADING" &&
+        s.contractType === "PERPETUAL" &&
+        s.quoteAsset === "USDT"
+      )
+      .map(s => s.symbol);
+
+    // Binance 00:00 UTC = 5:30 AM IST.
+    // Current UTC day is incomplete, so scan the previous 3 days.
+    const currentDayStart = Math.floor(Date.now() / DAY) * DAY;
+    const startTime = currentDayStart - LOOKBACK_DAYS * DAY;
+    const endTime = currentDayStart - 1;
 
     let scanned = 0;
-    let found = 0;
+    let allResults = [];
+    let errors = 0;
 
-    const results = [];
+    status.textContent = `Scanning ${symbols.length} USDT perpetual coins...`;
 
-    let nextIndex = 0;
+    async function worker(queue) {
+      while (queue.length && !stopScan) {
+        const symbol = queue.shift();
 
-    async function worker() {
-
-      while (true) {
-
-        const index = nextIndex++;
-
-        if (index >= symbols.length) break;
-
-        const symbol = symbols[index];
-
-        const result = await scanCoin(symbol);
-
-        scanned++;
-
-        if (result) {
-          results.push(result);
-          found++;
+        try {
+          const matches = await scanSymbol(symbol, startTime, endTime);
+          allResults.push(...matches);
+        } catch (error) {
+          errors++;
         }
 
-        document.getElementById("scanned").textContent =
-          scanned;
+        scanned++;
+        document.getElementById("scanned").textContent = scanned;
 
-        document.getElementById("matches").textContent =
-          found;
+        status.textContent =
+          `Scanning ${scanned}/${symbols.length} coins | Matches: ${allResults.length}`;
 
-        document.getElementById("status").textContent =
-          "Scanning " + scanned + " / " + symbols.length;
+        document.getElementById("matches").textContent = allResults.length;
 
-        await sleep(REQUEST_DELAY);
+        // Small pause to avoid sending requests too quickly
+        await new Promise(resolve => setTimeout(resolve, 40));
       }
     }
 
-    const workers = [];
+    const queue = [...symbols];
 
-    for (let i = 0; i < CONCURRENCY; i++) {
-      workers.push(worker());
-    }
+    await Promise.all(
+      Array.from(
+        {length: CONCURRENCY},
+        () => worker(queue)
+      )
+    );
 
-    await Promise.all(workers);
-
-    // Sort by highest daily movement
-    results.sort((a, b) =>
+    // Latest matching day first
+    allResults.sort((a,b) =>
+      b.dayStart - a.dayStart ||
       b.movement - a.movement
     );
 
-    if (results.length === 0) {
+    document.getElementById("matches").textContent = allResults.length;
 
-      tbody.innerHTML =
-        '<tr><td colspan="6" class="empty">' +
-        'No coins found matching the strategy.' +
-        '</td></tr>';
-
+    if (allResults.length === 0) {
+      resultsBox.innerHTML =
+        '<div class="empty">No matching coins found in the last 3 completed days.</div>';
     } else {
-
-      results.forEach(r => {
-
-        const tr = document.createElement("tr");
-
-        const values = [
-          r.symbol,
-          r.day,
-          r.referenceHigh,
-          r.dayLow,
-          r.dayHigh,
-          r.movement.toFixed(2) + "%"
-        ];
-
-        values.forEach((value, index) => {
-
-          const td = document.createElement("td");
-
-          td.textContent = value;
-
-          if (index === 5) {
-            td.className = "green";
-          }
-
-          tr.appendChild(td);
-
-        });
-
-        tbody.appendChild(tr);
-
-      });
-
+      resultsBox.innerHTML = allResults.map(item => `
+        <div class="result">
+          <div class="top">
+            <span class="symbol">${item.symbol}</span>
+            <span class="move">+${item.movement.toFixed(2)}%</span>
+          </div>
+          <div class="details">
+            Trading Day: ${dateLabel(item.dayStart)}<br>
+            Day High: ${price(item.dayHigh)}<br>
+            Day Low: ${price(item.dayLow)}<br>
+            Last Candle High: ${price(item.lastHigh)}<br>
+            Condition: Last 1H candle = Day High ✓
+          </div>
+        </div>
+      `).join("");
     }
 
-    document.getElementById("status").textContent =
-      "Scan completed! " + found + " matching coins found.";
+    status.textContent =
+      `Scan complete. ${scanned} coins checked. ${errors} API errors.`;
 
   } catch (error) {
-
-    document.getElementById("status").textContent =
-      "Error: " + error.message;
-
+    status.textContent = "Error: " + error.message +
+      ". Please try again after some time.";
   } finally {
-
-    running = false;
-
     button.disabled = false;
-    button.textContent = "START SCAN";
-
   }
-
 }
 </script>
-
 </body>
 </html>
