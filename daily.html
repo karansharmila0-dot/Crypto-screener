@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Crypto Screener - 20 Days</title>
+<title>Daily Crypto Screener - 30 Days</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -157,10 +157,10 @@ async function getSymbols(){
 
 async function scanCoin(symbol){
 
- // 500 hourly candles cover 20 days plus buffer
+ // 800 hourly candles cover 30 days plus buffer
  const candles=await fetchJSON(
   API+"/fapi/v1/klines?symbol="+symbol+
-  "&interval=1h&limit=500"
+  "&interval=1h&limit=800"
  );
 
  const now=Date.now();
