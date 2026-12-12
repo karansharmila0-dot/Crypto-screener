@@ -4,246 +4,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Crypto Screener - 1H</title>
+<title>Daily Crypto Screener - 20 Day</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#10151f;color:#f1f5f9;font-family:Arial,sans-serif}
-.container{max-width:900px;margin:auto}
-h2{margin:8px 0;color:#fff}
-.sub{color:#9ca3af;font-size:13px;margin-bottom:18px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.stat{background:#1c2635;padding:14px;border-radius:10px}
-.stat small{color:#9ca3af}
-.stat strong{display:block;font-size:22px;margin-top:6px}
-button{background:#16a36a;color:white;border:0;border-radius:8px;padding:13px 20px;font-size:15px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5}
-.status{margin:15px 0;color:#fbbf24;font-size:14px}
-.result{background:#1c2635;padding:14px;margin:10px 0;border-radius:10px;border-left:4px solid #16a36a}
-.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.symbol{font-weight:bold;font-size:17px}
-.move{color:#34d399;font-weight:bold}
-.details{color:#aeb9c8;font-size:13px;margin-top:9px;line-height:1.7}
-.empty{color:#9ca3af;text-align:center;padding:25px}
-@media(max-width:500px){body{padding:12px}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:18px}}
+body{
+  margin:0;padding:18px;
+  background:#10151f;color:#e8edf5;
+  font-family:Arial,sans-serif;
+}
+.container{max-width:1100px;margin:auto}
+h1{font-size:25px;margin-bottom:6px}
+.subtitle{color:#9ba8ba;font-size:13px;margin-bottom:20px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin-bottom:18px
+}
+.stat{
+ background:#1b2432;padding:15px;border-radius:10px;
+ border:1px solid #303c4d
+}
+.stat small{color:#9ba8ba}
+.stat strong{display:block;font-size:22px;margin-top:8px}
+input{
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #39475a;background:#1b2432;
+ color:white;margin-bottom:12px;font-size:15px
+}
+button{
+ padding:11px 18px;border:0;border-radius:7px;
+ background:#3478f6;color:white;font-weight:bold;
+ cursor:pointer;margin-bottom:15px
+}
+.info{color:#aab6c7;font-size:12px;margin-bottom:12px}
+#status{color:#65b5ff;margin:10px 0;font-size:13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{
+ padding:13px 10px;text-align:left;
+ border-bottom:1px solid #293343;font-size:13px
+}
+th{color:#9ba8ba;background:#1b2432}
+tr:hover{background:#1b2432}
+.green{color:#48df9a;font-weight:bold}
+.date{color:#c5d1e0}
+.footer{color:#78889d;font-size:12px;margin-top:20px}
+@media(max-width:600px){
+ body{padding:12px}
+ h1{font-size:21px}
+ .stats{gap:6px}
+ .stat{padding:10px}
+ .stat strong{font-size:17px}
+}
 </style>
 </head>
+
 <body>
 <div class="container">
-<h2>🚀 Crypto Screener</h2>
-<div class="sub">Binance USDT Futures | 1 Hour | 5:30 AM IST Trading Day</div>
 
-<button id="scanBtn" onclick="startScan()">START SCAN</button>
-
-<div class="stats">
- <div class="stat"><small>Scanned</small><strong id="scanned">0</strong></div>
- <div class="stat"><small>Matches</small><strong id="matches">0</strong></div>
- <div class="stat"><small>Lookback</small><strong>20 Days</strong></div>
+<h1>Daily Crypto Screener</h1>
+<div class="subtitle">
+Binance Futures | USDT Perpetual | 1D | 20 Day Lookback
 </div>
 
-<div class="status" id="status">Ready to scan.</div>
-<div id="results"></div>
+<div class="stats">
+ <div class="stat">
+  <small>Pairs Scanned</small>
+  <strong id="scanned">0</strong>
+ </div>
+ <div class="stat">
+  <small>Matching Coins</small>
+  <strong id="matches">0</strong>
+ </div>
+ <div class="stat">
+  <small>Last Update</small>
+  <strong id="updated" style="font-size:14px">--</strong>
+ </div>
+</div>
+
+<input id="search" placeholder="Search coin..." oninput="renderResults()">
+
+<button onclick="runScan()">Refresh Scan</button>
+
+<div class="info">
+Condition: Any one of the last 20 completed daily candles
+must have volume ≥ previous 15 completed daily candles combined.
+</div>
+
+<div id="status">Initializing...</div>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>Coin</th>
+<th>Matching Date</th>
+<th>Daily Volume (USDT)</th>
+<th>Previous 15D Volume</th>
+<th>Volume Ratio</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td colspan="5">Waiting for scan...</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer">
+Lookback: 20 completed days | Historical candles: 35+
+<br>Auto refresh: 60 seconds | Concurrency: 4
+</div>
+
 </div>
 
 <script>
-const BASE = "https://fapi.binance.com";
-const DAY = 24 * 60 * 60 * 1000;
-const HOUR = 60 * 60 * 1000;
-const MIN_MOVE = 10;
-const LOOKBACK_DAYS = 20;
-const CONCURRENCY = 6;
+const API = "https://fapi.binance.com";
 
-let stopScan = false;
+const LOOKBACK = 20;
+const PREVIOUS_DAYS = 15;
+const CONCURRENCY = 4;
+const REQUEST_DELAY = 200;
+const REFRESH_INTERVAL = 60000;
 
-function dateLabel(timestamp) {
-  return new Date(timestamp).toLocaleDateString("en-IN", {
-    day:"2-digit", month:"short", year:"numeric",
-    timeZone:"Asia/Kolkata"
-  });
+let allResults = [];
+let scanning = false;
+let lastScan = 0;
+
+const sleep = ms =>
+ new Promise(resolve => setTimeout(resolve,ms));
+
+function formatVolume(value){
+ return Number(value).toLocaleString("en-US",{
+  maximumFractionDigits:0
+ });
 }
 
-function price(value) {
-  return Number(value).toLocaleString("en-US", {
-    maximumFractionDigits: 8
-  });
+function formatDate(timestamp){
+ return new Date(timestamp).toLocaleDateString("en-GB",{
+  day:"2-digit",
+  month:"short",
+  year:"numeric",
+  timeZone:"UTC"
+ });
 }
 
-async function getJSON(url) {
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error("API error: " + response.status);
+async function fetchJSON(url){
+ const controller = new AbortController();
+ const timeout = setTimeout(()=>controller.abort(),15000);
+
+ try{
+  const response = await fetch(url,{signal:controller.signal});
+
+  if(!response.ok){
+   throw new Error("HTTP "+response.status);
   }
+
   return await response.json();
+ }finally{
+  clearTimeout(timeout);
+ }
 }
 
-async function scanSymbol(symbol, startTime, endTime) {
-  const url = `${BASE}/fapi/v1/klines?symbol=${symbol}&interval=1h&startTime=${startTime}&endTime=${endTime}&limit=72`;
+async function getSymbols(){
+ const data = await fetchJSON(
+  API+"/fapi/v1/exchangeInfo"
+ );
 
-  const candles = await getJSON(url);
-
-  if (!Array.isArray(candles)) return [];
-
-  const days = new Map();
-
-  for (const candle of candles) {
-    const openTime = Number(candle[0]);
-    const dayStart = Math.floor(openTime / DAY) * DAY;
-
-    if (!days.has(dayStart)) days.set(dayStart, []);
-    days.get(dayStart).push({
-      time: openTime,
-      high: Number(candle[2]),
-      low: Number(candle[3])
-    });
-  }
-
-  const found = [];
-
-  for (const [dayStart, dayCandles] of days) {
-    // Only complete 24-candle trading days
-    if (dayCandles.length !== 24) continue;
-
-    dayCandles.sort((a,b) => a.time - b.time);
-
-    // Last candle: 4:30 AM to 5:30 AM IST
-    const lastCandle = dayCandles[23];
-
-    if (lastCandle.time !== dayStart + 23 * HOUR) continue;
-
-    const dayHigh = Math.max(...dayCandles.map(c => c.high));
-    const dayLow = Math.min(...dayCandles.map(c => c.low));
-
-    if (!dayLow || dayLow <= 0) continue;
-
-    const movement = ((dayHigh - dayLow) / dayLow) * 100;
-
-    // Last 1H candle must make the day's highest high
-    const isLastCandleHigh =
-      Math.abs(lastCandle.high - dayHigh) <= Math.max(dayHigh * 1e-10, 1e-12);
-
-    if (movement >= MIN_MOVE && isLastCandleHigh) {
-      found.push({
-        symbol,
-        dayStart,
-        movement,
-        dayHigh,
-        dayLow,
-        lastHigh: lastCandle.high
-      });
-    }
-  }
-
-  return found;
+ return data.symbols.filter(s =>
+  s.status==="TRADING" &&
+  s.contractType==="PERPETUAL" &&
+  s.quoteAsset==="USDT"
+ ).map(s=>s.symbol);
 }
 
-async function startScan() {
-  stopScan = false;
+async function scanCoin(symbol){
 
-  const button = document.getElementById("scanBtn");
-  const status = document.getElementById("status");
-  const resultsBox = document.getElementById("results");
+ const candles = await fetchJSON(
+  API+"/fapi/v1/klines?symbol="+symbol+
+  "&interval=1d&limit=36"
+ );
 
-  button.disabled = true;
-  resultsBox.innerHTML = "";
-  document.getElementById("scanned").textContent = "0";
-  document.getElementById("matches").textContent = "0";
+ const now = Date.now();
 
-  try {
-    status.textContent = "Loading Binance Futures symbols...";
+ // Only completed daily candles
+ const completed = candles.filter(c =>
+  Number(c[6]) < now
+ );
 
-    const exchangeInfo = await getJSON(BASE + "/fapi/v1/exchangeInfo");
+ if(completed.length < LOOKBACK+PREVIOUS_DAYS){
+  return null;
+ }
 
-    const symbols = exchangeInfo.symbols
-      .filter(s =>
-        s.status === "TRADING" &&
-        s.contractType === "PERPETUAL" &&
-        s.quoteAsset === "USDT"
-      )
-      .map(s => s.symbol);
+ const start = completed.length-LOOKBACK;
+ let latestMatch = null;
 
-    // Binance 00:00 UTC = 5:30 AM IST.
-    // Current UTC day is incomplete, so scan the previous 3 days.
-    const currentDayStart = Math.floor(Date.now() / DAY) * DAY;
-    const startTime = currentDayStart - LOOKBACK_DAYS * DAY;
-    const endTime = currentDayStart - 1;
+ // Check every one of the last 20 completed days
+ for(let i=start;i<completed.length;i++){
 
-    let scanned = 0;
-    let allResults = [];
-    let errors = 0;
+  const target = completed[i];
 
-    status.textContent = `Scanning ${symbols.length} USDT perpetual coins...`;
+  let previousVolume = 0;
 
-    async function worker(queue) {
-      while (queue.length && !stopScan) {
-        const symbol = queue.shift();
-
-        try {
-          const matches = await scanSymbol(symbol, startTime, endTime);
-          allResults.push(...matches);
-        } catch (error) {
-          errors++;
-        }
-
-        scanned++;
-        document.getElementById("scanned").textContent = scanned;
-
-        status.textContent =
-          `Scanning ${scanned}/${symbols.length} coins | Matches: ${allResults.length}`;
-
-        document.getElementById("matches").textContent = allResults.length;
-
-        // Small pause to avoid sending requests too quickly
-        await new Promise(resolve => setTimeout(resolve, 40));
-      }
-    }
-
-    const queue = [...symbols];
-
-    await Promise.all(
-      Array.from(
-        {length: CONCURRENCY},
-        () => worker(queue)
-      )
-    );
-
-    // Latest matching day first
-    allResults.sort((a,b) =>
-      b.dayStart - a.dayStart ||
-      b.movement - a.movement
-    );
-
-    document.getElementById("matches").textContent = allResults.length;
-
-    if (allResults.length === 0) {
-      resultsBox.innerHTML =
-        '<div class="empty">No matching coins found in the last 3 completed days.</div>';
-    } else {
-      resultsBox.innerHTML = allResults.map(item => `
-        <div class="result">
-          <div class="top">
-            <span class="symbol">${item.symbol}</span>
-            <span class="move">+${item.movement.toFixed(2)}%</span>
-          </div>
-          <div class="details">
-            Trading Day: ${dateLabel(item.dayStart)}<br>
-            Day High: ${price(item.dayHigh)}<br>
-            Day Low: ${price(item.dayLow)}<br>
-            Last Candle High: ${price(item.lastHigh)}<br>
-            Condition: Last 1H candle = Day High ✓
-          </div>
-        </div>
-      `).join("");
-    }
-
-    status.textContent =
-      `Scan complete. ${scanned} coins checked. ${errors} API errors.`;
-
-  } catch (error) {
-    status.textContent = "Error: " + error.message +
-      ". Please try again after some time.";
-  } finally {
-    button.disabled = false;
+  for(let j=i-PREVIOUS_DAYS;j<i;j++){
+   previousVolume += Number(completed[j][7]);
   }
+
+  const currentVolume = Number(target[7]);
+
+  if(previousVolume > 0 &&
+     currentVolume >= previousVolume){
+
+   latestMatch = {
+    symbol:symbol,
+    timestamp:Number(target[0]),
+    volume:currentVolume,
+    previousVolume:previousVolume,
+    ratio:currentVolume/previousVolume
+   };
+  }
+ }
+
+ return latestMatch;
 }
+
+function renderResults(){
+
+ const query = document
+  .getElementById("search")
+  .value.toUpperCase()
+  .trim();
+
+ const filtered = allResults.filter(item =>
+  item.symbol.includes(query)
+ );
+
+ const tbody = document.getElementById("results");
+
+ if(filtered.length===0){
+  tbody.innerHTML =
+   '<tr><td colspan="5">No matching coins found.</td></tr>';
+  return;
+ }
+
+ tbody.innerHTML = filtered.map(item=>`
+  <tr>
+   <td><b>${item.symbol}</b></td>
+   <td class="date">${formatDate(item.timestamp)}</td>
+   <td>${formatVolume(item.volume)}</td>
+   <td>${formatVolume(item.previousVolume)}</td>
+   <td class="green">${item.ratio.toFixed(2)}x</td>
+  </tr>
+ `).join("");
+}
+
+async function runScan(){
+
+ if(scanning)return;
+
+ scanning=true;
+ allResults=[];
+ renderResults();
+
+ const status=document.getElementById("status");
+ const scanned=document.getElementById("scanned");
+ const matches=document.getElementById("matches");
+
+ scanned.textContent="0";
+ matches.textContent="0";
+
+ try{
+
+  status.textContent="Loading Binance Futures pairs...";
+
+  const symbols=await getSymbols();
+
+  let completedCount=0;
+  let cursor=0;
+  let results=[];
+
+  status.textContent=
+   "Scanning "+symbols.length+" USDT perpetual pairs...";
+
+  async function worker(){
+
+   while(true){
+
+    const index=cursor++;
+
+    if(index>=symbols.length)break;
+
+    const symbol=symbols[index];
+
+    try{
+
+     await sleep(REQUEST_DELAY);
+
+     const result=await scanCoin(symbol);
+
+     if(result){
+      results.push(result);
+     }
+
+    }catch(error){
+     // Skip individual failed requests
+    }
+
+    completedCount++;
+
+    scanned.textContent=completedCount;
+    matches.textContent=results.length;
+
+    if(completedCount%10===0){
+     status.textContent=
+      "Scanning: "+completedCount+" / "+symbols.length;
+    }
+   }
+  }
+
+  await Promise.all(
+   Array.from({length:CONCURRENCY},()=>worker())
+  );
+
+  // Latest matching date first
+  results.sort((a,b)=>
+   b.timestamp-a.timestamp || b.ratio-a.ratio
+  );
+
+  allResults=results;
+
+  renderResults();
+
+  lastScan=Date.now();
+
+  document.getElementById("updated").textContent=
+   new Date().toLocaleTimeString();
+
+  status.textContent=
+   "Scan completed! "+results.length+
+   " matching coins found.";
+
+ }catch(error){
+
+  status.textContent=
+   "Scan failed: "+error.message+
+   ". Please refresh and try again.";
+
+ }finally{
+  scanning=false;
+ }
+}
+
+// Automatic refresh every 60 seconds
+runScan();
+
+setInterval(()=>{
+ if(!scanning){
+  runScan();
+ }
+},REFRESH_INTERVAL);
+
 </script>
 </body>
 </html>
