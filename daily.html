@@ -4,51 +4,40 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Crypto Screener - 20 Day</title>
-
+<title>Daily Crypto Screener - 20 Days</title>
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;padding:18px;
-  background:#10151f;color:#e8edf5;
-  font-family:Arial,sans-serif;
+ margin:0;padding:16px;background:#10151f;
+ color:#e8edf5;font-family:Arial,sans-serif
 }
 .container{max-width:1100px;margin:auto}
-h1{font-size:25px;margin-bottom:6px}
+h1{font-size:24px;margin-bottom:5px}
 .subtitle{color:#9ba8ba;font-size:13px;margin-bottom:20px}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin-bottom:18px
-}
-.stat{
- background:#1b2432;padding:15px;border-radius:10px;
- border:1px solid #303c4d
-}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.stat{background:#1b2432;padding:14px;border-radius:10px;border:1px solid #303c4d}
 .stat small{color:#9ba8ba}
-.stat strong{display:block;font-size:22px;margin-top:8px}
+.stat strong{display:block;font-size:21px;margin-top:8px}
 input{
  width:100%;padding:13px;border-radius:8px;
  border:1px solid #39475a;background:#1b2432;
  color:white;margin-bottom:12px;font-size:15px
 }
 button{
- padding:11px 18px;border:0;border-radius:7px;
+ padding:12px 18px;border:0;border-radius:7px;
  background:#3478f6;color:white;font-weight:bold;
  cursor:pointer;margin-bottom:15px
 }
-.info{color:#aab6c7;font-size:12px;margin-bottom:12px}
-#status{color:#65b5ff;margin:10px 0;font-size:13px}
+.info{color:#aab6c7;font-size:12px;line-height:1.8;margin-bottom:12px}
+#status{color:#65b5ff;margin:12px 0;font-size:13px}
 .tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:700px}
-th,td{
- padding:13px 10px;text-align:left;
- border-bottom:1px solid #293343;font-size:13px
-}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{padding:13px 10px;text-align:left;border-bottom:1px solid #293343;font-size:13px}
 th{color:#9ba8ba;background:#1b2432}
 tr:hover{background:#1b2432}
 .green{color:#48df9a;font-weight:bold}
 .date{color:#c5d1e0}
-.footer{color:#78889d;font-size:12px;margin-top:20px}
+.footer{color:#78889d;font-size:12px;margin-top:20px;line-height:1.8}
 @media(max-width:600px){
  body{padding:12px}
  h1{font-size:21px}
@@ -58,13 +47,12 @@ tr:hover{background:#1b2432}
 }
 </style>
 </head>
-
 <body>
 <div class="container">
 
 <h1>Daily Crypto Screener</h1>
 <div class="subtitle">
-Binance Futures | USDT Perpetual | 1D | 20 Day Lookback
+Binance Futures | USDT Perpetual | 1H | 20 Day Lookback
 </div>
 
 <div class="stats">
@@ -73,7 +61,7 @@ Binance Futures | USDT Perpetual | 1D | 20 Day Lookback
   <strong id="scanned">0</strong>
  </div>
  <div class="stat">
-  <small>Matching Coins</small>
+  <small>Matching Results</small>
   <strong id="matches">0</strong>
  </div>
  <div class="stat">
@@ -83,12 +71,13 @@ Binance Futures | USDT Perpetual | 1D | 20 Day Lookback
 </div>
 
 <input id="search" placeholder="Search coin..." oninput="renderResults()">
-
 <button onclick="runScan()">Refresh Scan</button>
 
 <div class="info">
-Condition: Any one of the last 20 completed daily candles
-must have volume ≥ previous 15 completed daily candles combined.
+• Custom day: 5:30 AM to next day 5:30 AM IST.<br>
+• Minimum High-Low movement: 10%.<br>
+• Last 1H candle (4:30–5:30 AM IST) must make the day's highest High.<br>
+• Any matching day within the last 20 completed days qualifies.
 </div>
 
 <div id="status">Initializing...</div>
@@ -99,9 +88,9 @@ must have volume ≥ previous 15 completed daily candles combined.
 <tr>
 <th>Coin</th>
 <th>Matching Date</th>
-<th>Daily Volume (USDT)</th>
-<th>Previous 15D Volume</th>
-<th>Volume Ratio</th>
+<th>Daily Movement</th>
+<th>Day High</th>
+<th>Day Low</th>
 </tr>
 </thead>
 <tbody id="results">
@@ -111,66 +100,55 @@ must have volume ≥ previous 15 completed daily candles combined.
 </div>
 
 <div class="footer">
-Lookback: 20 completed days | Historical candles: 35+
-<br>Auto refresh: 60 seconds | Concurrency: 4
+Lookback: 20 completed custom days<br>
+Timeframe: 1 Hour | Concurrency: 4<br>
+Auto refresh: 60 seconds<br>
+No volume condition.
 </div>
-
 </div>
 
 <script>
-const API = "https://fapi.binance.com";
+const API="https://fapi.binance.com";
 
-const LOOKBACK = 20;
-const PREVIOUS_DAYS = 15;
-const CONCURRENCY = 4;
-const REQUEST_DELAY = 200;
-const REFRESH_INTERVAL = 60000;
+const LOOKBACK=20;
+const MIN_MOVEMENT=10;
+const CONCURRENCY=4;
+const REQUEST_DELAY=250;
+const REFRESH_INTERVAL=60000;
 
-let allResults = [];
-let scanning = false;
-let lastScan = 0;
+let allResults=[];
+let scanning=false;
 
-const sleep = ms =>
- new Promise(resolve => setTimeout(resolve,ms));
-
-function formatVolume(value){
- return Number(value).toLocaleString("en-US",{
-  maximumFractionDigits:0
- });
-}
-
-function formatDate(timestamp){
- return new Date(timestamp).toLocaleDateString("en-GB",{
-  day:"2-digit",
-  month:"short",
-  year:"numeric",
-  timeZone:"UTC"
- });
-}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
 async function fetchJSON(url){
- const controller = new AbortController();
- const timeout = setTimeout(()=>controller.abort(),15000);
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),15000);
 
  try{
-  const response = await fetch(url,{signal:controller.signal});
-
-  if(!response.ok){
-   throw new Error("HTTP "+response.status);
-  }
-
+  const response=await fetch(url,{signal:controller.signal});
+  if(!response.ok)throw new Error("HTTP "+response.status);
   return await response.json();
  }finally{
   clearTimeout(timeout);
  }
 }
 
-async function getSymbols(){
- const data = await fetchJSON(
-  API+"/fapi/v1/exchangeInfo"
- );
+function formatNumber(value){
+ return Number(value).toLocaleString("en-US",{
+  maximumFractionDigits:8
+ });
+}
 
- return data.symbols.filter(s =>
+function formatDate(key){
+ const [y,m,d]=key.split("-");
+ return `${d}-${m}-${y}`;
+}
+
+async function getSymbols(){
+ const data=await fetchJSON(API+"/fapi/v1/exchangeInfo");
+
+ return data.symbols.filter(s=>
   s.status==="TRADING" &&
   s.contractType==="PERPETUAL" &&
   s.quoteAsset==="USDT"
@@ -179,80 +157,116 @@ async function getSymbols(){
 
 async function scanCoin(symbol){
 
- const candles = await fetchJSON(
+ // 500 hourly candles cover 20 days plus buffer
+ const candles=await fetchJSON(
   API+"/fapi/v1/klines?symbol="+symbol+
-  "&interval=1d&limit=36"
+  "&interval=1h&limit=500"
  );
 
- const now = Date.now();
+ const now=Date.now();
 
- // Only completed daily candles
- const completed = candles.filter(c =>
-  Number(c[6]) < now
- );
+ // Only completed hourly candles
+ const completed=candles.filter(c=>Number(c[6])<now);
 
- if(completed.length < LOOKBACK+PREVIOUS_DAYS){
-  return null;
+ // Group candles by custom day.
+ // Binance UTC 00:00 = India 05:30.
+ const days={};
+
+ for(const c of completed){
+
+  const key=new Date(Number(c[0]))
+   .toISOString().slice(0,10);
+
+  if(!days[key])days[key]=[];
+
+  days[key].push(c);
  }
 
- const start = completed.length-LOOKBACK;
- let latestMatch = null;
+ const keys=Object.keys(days)
+  .filter(key=>days[key].length===24)
+  .sort()
+  .slice(-LOOKBACK);
 
- // Check every one of the last 20 completed days
- for(let i=start;i<completed.length;i++){
+ let coinResults=[];
 
-  const target = completed[i];
+ for(const key of keys){
 
-  let previousVolume = 0;
+  const bars=days[key].sort((a,b)=>Number(a[0])-Number(b[0]));
 
-  for(let j=i-PREVIOUS_DAYS;j<i;j++){
-   previousVolume += Number(completed[j][7]);
+  if(bars.length!==24)continue;
+
+  // Last hourly candle starts at 23:00 UTC
+  // = 04:30 AM IST.
+  const lastCandle=bars[23];
+
+  const lastHourUTC=new Date(Number(lastCandle[0])).getUTCHours();
+
+  if(lastHourUTC!==23)continue;
+
+  let dayHigh=-Infinity;
+  let dayLow=Infinity;
+
+  for(const candle of bars){
+   dayHigh=Math.max(dayHigh,Number(candle[2]));
+   dayLow=Math.min(dayLow,Number(candle[3]));
   }
 
-  const currentVolume = Number(target[7]);
+  if(dayLow<=0)continue;
 
-  if(previousVolume > 0 &&
-     currentVolume >= previousVolume){
+  // High-to-low daily movement percentage
+  const movement=((dayHigh-dayLow)/dayLow)*100;
 
-   latestMatch = {
-    symbol:symbol,
-    timestamp:Number(target[0]),
-    volume:currentVolume,
-    previousVolume:previousVolume,
-    ratio:currentVolume/previousVolume
-   };
+  const lastCandleHigh=Number(lastCandle[2]);
+
+  // Final candle's high must equal entire day's high.
+  const tolerance=Math.max(dayHigh*1e-10,1e-12);
+
+  const lastCandleIsDayHigh=
+   Math.abs(lastCandleHigh-dayHigh)<=tolerance;
+
+  if(movement>=MIN_MOVEMENT && lastCandleIsDayHigh){
+
+   coinResults.push({
+    symbol,
+    date:key,
+    movement,
+    high:dayHigh,
+    low:dayLow,
+    timestamp:Number(lastCandle[0])
+   });
   }
  }
 
- return latestMatch;
+ // Return latest qualifying day for this coin.
+ coinResults.sort((a,b)=>b.timestamp-a.timestamp);
+
+ return coinResults.length?coinResults[0]:null;
 }
 
 function renderResults(){
 
- const query = document
-  .getElementById("search")
-  .value.toUpperCase()
-  .trim();
+ const query=document.getElementById("search")
+  .value.toUpperCase().trim();
 
- const filtered = allResults.filter(item =>
-  item.symbol.includes(query)
+ const filtered=allResults.filter(x=>
+  x.symbol.includes(query)
  );
 
- const tbody = document.getElementById("results");
+ const tbody=document.getElementById("results");
 
- if(filtered.length===0){
-  tbody.innerHTML =
+ if(!filtered.length){
+  tbody.innerHTML=
    '<tr><td colspan="5">No matching coins found.</td></tr>';
   return;
  }
 
- tbody.innerHTML = filtered.map(item=>`
+ tbody.innerHTML=filtered.map(x=>`
   <tr>
-   <td><b>${item.symbol}</b></td>
-   <td class="date">${formatDate(item.timestamp)}</td>
-   <td>${formatVolume(item.volume)}</td>
-   <td>${formatVolume(item.previousVolume)}</td>
-   <td class="green">${item.ratio.toFixed(2)}x</td>
+   <td><b>${x.symbol}</b></td>
+   <td class="date">${formatDate(x.date)}</td>
+   <td class="green">${x.movement.toFixed(2)}%</td>
+   <td>${formatNumber(x.high)}</td>
+   <td>${formatNumber(x.low)}</td>
   </tr>
  `).join("");
 }
@@ -263,7 +277,6 @@ async function runScan(){
 
  scanning=true;
  allResults=[];
- renderResults();
 
  const status=document.getElementById("status");
  const scanned=document.getElementById("scanned");
@@ -271,6 +284,7 @@ async function runScan(){
 
  scanned.textContent="0";
  matches.textContent="0";
+ renderResults();
 
  try{
 
@@ -278,8 +292,8 @@ async function runScan(){
 
   const symbols=await getSymbols();
 
-  let completedCount=0;
   let cursor=0;
+  let completedCount=0;
   let results=[];
 
   status.textContent=
@@ -296,17 +310,14 @@ async function runScan(){
     const symbol=symbols[index];
 
     try{
-
      await sleep(REQUEST_DELAY);
 
      const result=await scanCoin(symbol);
 
-     if(result){
-      results.push(result);
-     }
+     if(result)results.push(result);
 
     }catch(error){
-     // Skip individual failed requests
+     // Skip individual failed symbols
     }
 
     completedCount++;
@@ -316,7 +327,7 @@ async function runScan(){
 
     if(completedCount%10===0){
      status.textContent=
-      "Scanning: "+completedCount+" / "+symbols.length;
+      "Scanning "+completedCount+" / "+symbols.length;
     }
    }
   }
@@ -325,16 +336,14 @@ async function runScan(){
    Array.from({length:CONCURRENCY},()=>worker())
   );
 
-  // Latest matching date first
+  // Latest matching custom day first
   results.sort((a,b)=>
-   b.timestamp-a.timestamp || b.ratio-a.ratio
+   b.timestamp-a.timestamp ||
+   b.movement-a.movement
   );
 
   allResults=results;
-
   renderResults();
-
-  lastScan=Date.now();
 
   document.getElementById("updated").textContent=
    new Date().toLocaleTimeString();
@@ -347,20 +356,17 @@ async function runScan(){
 
   status.textContent=
    "Scan failed: "+error.message+
-   ". Please refresh and try again.";
+   ". Please try again.";
 
  }finally{
   scanning=false;
  }
 }
 
-// Automatic refresh every 60 seconds
 runScan();
 
 setInterval(()=>{
- if(!scanning){
-  runScan();
- }
+ if(!scanning)runScan();
 },REFRESH_INTERVAL);
 
 </script>
