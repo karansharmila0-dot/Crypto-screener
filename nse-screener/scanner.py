@@ -1,11 +1,11 @@
 
-
 import json
 import time
 import requests
 import pandas as pd
 import yfinance as yf
 
+from io import StringIO
 from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -14,6 +14,9 @@ IST = ZoneInfo("Asia/Kolkata")
 
 LOOKBACK_DAYS = 30
 MIN_MOVEMENT = 6.0
+MIN_PRICE = 250.0
+MIN_PREVIOUS_VOLUME = 100_000
+MIN_CURRENT_VOLUME = 500_000
 CANDLE_TIME = "15:15"
 MAX_WORKERS = 4
 
@@ -36,7 +39,6 @@ def get_nse_symbols():
             )
             response.raise_for_status()
 
-            from io import StringIO
             df = pd.read_csv(StringIO(response.text))
             df.columns = df.columns.str.strip().str.upper()
 
@@ -60,11 +62,9 @@ def get_nse_symbols():
 
 
 def scan_stock(symbol):
-    ticker = symbol + ".NS"
-
     try:
         data = yf.download(
-            ticker,
+            symbol + ".NS",
             period="60d",
             interval="15m",
             auto_adjust=False,
@@ -79,7 +79,7 @@ def scan_stock(symbol):
             data.columns = data.columns.get_level_values(0)
 
         if data.index.tz is None:
-            data.index = data.index.tz_localize("UTC")
+            data.index = data.index.tz_localize(IST)
 
         data.index = data.index.tz_convert(IST)
 
@@ -91,46 +91,75 @@ def scan_stock(symbol):
             (data.index.time < datetime.strptime(
                 "15:30", "%H:%M"
             ).time())
-        ]
+        ].copy()
 
         if data.empty:
             return []
+
+        data["Volume"] = pd.to_numeric(
+            data["Volume"], errors="coerce"
+        ).fillna(0)
 
         cutoff = (
             datetime.now(IST).date()
             - timedelta(days=LOOKBACK_DAYS)
         )
 
-        matches = []
+        daily_groups = []
 
         for day, group in data.groupby(data.index.date):
+            group = group.sort_index()
+            daily_groups.append((day, group))
+
+        matches = []
+
+        for i, (day, group) in enumerate(daily_groups):
 
             if day < cutoff:
                 continue
 
-            group = group.sort_index()
-
-            # Only completed trading sessions
-            if len(group) < 20:
+            # Require a complete 25-candle trading session
+            if len(group) < 25:
                 continue
 
-            # First 15-minute candle open = daily open
+            # Previous actual trading session
+            if i == 0:
+                continue
+
+            previous_day, previous_group = daily_groups[i - 1]
+
+            previous_volume = int(
+                previous_group["Volume"].sum()
+            )
+
+            current_volume = int(
+                group["Volume"].sum()
+            )
+
+            # Previous day volume condition
+            if previous_volume < MIN_PREVIOUS_VOLUME:
+                continue
+
+            # Current day volume condition
+            if current_volume < MIN_CURRENT_VOLUME:
+                continue
+
+            # First candle open = daily opening price
             daily_open = float(group.iloc[0]["Open"])
 
-            if daily_open <= 0:
+            if daily_open <= MIN_PRICE:
                 continue
 
             day_high = float(group["High"].max())
 
             movement = (
-                (day_high - daily_open)
-                / daily_open
+                (day_high - daily_open) / daily_open
             ) * 100
 
             if movement < MIN_MOVEMENT:
                 continue
 
-            # 15:15 candle represents 3:15–3:30 PM
+            # 3:15 PM to 3:30 PM candle
             target = group[
                 group.index.strftime("%H:%M") == CANDLE_TIME
             ]
@@ -141,7 +170,7 @@ def scan_stock(symbol):
             candle = target.iloc[-1]
             candle_high = float(candle["High"])
 
-            # Candle high must equal entire day's high
+            # 3:15 candle must equal the day's highest high
             if abs(candle_high - day_high) > 0.01:
                 continue
 
@@ -151,7 +180,10 @@ def scan_stock(symbol):
                 "open": round(daily_open, 2),
                 "day_high": round(day_high, 2),
                 "movement": round(movement, 2),
-                "candle_high": round(candle_high, 2)
+                "candle_high": round(candle_high, 2),
+                "previous_trading_day": str(previous_day),
+                "previous_volume": previous_volume,
+                "current_volume": current_volume
             })
 
         return matches
@@ -162,7 +194,7 @@ def scan_stock(symbol):
 
 
 def main():
-    print("Starting NSE 15-minute scanner...")
+    print("Starting updated NSE scanner...")
 
     symbols = get_nse_symbols()
     results = []
@@ -210,6 +242,13 @@ def main():
         "updated_at": datetime.now(IST).isoformat(),
         "lookback_days": LOOKBACK_DAYS,
         "total_matches": len(results),
+        "conditions": {
+            "minimum_movement_percent": MIN_MOVEMENT,
+            "minimum_opening_price": MIN_PRICE,
+            "minimum_previous_day_volume": MIN_PREVIOUS_VOLUME,
+            "minimum_current_day_volume": MIN_CURRENT_VOLUME,
+            "required_candle": "15:15-15:30"
+        },
         "results": results
     }
 
@@ -226,4 +265,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-  
