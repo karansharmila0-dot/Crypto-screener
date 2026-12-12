@@ -1,0 +1,213 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSE Closing Candle Screener</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:18px;
+ background:#10151f;color:#e8edf5;
+ font-family:Arial,sans-serif
+}
+.container{max-width:1100px;margin:auto}
+.header{margin-bottom:22px}
+h1{font-size:25px;margin:0 0 8px}
+.sub{color:#94a3b8;font-size:13px}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin:20px 0
+}
+.card{
+ background:#1a2332;border:1px solid #2b3749;
+ padding:15px;border-radius:12px
+}
+.card small{color:#94a3b8}
+.value{font-size:23px;font-weight:bold;margin-top:8px}
+.green{color:#22c55e}
+.controls{
+ display:flex;gap:10px;flex-wrap:wrap;margin:20px 0
+}
+input,select{
+ background:#1a2332;color:white;
+ border:1px solid #344258;border-radius:8px;
+ padding:12px;min-width:0
+}
+input{flex:1}
+button{
+ background:#2563eb;color:white;border:0;
+ padding:12px 17px;border-radius:8px;
+ font-weight:bold
+}
+.status{
+ background:#1a2332;padding:13px;
+ border-radius:9px;color:#94a3b8;
+ font-size:13px;margin-bottom:15px
+}
+.table-wrap{
+ overflow-x:auto;background:#1a2332;
+ border:1px solid #2b3749;border-radius:12px
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+ padding:14px 12px;text-align:left;
+ border-bottom:1px solid #2b3749;
+ font-size:13px
+}
+th{color:#94a3b8;font-weight:600}
+td{white-space:nowrap}
+.empty{text-align:center;padding:35px;color:#94a3b8}
+.footer{color:#64748b;font-size:12px;margin-top:20px}
+@media(max-width:600px){
+ body{padding:12px}
+ .stats{grid-template-columns:1fr 1fr}
+ h1{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+ <div class="header">
+  <h1>🇮🇳 NSE Closing Candle Screener</h1>
+  <div class="sub">15 Minute • All NSE Stocks • 30 Day Lookback</div>
+ </div>
+
+ <div class="stats">
+  <div class="card">
+   <small>Matching Stocks</small>
+   <div class="value green" id="total">0</div>
+  </div>
+  <div class="card">
+   <small>Lookback</small>
+   <div class="value">30 Days</div>
+  </div>
+  <div class="card">
+   <small>Timeframe</small>
+   <div class="value">15 Min</div>
+  </div>
+ </div>
+
+ <div class="controls">
+  <input id="search" placeholder="Search stock symbol...">
+  <select id="dateFilter">
+   <option value="all">All Dates</option>
+  </select>
+  <button onclick="loadResults()">Refresh</button>
+ </div>
+
+ <div class="status" id="status">
+  Waiting for scanner data...
+ </div>
+
+ <div class="table-wrap">
+  <table>
+   <thead>
+    <tr>
+     <th>Date</th>
+     <th>Stock</th>
+     <th>Open Price</th>
+     <th>Day High</th>
+     <th>Movement</th>
+     <th>3:15–3:30 High</th>
+    </tr>
+   </thead>
+   <tbody id="results">
+    <tr><td colspan="6" class="empty">
+     Scanner data will appear here.
+    </td></tr>
+   </tbody>
+  </table>
+ </div>
+
+ <div class="footer">
+  Conditions: Minimum +6% from Today's Open.
+  3:15 PM–3:30 PM candle High must equal the day's High.
+  Historical lookback: 30 calendar days.
+ </div>
+</div>
+
+<script>
+let allResults=[];
+
+async function loadResults(){
+ const status=document.getElementById("status");
+ status.textContent="Loading scanner results...";
+
+ try{
+  const response=await fetch("results.json?t="+Date.now());
+  if(!response.ok) throw new Error("Results file not available");
+
+  const data=await response.json();
+  allResults=data.results || [];
+
+  document.getElementById("total").textContent=allResults.length;
+
+  const dates=[...new Set(allResults.map(x=>x.date))].sort().reverse();
+  const filter=document.getElementById("dateFilter");
+  const previous=filter.value;
+
+  filter.innerHTML='<option value="all">All Dates</option>';
+  dates.forEach(date=>{
+   const option=document.createElement("option");
+   option.value=date;
+   option.textContent=date;
+   filter.appendChild(option);
+  });
+
+  if(dates.includes(previous)) filter.value=previous;
+
+  status.textContent="Scanner data loaded successfully.";
+  render();
+ }catch(error){
+  status.textContent=
+   "Scanner data not connected yet. Backend setup is pending.";
+  document.getElementById("results").innerHTML=
+   '<tr><td colspan="6" class="empty">No scanner data available yet.</td></tr>';
+ }
+}
+
+function render(){
+ const query=document.getElementById("search").value.toUpperCase();
+ const date=document.getElementById("dateFilter").value;
+
+ const filtered=allResults.filter(x=>
+  x.symbol.toUpperCase().includes(query) &&
+  (date==="all" || x.date===date)
+ ).sort((a,b)=>b.date.localeCompare(a.date));
+
+ const tbody=document.getElementById("results");
+ tbody.innerHTML="";
+
+ if(!filtered.length){
+  tbody.innerHTML='<tr><td colspan="6" class="empty">No matching stocks found.</td></tr>';
+  return;
+ }
+
+ filtered.forEach(x=>{
+  const tr=document.createElement("tr");
+  [
+   x.date,x.symbol,
+   Number(x.open).toFixed(2),
+   Number(x.day_high).toFixed(2),
+   Number(x.movement).toFixed(2)+"%",
+   Number(x.candle_high).toFixed(2)
+  ].forEach(value=>{
+   const td=document.createElement("td");
+   td.textContent=value;
+   tr.appendChild(td);
+  });
+  tbody.appendChild(tr);
+ });
+}
+
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("dateFilter").addEventListener("change",render);
+
+loadResults();
+</script>
+</body>
+</html>
