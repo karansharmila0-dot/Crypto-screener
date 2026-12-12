@@ -1,9 +1,10 @@
 
-
-
 name: NSE Stock Scanner
 
-on:
+"on":
+  push:
+    branches:
+      - main
   workflow_dispatch:
   schedule:
     - cron: "0 11 * * 1-5"
@@ -37,5 +38,3 @@ jobs:
           git add nse-screener/results.json
           git diff --cached --quiet || git commit -m "Update NSE scanner results"
           git push
-
-          
