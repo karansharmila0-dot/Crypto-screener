@@ -37,7 +37,7 @@ button:disabled{opacity:.5}
 <div class="stats">
  <div class="stat"><small>Scanned</small><strong id="scanned">0</strong></div>
  <div class="stat"><small>Matches</small><strong id="matches">0</strong></div>
- <div class="stat"><small>Lookback</small><strong>30 Days</strong></div>
+ <div class="stat"><small>Lookback</small><strong>20 Days</strong></div>
 </div>
 
 <div class="status" id="status">Ready to scan.</div>
@@ -49,7 +49,7 @@ const BASE = "https://fapi.binance.com";
 const DAY = 24 * 60 * 60 * 1000;
 const HOUR = 60 * 60 * 1000;
 const MIN_MOVE = 10;
-const LOOKBACK_DAYS = 30;
+const LOOKBACK_DAYS = 20;
 const CONCURRENCY = 6;
 
 let stopScan = false;
