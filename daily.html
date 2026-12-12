@@ -102,7 +102,7 @@ Binance Futures | USDT Perpetual | 1H | 20 Day Lookback
 <div class="footer">
 Lookback: 20 completed custom days<br>
 Timeframe: 1 Hour | Concurrency: 4<br>
-Auto refresh: <br>
+Auto refresh: 60 seconds<br>
 No volume condition.
 </div>
 </div>
@@ -114,7 +114,7 @@ const LOOKBACK=20;
 const MIN_MOVEMENT=10;
 const CONCURRENCY=4;
 const REQUEST_DELAY=250;
-const REFRESH_INTERVAL= ;
+const REFRESH_INTERVAL=600000;
 
 let allResults=[];
 let scanning=false;
