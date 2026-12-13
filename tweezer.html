@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Crypto Tweezer Top Screener</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#10151f;color:#e8edf5;font-family:Arial,sans-serif}
+.container{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:23px;margin:4px 0 8px}.sub{color:#9eabbc;font-size:13px;margin-bottom:18px}
+.panel{background:#192231;border:1px solid #2b394d;border-radius:13px;padding:15px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#111a27;border-radius:10px;padding:12px}.stat b{display:block;font-size:21px;margin-top:5px}.muted{color:#9eabbc;font-size:12px}
+button{border:0;border-radius:9px;padding:11px 16px;background:#e5ad45;color:#171717;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
+.progress{height:7px;background:#293649;border-radius:10px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:#e5ad45;transition:width .2s}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #2b394d;font-size:13px}th{color:#aebacc;font-weight:600}td b{color:#fff}.green{color:#48d597}.red{color:#ff7777}.empty{text-align:center;padding:28px;color:#aebacc}
+.note{font-size:12px;color:#9eabbc;line-height:1.6}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#26364a;color:#e8edf5;font-size:11px}
+@media(max-width:600px){body{padding:12px}h1{font-size:19px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="top">
+    <div><h1>Daily Crypto Tweezer Top Screener</h1><div class="sub">BINANCE FUTURES · USDT PERPETUAL · 1D candles</div></div>
+    <button id="scanBtn" onclick="startScan()">SCAN NOW</button>
+  </div>
+  <div class="panel">
+    <div class="stats">
+      <div class="stat"><span class="muted">Matching patterns</span><b id="matches">—</b></div>
+      <div class="stat"><span class="muted">Symbols scanned</span><b id="scanned">—</b></div>
+      <div class="stat"><span class="muted">Lookback</span><b>30 days</b></div>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <div class="muted" id="status" style="margin-top:9px">Ready to scan. Only completed daily candles are considered.</div>
+  </div>
+  <div class="panel">
+    <div class="top"><b>Latest patterns first</b><span class="pill">High difference ≤ 0.30%</span></div>
+    <div class="tablewrap">
+      <table><thead><tr><th>#</th><th>Symbol</th><th>Pattern date</th><th>Green candle high</th><th>Red candle high</th><th>Difference</th></tr></thead>
+      <tbody id="results"><tr><td colspan="6" class="empty">Press SCAN NOW to find patterns.</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="panel note">
+    <b>Rules:</b> Previous candle must be green (close &gt; open), next candle must be red (close &lt; open). Their highs may differ by a maximum of 0.30%, calculated against the green candle's high. Low matching is not required. Pattern date is the red candle's closing date. The current unfinished daily candle is ignored.
+    <br><br><b>Note:</b> This is a pattern scanner, not a trade signal. Check price action and risk before entering a trade.
+  </div>
+</div>
+<script>
+const BASE='https://fapi.binance.com';
+const LOOKBACK_DAYS=30, MAX_DIFF_PCT=0.30, CONCURRENCY=8;
+const $=id=>document.getElementById(id);
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function getJSON(url){
+  const res=await fetch(url);
+  if(!res.ok) throw new Error('HTTP '+res.status);
+  return res.json();
+}
+async function worker(items,fn,limit){
+  let next=0,done=0;const out=[];
+  async function run(){
+    while(true){
+      const i=next++;if(i>=items.length)return;
+      try{const v=await fn(items[i]);if(v)out.push(...v)}catch(e){}
+      done++;$('scanned').textContent=done+' / '+items.length;
+      $('bar').style.width=(done/items.length*100).toFixed(1)+'%';
+    }
+  }
+  await Promise.all(Array.from({length:limit},run));return out;
+}
+async function startScan(){
+  const btn=$('scanBtn');btn.disabled=true;btn.textContent='SCANNING…';
+  $('matches').textContent='0';$('scanned').textContent='0';$('bar').style.width='0%';
+  $('results').innerHTML='<tr><td colspan="6" class="empty">Scanning Binance Futures symbols…</td></tr>';
+  $('status').textContent='Loading USDT perpetual symbols…';
+  try{
+    const info=await getJSON(BASE+'/fapi/v1/exchangeInfo');
+    const symbols=info.symbols.filter(s=>s.status==='TRADING'&&s.contractType==='PERPETUAL'&&s.quoteAsset==='USDT').map(s=>s.symbol);
+    $('status').textContent='Scanning '+symbols.length+' USDT perpetual symbols for the last 30 days…';
+    const cutoff=Date.now()-LOOKBACK_DAYS*24*60*60*1000;
+    const found=await worker(symbols,async symbol=>{
+      const candles=await getJSON(BASE+'/fapi/v1/klines?symbol='+symbol+'&interval=1d&limit=33');
+      const closed=candles.filter(c=>Number(c[6])<Date.now());
+      const rows=[];
+      for(let i=1;i<closed.length;i++){
+        const a=closed[i-1],b=closed[i];
+        const patternTime=Number(b[6]);
+        if(patternTime<cutoff)continue;
+        const aOpen=+a[1],aHigh=+a[2],aClose=+a[4];
+        const bOpen=+b[1],bHigh=+b[2],bClose=+b[4];
+        if(!(aClose>aOpen && bClose<bOpen))continue;
+        const diff=Math.abs(aHigh-bHigh)/aHigh*100;
+        if(diff<=MAX_DIFF_PCT){
+          rows.push({symbol,date:new Date(patternTime).toISOString().slice(0,10),greenHigh:aHigh,redHigh:bHigh,diff,time:patternTime});
+        }
+      }
+      return rows;
+    },CONCURRENCY);
+    found.sort((a,b)=>b.time-a.time);
+    $('matches').textContent=found.length;
+    if(!found.length){
+      $('results').innerHTML='<tr><td colspan="6" class="empty">No matching patterns found in the last 30 days.</td></tr>';
+    }else{
+      $('results').innerHTML=found.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+r.symbol.replace('USDT','')+'</b><span class="muted">/ USDT</span></td><td>'+r.date+'</td><td class="green">'+r.greenHigh+'</td><td class="red">'+r.redHigh+'</td><td>'+r.diff.toFixed(3)+'%</td></tr>').join('');
+    }
+    $('status').textContent='Scan complete. Results sorted newest to oldest.';
+  }catch(e){
+    $('status').textContent='Scan failed: '+e.message+'. Please try again.';
+    $('results').innerHTML='<tr><td colspan="6" class="empty">Could not complete scan. Check your internet connection and retry.</td></tr>';
+  }finally{btn.disabled=false;btn.textContent='SCAN NOW'}
+}
+</script>
+</body>
+</html>
