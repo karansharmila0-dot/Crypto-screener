@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Binance Marubozu Scanner</title>
+<title>Binance Marubozu Scanner - 180 Days</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -71,7 +71,7 @@ a{color:#60a5fa;text-decoration:none}
 <div class="container">
 
 <h2>Binance Marubozu Scanner</h2>
-<div class="sub">Bearish Marubozu + Green Recovery | Daily Timeframe</div>
+<div class="sub">Bearish Marubozu + Green Recovery | 180 Days</div>
 
 <div class="panel">
  <label for="strength">Marubozu Body Strength</label>
@@ -129,7 +129,7 @@ a{color:#60a5fa;text-decoration:none}
  <b>Scanner Conditions</b><br>
  1. All active Binance USDT Spot trading pairs.<br>
  2. Daily (1D) timeframe.<br>
- 3. Last 60 days lookback, based on closed candles.<br>
+ 3. Last 180 days lookback, based on closed candles.<br>
  4. Red Marubozu candle: body/range ≥ selected 0.7, 0.8 or 0.9.<br>
  5. Red candle Open to Close fall ≥ 6%.<br>
  6. Immediately next candle must be Green.<br>
@@ -143,7 +143,8 @@ a{color:#60a5fa;text-decoration:none}
 
 <script>
 const API = "https://api.binance.com";
-const LOOKBACK = 60;
+const LOOKBACK = 180;
+const CANDLE_LIMIT = 183;
 const CONCURRENCY = 6;
 
 const $ = id => document.getElementById(id);
@@ -230,7 +231,7 @@ function checkPattern(candles,threshold,now){
   const fall=((open-close)/open)*100;
   if(fall<6) continue;
 
-  // Red candle must be within last 60 days
+  // Red candle must be within last 180 days
   if(candleTime<cutoff) continue;
 
   // Next candle must be Green
@@ -308,7 +309,7 @@ async function startScan(){
 
      const candles=await fetchJSON(
       API+"/api/v3/klines?symbol="+symbol+
-      "&interval=1d&limit=62"
+      "&interval=1d&limit="+CANDLE_LIMIT
      );
 
      const signal=checkPattern(candles,threshold,now);
