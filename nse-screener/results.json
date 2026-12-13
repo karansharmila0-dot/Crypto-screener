@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-12T19:28:02.061726+05:30",
+  "updated_at": "2026-12-13T09:01:00.307008+05:30",
   "lookback_days": 30,
-  "total_matches": 66,
+  "total_matches": 55,
   "conditions": {
     "minimum_movement_percent": 6.0,
     "minimum_opening_price": 250.0,
@@ -29,7 +29,7 @@
       "movement": 14.56,
       "candle_high": 316.81,
       "previous_trading_day": "2026-12-08",
-      "previous_volume": 2241661,
+      "previous_volume": 2497396,
       "current_volume": 25549204
     },
     {
@@ -40,7 +40,7 @@
       "movement": 7.13,
       "candle_high": 275.0,
       "previous_trading_day": "2026-12-08",
-      "previous_volume": 550273,
+      "previous_volume": 621915,
       "current_volume": 869888
     },
     {
@@ -52,7 +52,7 @@
       "candle_high": 556.05,
       "previous_trading_day": "2026-12-07",
       "previous_volume": 624769,
-      "current_volume": 1471338
+      "current_volume": 1496616
     },
     {
       "date": "2026-12-08",
@@ -63,7 +63,7 @@
       "candle_high": 689.9,
       "previous_trading_day": "2026-12-07",
       "previous_volume": 9059455,
-      "current_volume": 5080001
+      "current_volume": 5589414
     },
     {
       "date": "2026-12-08",
@@ -74,7 +74,7 @@
       "candle_high": 680.15,
       "previous_trading_day": "2026-12-07",
       "previous_volume": 121462,
-      "current_volume": 11643777
+      "current_volume": 11770216
     },
     {
       "date": "2026-12-07",
@@ -84,8 +84,8 @@
       "movement": 6.12,
       "candle_high": 1195.9,
       "previous_trading_day": "2026-12-04",
-      "previous_volume": 429445,
-      "current_volume": 1728682
+      "previous_volume": 416033,
+      "current_volume": 1642901
     },
     {
       "date": "2026-12-07",
@@ -95,7 +95,7 @@
       "movement": 15.3,
       "candle_high": 662.65,
       "previous_trading_day": "2026-12-04",
-      "previous_volume": 11083848,
+      "previous_volume": 11050505,
       "current_volume": 9059455
     },
     {
@@ -106,8 +106,8 @@
       "movement": 7.23,
       "candle_high": 349.25,
       "previous_trading_day": "2026-12-04",
-      "previous_volume": 293489,
-      "current_volume": 1482693
+      "previous_volume": 266837,
+      "current_volume": 1417434
     },
     {
       "date": "2026-12-04",
@@ -118,7 +118,7 @@
       "candle_high": 714.0,
       "previous_trading_day": "2026-12-03",
       "previous_volume": 812106,
-      "current_volume": 8207623
+      "current_volume": 8510180
     },
     {
       "date": "2026-12-04",
@@ -128,19 +128,8 @@
       "movement": 8.57,
       "candle_high": 419.25,
       "previous_trading_day": "2026-12-03",
-      "previous_volume": 127371,
-      "current_volume": 2631464
-    },
-    {
-      "date": "2026-12-04",
-      "symbol": "EMUDHRA",
-      "open": 410.0,
-      "day_high": 442.65,
-      "movement": 7.96,
-      "candle_high": 442.65,
-      "previous_trading_day": "2026-12-03",
-      "previous_volume": 1272022,
-      "current_volume": 924044
+      "previous_volume": 124712,
+      "current_volume": 2626820
     },
     {
       "date": "2026-12-03",
@@ -162,7 +151,7 @@
       "candle_high": 763.0,
       "previous_trading_day": "2026-12-02",
       "previous_volume": 1795002,
-      "current_volume": 1320328
+      "current_volume": 1274466
     },
     {
       "date": "2026-12-02",
@@ -173,7 +162,7 @@
       "candle_high": 455.75,
       "previous_trading_day": "2026-12-01",
       "previous_volume": 546212,
-      "current_volume": 1941166
+      "current_volume": 1844835
     },
     {
       "date": "2026-12-02",
@@ -183,7 +172,7 @@
       "movement": 19.04,
       "candle_high": 384.5,
       "previous_trading_day": "2026-12-01",
-      "previous_volume": 44228209,
+      "previous_volume": 43864423,
       "current_volume": 74776429
     },
     {
@@ -194,8 +183,8 @@
       "movement": 7.43,
       "candle_high": 1525.5,
       "previous_trading_day": "2026-12-01",
-      "previous_volume": 2130749,
-      "current_volume": 1435626
+      "previous_volume": 2122129,
+      "current_volume": 1524004
     },
     {
       "date": "2026-12-01",
@@ -206,7 +195,7 @@
       "candle_high": 304.3,
       "previous_trading_day": "2026-11-30",
       "previous_volume": 1955487,
-      "current_volume": 1927270
+      "current_volume": 1878670
     },
     {
       "date": "2026-12-01",
@@ -239,7 +228,7 @@
       "candle_high": 332.85,
       "previous_trading_day": "2026-11-30",
       "previous_volume": 3427850,
-      "current_volume": 44228209
+      "current_volume": 43864423
     },
     {
       "date": "2026-12-01",
@@ -282,7 +271,7 @@
       "movement": 8.34,
       "candle_high": 472.6,
       "previous_trading_day": "2026-11-27",
-      "previous_volume": 2430319,
+      "previous_volume": 1938123,
       "current_volume": 5067609
     },
     {
@@ -293,7 +282,7 @@
       "movement": 7.78,
       "candle_high": 422.0,
       "previous_trading_day": "2026-11-27",
-      "previous_volume": 19709531,
+      "previous_volume": 19276726,
       "current_volume": 31696614
     },
     {
@@ -304,8 +293,8 @@
       "movement": 7.1,
       "candle_high": 1294.1,
       "previous_trading_day": "2026-11-26",
-      "previous_volume": 272421,
-      "current_volume": 1475290
+      "previous_volume": 288785,
+      "current_volume": 1365851
     },
     {
       "date": "2026-11-27",
@@ -371,7 +360,7 @@
       "candle_high": 1313.3,
       "previous_trading_day": "2026-11-26",
       "previous_volume": 337114,
-      "current_volume": 1500028
+      "current_volume": 1591601
     },
     {
       "date": "2026-11-26",
@@ -382,7 +371,7 @@
       "candle_high": 1530.0,
       "previous_trading_day": "2026-11-25",
       "previous_volume": 256345,
-      "current_volume": 595224
+      "current_volume": 612324
     },
     {
       "date": "2026-11-26",
@@ -414,8 +403,8 @@
       "movement": 8.57,
       "candle_high": 1105.9,
       "previous_trading_day": "2026-11-19",
-      "previous_volume": 438679,
-      "current_volume": 1824878
+      "previous_volume": 448806,
+      "current_volume": 1834428
     },
     {
       "date": "2026-11-20",
@@ -436,7 +425,7 @@
       "movement": 9.06,
       "candle_high": 337.1,
       "previous_trading_day": "2026-11-19",
-      "previous_volume": 900149,
+      "previous_volume": 872927,
       "current_volume": 5072703
     },
     {
@@ -447,8 +436,8 @@
       "movement": 6.25,
       "candle_high": 781.8,
       "previous_trading_day": "2026-11-19",
-      "previous_volume": 373933,
-      "current_volume": 2570292
+      "previous_volume": 367232,
+      "current_volume": 2640014
     },
     {
       "date": "2026-11-19",
@@ -458,8 +447,8 @@
       "movement": 16.97,
       "candle_high": 826.3,
       "previous_trading_day": "2026-11-18",
-      "previous_volume": 232646,
-      "current_volume": 5689629
+      "previous_volume": 239619,
+      "current_volume": 5687642
     },
     {
       "date": "2026-11-19",
@@ -469,8 +458,8 @@
       "movement": 6.92,
       "candle_high": 366.75,
       "previous_trading_day": "2026-11-18",
-      "previous_volume": 206761,
-      "current_volume": 1585109
+      "previous_volume": 231696,
+      "current_volume": 1575804
     },
     {
       "date": "2026-11-18",
@@ -481,7 +470,7 @@
       "candle_high": 382.65,
       "previous_trading_day": "2026-11-17",
       "previous_volume": 202492,
-      "current_volume": 19722102
+      "current_volume": 19899052
     },
     {
       "date": "2026-11-18",
@@ -623,118 +612,8 @@
       "movement": 8.37,
       "candle_high": 1305.8,
       "previous_trading_day": "2026-11-12",
-      "previous_volume": 640940,
-      "current_volume": 1695221
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "SYMBIOTEC",
-      "open": 1538.4,
-      "day_high": 1654.7,
-      "movement": 7.56,
-      "candle_high": 1654.7,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 345743,
-      "current_volume": 979966
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "SHILPAMED",
-      "open": 942.6,
-      "day_high": 1005.0,
-      "movement": 6.62,
-      "candle_high": 1005.0,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 663021,
-      "current_volume": 915313
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "SFCTECH",
-      "open": 428.15,
-      "day_high": 471.3,
-      "movement": 10.08,
-      "candle_high": 471.3,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 1641865,
-      "current_volume": 1841065
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "RAYMONDREL",
-      "open": 557.0,
-      "day_high": 601.4,
-      "movement": 7.97,
-      "candle_high": 601.4,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 375752,
-      "current_volume": 799180
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "PREMEXPLN",
-      "open": 544.3,
-      "day_high": 624.0,
-      "movement": 14.64,
-      "candle_high": 624.0,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 365532,
-      "current_volume": 731634
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "POLICYBZR",
-      "open": 976.4,
-      "day_high": 1050.1,
-      "movement": 7.55,
-      "candle_high": 1050.1,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 3788817,
-      "current_volume": 5290472
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "PAYTM",
-      "open": 1789.4,
-      "day_high": 1925.0,
-      "movement": 7.58,
-      "candle_high": 1925.0,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 2993374,
-      "current_volume": 8792568
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "INDGN",
-      "open": 616.0,
-      "day_high": 672.2,
-      "movement": 9.12,
-      "candle_high": 672.2,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 481182,
-      "current_volume": 2848427
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "GODREJIND",
-      "open": 975.0,
-      "day_high": 1098.75,
-      "movement": 12.69,
-      "candle_high": 1098.75,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 246636,
-      "current_volume": 4543310
-    },
-    {
-      "date": "2026-11-12",
-      "symbol": "AARTIPHARM",
-      "open": 927.5,
-      "day_high": 1019.0,
-      "movement": 9.87,
-      "candle_high": 1019.0,
-      "previous_trading_day": "2026-11-11",
-      "previous_volume": 332948,
-      "current_volume": 1779915
+      "previous_volume": 630560,
+      "current_volume": 1728157
     }
   ]
 }
