@@ -1,139 +1,374 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Daily Crypto Tweezer Top Screener</title>
+<title>Binance Marubozu Scanner</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:#10151f;color:#e8edf5;font-family:Arial,sans-serif}
-.container{max-width:1100px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-h1{font-size:23px;margin:4px 0 8px}.sub{color:#9eabbc;font-size:13px;margin-bottom:18px}
-.panel{background:#192231;border:1px solid #2b394d;border-radius:13px;padding:15px;margin:12px 0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#111a27;border-radius:10px;padding:12px}.stat b{display:block;font-size:21px;margin-top:5px}.muted{color:#9eabbc;font-size:12px}
-button{border:0;border-radius:9px;padding:11px 16px;background:#e5ad45;color:#171717;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}
-.progress{height:7px;background:#293649;border-radius:10px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:#e5ad45;transition:width .2s}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid #2b394d;font-size:13px}th{color:#aebacc;font-weight:600}td b{color:#fff}.green{color:#48d597}.red{color:#ff7777}.empty{text-align:center;padding:28px;color:#aebacc}
-.note{font-size:12px;color:#9eabbc;line-height:1.6}.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#26364a;color:#e8edf5;font-size:11px}
-@media(max-width:600px){body{padding:12px}h1{font-size:19px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:9px}.stat b{font-size:17px}}
+*{box-sizing:border-box}
+body{
+ margin:0;padding:16px;background:#10151f;
+ color:#e8edf5;font-family:Arial,sans-serif
+}
+.container{max-width:1100px;margin:auto}
+h2{margin:5px 0 8px;font-size:23px}
+.sub{color:#9ba9bc;font-size:13px;margin-bottom:20px}
+.panel{
+ background:#1a2332;border:1px solid #303d50;
+ border-radius:12px;padding:16px;margin-bottom:15px
+}
+label{display:block;font-size:13px;color:#b8c5d6;margin-bottom:8px}
+select,button{
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #40516a;background:#101927;
+ color:white;font-size:15px
+}
+button{
+ background:#2563eb;border:0;font-weight:bold;
+ cursor:pointer;margin-top:12px
+}
+button:disabled{opacity:.5}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:10px;margin-bottom:15px
+}
+.stat{
+ background:#1a2332;padding:13px;border-radius:10px;
+ border:1px solid #303d50
+}
+.stat small{color:#9ba9bc;font-size:11px}
+.stat strong{display:block;font-size:21px;margin-top:7px}
+#status{font-size:13px;color:#aab9cc;margin:12px 0}
+.progress{
+ height:8px;background:#303d50;border-radius:10px;
+ overflow:hidden;margin-top:10px
+}
+#bar{height:100%;width:0;background:#3b82f6}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{
+ padding:12px 9px;text-align:left;
+ border-bottom:1px solid #303d50;font-size:13px
+}
+th{color:#9ba9bc;font-weight:normal}
+.green{color:#22c55e;font-weight:bold}
+.red{color:#ef6666;font-weight:bold}
+.muted{color:#9ba9bc}
+#results tr{cursor:pointer}
+#results tr:hover{background:#263247}
+.note{font-size:12px;color:#91a0b4;line-height:1.6}
+a{color:#60a5fa;text-decoration:none}
+@media(max-width:550px){
+ body{padding:11px}
+ .stats{gap:6px}
+ .stat{padding:10px}
+ .stat strong{font-size:17px}
+}
 </style>
 </head>
 <body>
 <div class="container">
-  <div class="top">
-    <div><h1>Daily Crypto Tweezer Top Screener</h1><div class="sub">BINANCE FUTURES · USDT PERPETUAL · 1D candles</div></div>
-    <button id="scanBtn" onclick="startScan()">SCAN NOW</button>
-  </div>
-  <div class="panel">
-    <div class="stats">
-      <div class="stat"><span class="muted">Matching patterns</span><b id="matches">—</b></div>
-      <div class="stat"><span class="muted">Symbols scanned</span><b id="scanned">—</b></div>
-      <div class="stat"><span class="muted">Lookback</span><b>30 days</b></div>
-    </div>
-    <div class="progress"><div class="bar" id="bar"></div></div>
-    <div class="muted" id="status" style="margin-top:9px">Ready to scan. Only completed daily candles are considered.</div>
-  </div>
-  <div class="panel">
-    <div class="top"><b>Latest patterns first</b><span class="pill">High difference ≤ 0.30%</span></div>
-    <div class="tablewrap">
-      <table><thead><tr><th>#</th><th>Symbol</th><th>Pattern date</th><th>Green candle high</th><th>Red candle high</th><th>Difference</th></tr></thead>
-      <tbody id="results"><tr><td colspan="6" class="empty">Press SCAN NOW to find patterns.</td></tr></tbody></table>
-    </div>
-  </div>
-  <div class="panel note">
-    <b>Rules:</b> Previous candle must be green (close &gt; open), next candle must be red (close &lt; open). Their highs may differ by a maximum of 0.30%, calculated against the green candle's high. Low matching is not required. Green and red candles must have a similar visual shape: body, upper wick and lower wick proportions must each be within 15 percentage points. Each coin appears only once, showing its latest matching pattern. Pattern date is the red candle's closing date. The current unfinished daily candle is ignored.
-    <br><br><b>Note:</b> This is a pattern scanner, not a trade signal. Check price action and risk before entering a trade.
-  </div>
+
+<h2>Binance Marubozu Scanner</h2>
+<div class="sub">Bearish Marubozu + Green Recovery | Daily Timeframe</div>
+
+<div class="panel">
+ <label for="strength">Marubozu Body Strength</label>
+ <select id="strength">
+  <option value="0.8">0.8 (80% Body)</option>
+  <option value="0.9">0.9 (90% Body)</option>
+ </select>
+ <button id="scanBtn" onclick="startScan()">START SCAN</button>
+ <div id="status">Ready to scan all Binance USDT Spot pairs.</div>
+ <div class="progress"><div id="bar"></div></div>
 </div>
+
+<div class="stats">
+ <div class="stat">
+  <small>Total USDT Pairs</small>
+  <strong id="total">0</strong>
+ </div>
+ <div class="stat">
+  <small>Scanned</small>
+  <strong id="scanned">0</strong>
+ </div>
+ <div class="stat">
+  <small>Matching Signals</small>
+  <strong id="matches">0</strong>
+ </div>
+</div>
+
+<div class="panel">
+ <div style="font-weight:bold;margin-bottom:12px">
+  Scanner Results <span class="muted" style="font-weight:normal">(Latest first)</span>
+ </div>
+ <div class="tablewrap">
+ <table>
+  <thead>
+   <tr>
+    <th>Coin</th>
+    <th>Red Candle Date</th>
+    <th>Fall %</th>
+    <th>Body Ratio</th>
+    <th>Price</th>
+   </tr>
+  </thead>
+  <tbody id="results">
+   <tr><td colspan="5" class="muted">No scan performed yet.</td></tr>
+  </tbody>
+ </table>
+ </div>
+</div>
+
+<div class="panel note">
+ <b>Scanner Conditions</b><br>
+ 1. All active Binance USDT Spot trading pairs.<br>
+ 2. Daily (1D) timeframe.<br>
+ 3. Last 30 days lookback, based on closed candles.<br>
+ 4. Red Marubozu candle: body/range ≥ selected 0.8 or 0.9.<br>
+ 5. Red candle Open to Close fall ≥ 6%.<br>
+ 6. Immediately next candle must be Green.<br>
+ 7. Green candle Low ≥ previous Red candle Low.<br>
+ 8. Only the latest matching signal per coin is displayed.<br><br>
+ <b>Note:</b> Current incomplete daily candle is ignored.
+ All calculations use Binance UTC daily candles.
+</div>
+
+</div>
+
 <script>
-const BASE='https://fapi.binance.com';
-const LOOKBACK_DAYS=30, MAX_DIFF_PCT=0.30, CONCURRENCY=8;
-const $=id=>document.getElementById(id);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-async function getJSON(url){
-  const res=await fetch(url);
-  if(!res.ok) throw new Error('HTTP '+res.status);
-  return res.json();
+const API = "https://api.binance.com";
+const LOOKBACK = 30;
+const CONCURRENCY = 6;
+
+const $ = id => document.getElementById(id);
+
+function sleep(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
 }
-async function worker(items,fn,limit){
-  let next=0,done=0;const out=[];
-  async function run(){
-    while(true){
-      const i=next++;if(i>=items.length)return;
-      try{const v=await fn(items[i]);if(v)out.push(...v)}catch(e){}
-      done++;$('scanned').textContent=done+' / '+items.length;
-      $('bar').style.width=(done/items.length*100).toFixed(1)+'%';
-    }
+
+async function fetchJSON(url,attempt=0){
+ try{
+  const response=await fetch(url);
+
+  if(response.status===429 || response.status===418){
+   if(attempt>=4) throw new Error("Binance rate limit");
+   await sleep(3000*(attempt+1));
+   return fetchJSON(url,attempt+1);
   }
-  await Promise.all(Array.from({length:limit},run));return out;
+
+  if(!response.ok){
+   if(attempt<2){
+    await sleep(1000);
+    return fetchJSON(url,attempt+1);
+   }
+   throw new Error("HTTP "+response.status);
+  }
+
+  return await response.json();
+
+ }catch(error){
+  if(attempt<2){
+   await sleep(1000);
+   return fetchJSON(url,attempt+1);
+  }
+  throw error;
+ }
 }
+
+function formatDate(timestamp){
+ return new Date(timestamp).toLocaleDateString(
+  "en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}
+ );
+}
+
+function checkPattern(candles,threshold,now){
+ const cutoff=now-LOOKBACK*24*60*60*1000;
+
+ let latest=null;
+
+ for(let i=0;i<candles.length-1;i++){
+  const red=candles[i];
+  const green=candles[i+1];
+
+  const [time,o,h,l,c,volume,closeTime]=red;
+  const [gTime,gO,gH,gL,gC,gVolume,gCloseTime]=green;
+
+  const open=Number(o);
+  const high=Number(h);
+  const low=Number(l);
+  const close=Number(c);
+
+  const greenOpen=Number(gO);
+  const greenClose=Number(gC);
+  const greenLow=Number(gL);
+
+  const candleTime=Number(time);
+  const candleCloseTime=Number(closeTime);
+  const nextCloseTime=Number(gCloseTime);
+
+  // Only fully closed candles
+  if(candleCloseTime>=now || nextCloseTime>=now) continue;
+
+  // Red Marubozu
+  if(close>=open) continue;
+
+  const range=high-low;
+  if(range<=0) continue;
+
+  const bodyRatio=(open-close)/range;
+  if(bodyRatio<threshold) continue;
+
+  // Minimum 6% fall from Open to Close
+  const fall=((open-close)/open)*100;
+  if(fall<6) continue;
+
+  // Red candle must be within last 30 days
+  if(candleTime<cutoff) continue;
+
+  // Next candle must be Green
+  if(greenClose<=greenOpen) continue;
+
+  // Green candle Low must not break Red candle Low
+  if(greenLow<low) continue;
+
+  const signal={
+   date:candleTime,
+   fall:fall,
+   ratio:bodyRatio,
+   price:greenClose
+  };
+
+  if(!latest || signal.date>latest.date){
+   latest=signal;
+  }
+ }
+
+ return latest;
+}
+
 async function startScan(){
-  const btn=$('scanBtn');btn.disabled=true;btn.textContent='SCANNING…';
-  $('matches').textContent='0';$('scanned').textContent='0';$('bar').style.width='0%';
-  $('results').innerHTML='<tr><td colspan="6" class="empty">Scanning Binance Futures symbols…</td></tr>';
-  $('status').textContent='Loading USDT perpetual symbols…';
-  try{
-    const info=await getJSON(BASE+'/fapi/v1/exchangeInfo');
-    const symbols=info.symbols.filter(s=>s.status==='TRADING'&&s.contractType==='PERPETUAL'&&s.quoteAsset==='USDT').map(s=>s.symbol);
-    $('status').textContent='Scanning '+symbols.length+' USDT perpetual symbols for the last 30 days…';
-    const cutoff=Date.now()-LOOKBACK_DAYS*24*60*60*1000;
-    const found=await worker(symbols,async symbol=>{
-      const candles=await getJSON(BASE+'/fapi/v1/klines?symbol='+symbol+'&interval=1d&limit=33');
-      const closed=candles.filter(c=>Number(c[6])<Date.now());
-      const rows=[];
-      for(let i=1;i<closed.length;i++){
-        const a=closed[i-1],b=closed[i];
-        const patternTime=Number(b[6]);
-        if(patternTime<cutoff)continue;
-        const aOpen=+a[1],aHigh=+a[2],aLow=+a[3],aClose=+a[4];
-        const bOpen=+b[1],bHigh=+b[2],bLow=+b[3],bClose=+b[4];
-        if(!(aClose>aOpen && bClose<bOpen))continue;
+ const btn=$("scanBtn");
+ if(btn.disabled)return;
 
-        // Compare visual candle shapes: body, upper wick and lower wick
-        // as percentages of each candle's total range.
-        const shapeTolerance=15; // percentage points
-        function candleShape(o,h,l,c){
-          const range=h-l;
-          if(range<=0)return null;
-          return {
-            body:Math.abs(c-o)/range*100,
-            upper:(h-Math.max(o,c))/range*100,
-            lower:(Math.min(o,c)-l)/range*100
-          };
-        }
-        const greenShape=candleShape(aOpen,aHigh,aLow,aClose);
-        const redShape=candleShape(bOpen,bHigh,bLow,bClose);
-        if(!greenShape || !redShape)continue;
-        const shapesSimilar =
-          Math.abs(greenShape.body-redShape.body)<=shapeTolerance &&
-          Math.abs(greenShape.upper-redShape.upper)<=shapeTolerance &&
-          Math.abs(greenShape.lower-redShape.lower)<=shapeTolerance;
-        if(!shapesSimilar)continue;
+ btn.disabled=true;
+ $("results").innerHTML=
+  '<tr><td colspan="5" class="muted">Scanning Binance pairs...</td></tr>';
 
-        const diff=Math.abs(aHigh-bHigh)/aHigh*100;
-        if(diff<=MAX_DIFF_PCT){
-          rows.push({symbol,date:new Date(patternTime).toISOString().slice(0,10),greenHigh:aHigh,redHigh:bHigh,diff,time:patternTime});
-        }
-      }
-      return rows;
-    },CONCURRENCY);
-    // Keep only the newest matching pattern for each coin.
-    const latestBySymbol=new Map();
-    for(const row of found){
-      const oldRow=latestBySymbol.get(row.symbol);
-      if(!oldRow || row.time>oldRow.time) latestBySymbol.set(row.symbol,row);
+ $("total").textContent="0";
+ $("scanned").textContent="0";
+ $("matches").textContent="0";
+ $("bar").style.width="0%";
+
+ const threshold=Number($("strength").value);
+ const now=Date.now();
+
+ try{
+  $("status").textContent="Loading Binance trading pairs...";
+
+  const info=await fetchJSON(API+"/api/v3/exchangeInfo");
+
+  const symbols=info.symbols.filter(s=>
+   s.status==="TRADING" &&
+   s.quoteAsset==="USDT" &&
+   s.isSpotTradingAllowed===true
+  ).map(s=>s.symbol);
+
+  const total=symbols.length;
+  $("total").textContent=total;
+
+  let scanned=0;
+  let errors=0;
+  const results=[];
+
+  $("status").textContent="Scanning "+total+" USDT pairs...";
+
+  async function worker(){
+   while(true){
+    const index=nextIndex++;
+    if(index>=total)return;
+
+    const symbol=symbols[index];
+
+    try{
+     const candles=await fetchJSON(
+      API+"/api/v3/klines?symbol="+symbol+
+      "&interval=1d&limit=32"
+     );
+
+     const signal=checkPattern(candles,threshold,now);
+
+     if(signal){
+      results.push({
+       symbol,
+       ...signal
+      });
+     }
+
+    }catch(error){
+     errors++;
     }
-    const uniqueFound=Array.from(latestBySymbol.values()).sort((a,b)=>b.time-a.time);
-    $('matches').textContent=uniqueFound.length;
-    if(!uniqueFound.length){
-      $('results').innerHTML='<tr><td colspan="6" class="empty">No matching patterns found in the last 30 days.</td></tr>';
-    }else{
-      $('results').innerHTML=uniqueFound.map((r,i)=>'<tr><td>'+(i+1)+'</td><td><b>'+r.symbol.replace('USDT','')+'</b><span class="muted">/ USDT</span></td><td>'+r.date+'</td><td class="green">'+r.greenHigh+'</td><td class="red">'+r.redHigh+'</td><td>'+r.diff.toFixed(3)+'%</td></tr>').join('');
+
+    scanned++;
+
+    $("scanned").textContent=scanned;
+    $("matches").textContent=results.length;
+    $("bar").style.width=(scanned/total*100)+"%";
+
+    if(scanned%10===0 || scanned===total){
+     $("status").textContent=
+      "Scanning: "+scanned+" / "+total+
+      " | Signals: "+results.length+
+      " | Errors: "+errors;
+     renderResults(results);
     }
-    $('status').textContent='Scan complete. Results sorted newest to oldest.';
-  }catch(e){
-    $('status').textContent='Scan failed: '+e.message+'. Please try again.';
-    $('results').innerHTML='<tr><td colspan="6" class="empty">Could not complete scan. Check your internet connection and retry.</td></tr>';
-  }finally{btn.disabled=false;btn.textContent='SCAN NOW'}
+   }
+  }
+
+  let nextIndex=0;
+
+  await Promise.all(
+   Array.from({length:CONCURRENCY},()=>worker())
+  );
+
+  renderResults(results);
+
+  $("status").textContent=
+   "Scan completed! "+scanned+" pairs scanned. "+
+   results.length+" matching signals. Errors: "+errors;
+
+ }catch(error){
+  $("status").textContent="Scan failed: "+error.message+
+   ". Please try again later.";
+ }finally{
+  btn.disabled=false;
+ }
+}
+
+function renderResults(results){
+ const sorted=[...results].sort((a,b)=>b.date-a.date);
+
+ if(!sorted.length){
+  $("results").innerHTML=
+   '<tr><td colspan="5" class="muted">No matching coins found.</td></tr>';
+  return;
+ }
+
+ $("results").innerHTML=sorted.map(r=>{
+  const url="https://www.binance.com/en/trade/"+
+   r.symbol.replace("USDT","_USDT");
+
+  return `
+   <tr onclick="window.open('${url}','_blank')">
+    <td><b>${r.symbol}</b></td>
+    <td>${formatDate(r.date)}</td>
+    <td class="red">-${r.fall.toFixed(2)}%</td>
+    <td>${r.ratio.toFixed(3)}</td>
+    <td>${Number(r.price).toPrecision(7)}</td>
+   </tr>
+  `;
+ }).join("");
 }
 </script>
 </body>
