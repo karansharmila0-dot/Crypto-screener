@@ -76,10 +76,13 @@ a{color:#60a5fa;text-decoration:none}
 <div class="panel">
  <label for="strength">Marubozu Body Strength</label>
  <select id="strength">
+  <option value="0.7">0.7 (70% Body)</option>
   <option value="0.8">0.8 (80% Body)</option>
   <option value="0.9">0.9 (90% Body)</option>
  </select>
+
  <button id="scanBtn" onclick="startScan()">START SCAN</button>
+
  <div id="status">Ready to scan all Binance USDT Spot pairs.</div>
  <div class="progress"><div id="bar"></div></div>
 </div>
@@ -103,6 +106,7 @@ a{color:#60a5fa;text-decoration:none}
  <div style="font-weight:bold;margin-bottom:12px">
   Scanner Results <span class="muted" style="font-weight:normal">(Latest first)</span>
  </div>
+
  <div class="tablewrap">
  <table>
   <thead>
@@ -125,8 +129,8 @@ a{color:#60a5fa;text-decoration:none}
  <b>Scanner Conditions</b><br>
  1. All active Binance USDT Spot trading pairs.<br>
  2. Daily (1D) timeframe.<br>
- 3. Last 30 days lookback, based on closed candles.<br>
- 4. Red Marubozu candle: body/range ≥ selected 0.8 or 0.9.<br>
+ 3. Last 60 days lookback, based on closed candles.<br>
+ 4. Red Marubozu candle: body/range ≥ selected 0.7, 0.8 or 0.9.<br>
  5. Red candle Open to Close fall ≥ 6%.<br>
  6. Immediately next candle must be Green.<br>
  7. Green candle Low ≥ previous Red candle Low.<br>
@@ -139,7 +143,7 @@ a{color:#60a5fa;text-decoration:none}
 
 <script>
 const API = "https://api.binance.com";
-const LOOKBACK = 30;
+const LOOKBACK = 60;
 const CONCURRENCY = 6;
 
 const $ = id => document.getElementById(id);
@@ -179,16 +183,18 @@ async function fetchJSON(url,attempt=0){
 
 function formatDate(timestamp){
  return new Date(timestamp).toLocaleDateString(
-  "en-IN",{day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}
+  "en-IN",
+  {day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}
  );
 }
 
 function checkPattern(candles,threshold,now){
- const cutoff=now-LOOKBACK*24*60*60*1000;
 
+ const cutoff=now-LOOKBACK*24*60*60*1000;
  let latest=null;
 
  for(let i=0;i<candles.length-1;i++){
+
   const red=candles[i];
   const green=candles[i+1];
 
@@ -224,7 +230,7 @@ function checkPattern(candles,threshold,now){
   const fall=((open-close)/open)*100;
   if(fall<6) continue;
 
-  // Red candle must be within last 30 days
+  // Red candle must be within last 60 days
   if(candleTime<cutoff) continue;
 
   // Next candle must be Green
@@ -249,10 +255,12 @@ function checkPattern(candles,threshold,now){
 }
 
 async function startScan(){
+
  const btn=$("scanBtn");
  if(btn.disabled)return;
 
  btn.disabled=true;
+
  $("results").innerHTML=
   '<tr><td colspan="5" class="muted">Scanning Binance pairs...</td></tr>';
 
@@ -265,6 +273,7 @@ async function startScan(){
  const now=Date.now();
 
  try{
+
   $("status").textContent="Loading Binance trading pairs...";
 
   const info=await fetchJSON(API+"/api/v3/exchangeInfo");
@@ -284,17 +293,22 @@ async function startScan(){
 
   $("status").textContent="Scanning "+total+" USDT pairs...";
 
+  let nextIndex=0;
+
   async function worker(){
+
    while(true){
+
     const index=nextIndex++;
     if(index>=total)return;
 
     const symbol=symbols[index];
 
     try{
+
      const candles=await fetchJSON(
       API+"/api/v3/klines?symbol="+symbol+
-      "&interval=1d&limit=32"
+      "&interval=1d&limit=62"
      );
 
      const signal=checkPattern(candles,threshold,now);
@@ -317,16 +331,16 @@ async function startScan(){
     $("bar").style.width=(scanned/total*100)+"%";
 
     if(scanned%10===0 || scanned===total){
+
      $("status").textContent=
       "Scanning: "+scanned+" / "+total+
       " | Signals: "+results.length+
       " | Errors: "+errors;
+
      renderResults(results);
     }
    }
   }
-
-  let nextIndex=0;
 
   await Promise.all(
    Array.from({length:CONCURRENCY},()=>worker())
@@ -339,23 +353,30 @@ async function startScan(){
    results.length+" matching signals. Errors: "+errors;
 
  }catch(error){
+
   $("status").textContent="Scan failed: "+error.message+
    ". Please try again later.";
+
  }finally{
+
   btn.disabled=false;
  }
 }
 
 function renderResults(results){
+
  const sorted=[...results].sort((a,b)=>b.date-a.date);
 
  if(!sorted.length){
+
   $("results").innerHTML=
    '<tr><td colspan="5" class="muted">No matching coins found.</td></tr>';
+
   return;
  }
 
  $("results").innerHTML=sorted.map(r=>{
+
   const url="https://www.binance.com/en/trade/"+
    r.symbol.replace("USDT","_USDT");
 
@@ -368,8 +389,10 @@ function renderResults(results){
     <td>${Number(r.price).toPrecision(7)}</td>
    </tr>
   `;
+
  }).join("");
 }
+
 </script>
 </body>
 </html>
