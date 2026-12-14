@@ -1,7 +1,7 @@
 
 name: NSE Stock Scanner
 
-"on":
+on:
   push:
     branches:
       - main
@@ -28,7 +28,7 @@ jobs:
       - name: Install dependencies
         run: pip install -r nse-screener/requirements.txt
 
-      - name: Run NSE scanner
+      - name: Run NSE Scanner
         run: python nse-screener/scanner.py
 
       - name: Save scanner results
