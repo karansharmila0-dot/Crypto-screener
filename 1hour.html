@@ -30,12 +30,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stat span{font-size:11px;color:#9eacc0}
 .status{font-size:13px;color:#b8c5d8;margin-top:10px;line-height:1.5}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12px;min-width:850px}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:950px}
 th,td{padding:11px 9px;border-bottom:1px solid #2a394e;text-align:left;white-space:nowrap}
 th{color:#9eacc0;background:#142033}
 .green{color:#36d6a1}
 .red{color:#ff7777}
 .note{font-size:12px;color:#9eacc0;line-height:1.7}
+.mode-info{font-size:12px;color:#9eacc0;margin-top:8px;line-height:1.5}
 @media(max-width:600px){
  body{padding:10px}
  .controls{grid-template-columns:1fr}
@@ -52,6 +53,17 @@ th{color:#9eacc0;background:#142033}
 
 <div class="panel">
  <div class="controls">
+  <div>
+   <label>Scan Mode</label>
+   <select id="scanMode">
+    <option value="normal">Normal Scan</option>
+    <option value="ema">10 EMA Momentum Scan</option>
+   </select>
+   <div class="mode-info" id="modeInfo">
+    Normal scan: No EMA condition.
+   </div>
+  </div>
+
   <div>
    <label>Marubozu Body / Range Ratio</label>
    <select id="ratio">
@@ -98,6 +110,8 @@ th{color:#9eacc0;background:#142033}
     <th>Green Close (IST)</th>
     <th>Red Fall %</th>
     <th>Body Ratio</th>
+    <th>Red Open</th>
+    <th>10 EMA</th>
     <th>Red Low</th>
     <th>Green Low</th>
     <th>Red High</th>
@@ -105,25 +119,27 @@ th{color:#9eacc0;background:#142033}
    </tr>
   </thead>
   <tbody id="results">
-   <tr><td colspan="9" style="text-align:center;color:#9eacc0">No results yet</td></tr>
+   <tr><td colspan="11" style="text-align:center;color:#9eacc0">No results yet</td></tr>
   </tbody>
  </table>
  </div>
 </div>
 
 <div class="panel note">
- <b>Scanner Conditions:</b><br>
+ <b>Common Scanner Conditions:</b><br>
  1. Binance USDT Perpetual Futures.<br>
  2. 4H timeframe and 30 days lookback.<br>
  3. First candle must be Red Marubozu.<br>
  4. Red candle movement according to selected option.<br>
- 5. Marubozu body/range ratio according to selected option.<br>
+ 5. Body/range ratio according to selected option.<br>
  6. Immediately next candle must be Green.<br>
  7. Green Low must be equal to or higher than Red Low.<br>
  8. Green High must be strictly below Red High.<br>
- 9. No time/session restrictions.<br>
- 10. Only fully closed candles are considered.<br>
- 11. Failed requests are retried up to 3 attempts.
+ 9. Only fully closed candles are considered.<br>
+ 10. No time/session restrictions.<br><br>
+
+ <b>10 EMA Momentum Scan:</b><br>
+ Red Marubozu candle's Open must be strictly above its 4H 10 EMA value at the candle's opening. The remaining common conditions still apply. Red candle's Close, Low or body may touch or cross the EMA.
 </div>
 
 </div>
@@ -133,6 +149,7 @@ const API="https://fapi.binance.com";
 const LOOKBACK_DAYS=30;
 const CONCURRENCY=2;
 const MAX_ATTEMPTS=3;
+const EMA_PERIOD=10;
 
 let results=[];
 let running=false;
@@ -140,6 +157,14 @@ let stopRequested=false;
 let scannedCount=0;
 let errorCount=0;
 let retryCount=0;
+
+document.getElementById("scanMode").addEventListener("change",()=>{
+ const mode=document.getElementById("scanMode").value;
+ document.getElementById("modeInfo").textContent=
+  mode==="ema"
+  ? "10 EMA Momentum: Red candle Open must be above 4H 10 EMA. Green reversal conditions remain compulsory."
+  : "Normal scan: No EMA condition.";
+});
 
 function sleep(ms){
  return new Promise(resolve=>setTimeout(resolve,ms));
@@ -209,13 +234,51 @@ async function getSymbols(){
   .map(s=>s.symbol);
 }
 
-function detect(symbol,candles,ratioLimit,movementMode){
+// EMA available at the OPEN of each candle.
+// Uses only preceding candles' closing prices.
+function calculateEMAAtOpen(candles){
+ const values=new Array(candles.length).fill(null);
+ const alpha=2/(EMA_PERIOD+1);
+
+ if(candles.length<=EMA_PERIOD) return values;
+
+ let sum=0;
+
+ for(let i=0;i<EMA_PERIOD;i++){
+  sum+=Number(candles[i][4]);
+ }
+
+ let ema=sum/EMA_PERIOD;
+
+ values[EMA_PERIOD]=ema;
+
+ for(let i=EMA_PERIOD+1;i<candles.length;i++){
+  const previousClose=Number(candles[i-1][4]);
+  ema=previousClose*alpha+ema*(1-alpha);
+  values[i]=ema;
+ }
+
+ return values;
+}
+
+function detect(symbol,candles,ratioLimit,movementMode,emaMode,lookbackStart){
  const matches=[];
  const now=Date.now();
+ const emaAtOpen=emaMode?calculateEMAAtOpen(candles):[];
 
  for(let i=0;i<candles.length-1;i++){
   const red=candles[i];
   const green=candles[i+1];
+
+  const redOpenTime=Number(red[0]);
+  const redCloseTime=Number(red[6]);
+  const greenCloseTime=Number(green[6]);
+
+  // Only red candles starting within the selected 30-day period
+  if(redOpenTime<lookbackStart) continue;
+
+  // Only fully closed candles
+  if(redCloseTime>=now || greenCloseTime>=now) continue;
 
   const ro=Number(red[1]);
   const rh=Number(red[2]);
@@ -227,22 +290,16 @@ function detect(symbol,candles,ratioLimit,movementMode){
   const gl=Number(green[3]);
   const gc=Number(green[4]);
 
-  const redCloseTime=Number(red[6]);
-  const greenCloseTime=Number(green[6]);
-
-  // Only fully closed candles
-  if(redCloseTime>=now || greenCloseTime>=now) continue;
-
   // First candle must be RED
   if(rc>=ro) continue;
 
   // Red candle percentage fall
   const redDropPct=((ro-rc)/ro)*100;
 
-  // Option 1: 3% or above
+  // Movement option 1: 3% or above
   if(movementMode==="3plus" && redDropPct<3) continue;
 
-  // Option 2: strictly above 1% and below 3%
+  // Movement option 2: strictly above 1% and below 3%
   if(movementMode==="1to3" &&
      !(redDropPct>1 && redDropPct<3)) continue;
 
@@ -252,6 +309,18 @@ function detect(symbol,candles,ratioLimit,movementMode){
 
   const bodyRatio=Math.abs(ro-rc)/range;
   if(bodyRatio<ratioLimit) continue;
+
+  let emaValue=null;
+
+  // Additional EMA condition only in EMA Momentum mode
+  if(emaMode){
+   emaValue=emaAtOpen[i];
+
+   if(emaValue===null || !Number.isFinite(emaValue)) continue;
+
+   // Red candle OPEN must be strictly above EMA
+   if(ro<=emaValue) continue;
+  }
 
   // Immediately next candle must be GREEN
   if(gc<=go) continue;
@@ -268,6 +337,8 @@ function detect(symbol,candles,ratioLimit,movementMode){
    greenTime:istTime(greenCloseTime+1),
    redDrop:redDropPct.toFixed(2),
    ratio:bodyRatio.toFixed(3),
+   redOpen:ro,
+   ema:emaValue===null?"-":emaValue.toFixed(8),
    redLow:rl,
    greenLow:gl,
    redHigh:rh,
@@ -296,7 +367,7 @@ function renderResults(){
 
  if(!results.length){
   tbody.innerHTML=
-   '<tr><td colspan="9" style="text-align:center;color:#9eacc0">No matching patterns found</td></tr>';
+   '<tr><td colspan="11" style="text-align:center;color:#9eacc0">No matching patterns found</td></tr>';
   return;
  }
 
@@ -307,6 +378,8 @@ function renderResults(){
    <td class="green">${r.greenTime}</td>
    <td class="red">${r.redDrop}%</td>
    <td>${r.ratio}</td>
+   <td>${r.redOpen}</td>
+   <td>${r.ema}</td>
    <td>${r.redLow}</td>
    <td>${r.greenLow}</td>
    <td>${r.redHigh}</td>
@@ -326,7 +399,7 @@ async function startScan(){
  retryCount=0;
 
  document.getElementById("results").innerHTML=
-  '<tr><td colspan="9">Scanning...</td></tr>';
+  '<tr><td colspan="11">Scanning...</td></tr>';
 
  document.getElementById("bar").style.width="0%";
  document.getElementById("stopBtn").disabled=false;
@@ -334,6 +407,7 @@ async function startScan(){
 
  const ratioLimit=Number(document.getElementById("ratio").value);
  const movementMode=document.getElementById("movement").value;
+ const emaMode=document.getElementById("scanMode").value==="ema";
 
  try{
   document.getElementById("status").textContent=
@@ -341,8 +415,12 @@ async function startScan(){
 
   const symbols=await getSymbols();
   const total=symbols.length;
+
   const endTime=Date.now();
-  const startTime=endTime-LOOKBACK_DAYS*24*60*60*1000;
+  const lookbackStart=endTime-LOOKBACK_DAYS*24*60*60*1000;
+
+  // Extra historical candles provide EMA warm-up.
+  const apiStart=lookbackStart-(100*4*60*60*1000);
 
   document.getElementById("status").textContent=
    `Found ${total} symbols. Starting 4H scan...`;
@@ -358,13 +436,18 @@ async function startScan(){
 
     try{
      const url=API+"/fapi/v1/klines?symbol="+symbol+
-      "&interval=4h&startTime="+startTime+
+      "&interval=4h&startTime="+apiStart+
       "&endTime="+endTime+"&limit=1000";
 
      const candles=await fetchJSON(url);
 
      const found=detect(
-      symbol,candles,ratioLimit,movementMode
+      symbol,
+      candles,
+      ratioLimit,
+      movementMode,
+      emaMode,
+      lookbackStart
      );
 
      results.push(...found);
@@ -374,6 +457,83 @@ async function startScan(){
     }
 
     scannedCount++;
+    results.sort((a,b)=>b.sortTime-a.sortTime);
+    updateStats(total);
+
+    if(scannedCount%5===0 || scannedCount===total){
+     renderResults();
+     document.getElementById("status").textContent=
+      `Scanning 4H: ${scannedCount}/${total} symbols`;
+    }
+
+    await sleep(350);
+   }
+  }
+
+  await Promise.all(
+   Array.from({length:CONCURRENCY},()=>worker())
+  );
+
+  results.sort((a,b)=>b.sortTime-a.sortTime);
+  renderResults();
+  updateStats(total);
+
+  document.getElementById("status").textContent=stopRequested
+   ? `Scan stopped. ${scannedCount} of ${total} symbols scanned.`
+   : `Scan completed. ${scannedCount} symbols checked.`;
+
+ }catch(error){
+  document.getElementById("status").textContent=
+   "Scanner error: "+error.message+
+   ". Check internet connection or Binance API availability.";
+ }finally{
+  running=false;
+  document.getElementById("stopBtn").disabled=true;
+  document.getElementById("scanBtn").disabled=false;
+ }
+}
+
+function stopScan(){
+ stopRequested=true;
+ document.getElementById("status").textContent="Stopping scan...";
+}
+
+function downloadCSV(){
+ if(!results.length){
+  alert("No results available to export.");
+  return;
+ }
+
+ const headers=[
+  "Symbol","Red Candle Close IST","Green Candle Close IST",
+  "Red Fall %","Body Ratio","Red Open","10 EMA",
+  "Red Low","Green Low","Red High","Green High"
+ ];
+
+ const rows=results.map(r=>[
+  r.symbol,r.redTime,r.greenTime,r.redDrop,r.ratio,
+  r.redOpen,r.ema,r.redLow,r.greenLow,r.redHigh,r.greenHigh
+ ]);
+
+ const csv=[headers,...rows].map(row=>
+  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+ ).join("\n");
+
+ const blob=new Blob(["\uFEFF"+csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="binance-4h-marubozu-results.csv";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
+
     results.sort((a,b)=>b.sortTime-a.sortTime);
     updateStats(total);
 
