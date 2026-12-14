@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,28 +25,29 @@ button{cursor:pointer;font-weight:bold}
 button:disabled{opacity:.5;cursor:not-allowed}
 .progress{height:10px;background:#0d1420;border-radius:10px;overflow:hidden;margin-top:12px}
 .bar{height:100%;width:0;background:#36c99a;transition:width .2s}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
 .stat{background:#101a29;padding:12px;border-radius:9px;text-align:center}
 .stat strong{display:block;font-size:22px;margin-bottom:4px}
 .stat span{font-size:11px;color:#9eacc0}
 .status{font-size:13px;color:#b8c5d8;margin-top:10px;line-height:1.5}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12px;min-width:760px}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:850px}
 th,td{padding:11px 9px;border-bottom:1px solid #2a394e;text-align:left;white-space:nowrap}
 th{color:#9eacc0;background:#142033}
 .green{color:#36d6a1}
 .red{color:#ff7777}
-.note{font-size:12px;color:#9eacc0;line-height:1.6}
+.note{font-size:12px;color:#9eacc0;line-height:1.7}
 @media(max-width:600px){
  body{padding:10px}
  .controls{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
  .stat strong{font-size:18px}
 }
 </style>
 </head>
 <body>
 <div class="container">
+
 <h2>🔴 Binance Marubozu Scanner</h2>
 <div class="sub">USDT Perpetual Futures · 1H · 30 Days Historical Scan</div>
 
@@ -61,10 +61,12 @@ th{color:#9eacc0;background:#142033}
     <option value="0.9">0.9 or above</option>
    </select>
   </div>
+
   <div>
-   <label>Minimum Red Candle Fall</label>
-   <select disabled>
-    <option>2% or above</option>
+   <label>Red Candle Movement</label>
+   <select id="movement">
+    <option value="2plus">2% or above</option>
+    <option value="1to3">Above 1% and below 3%</option>
    </select>
   </div>
  </div>
@@ -77,12 +79,13 @@ th{color:#9eacc0;background:#142033}
  </div>
 
  <div class="progress"><div class="bar" id="bar"></div></div>
- <div class="status" id="status">Ready. Select ratio and start a scan.</div>
+ <div class="status" id="status">Ready. Select filters and start a scan.</div>
 
  <div class="stats">
   <div class="stat"><strong id="scanned">0</strong><span>Scanned</span></div>
   <div class="stat"><strong id="found">0</strong><span>Patterns Found</span></div>
-  <div class="stat"><strong id="errors">0</strong><span>Errors</span></div>
+  <div class="stat"><strong id="errors">0</strong><span>Failed Symbols</span></div>
+  <div class="stat"><strong id="retries">0</strong><span>Retry Attempts</span></div>
  </div>
 </div>
 
@@ -93,42 +96,56 @@ th{color:#9eacc0;background:#142033}
   <thead>
    <tr>
     <th>Symbol</th>
-    <th>Red Candle Close (IST)</th>
-    <th>Green Candle Close (IST)</th>
+    <th>Red Close (IST)</th>
+    <th>Green Close (IST)</th>
     <th>Red Fall %</th>
     <th>Body Ratio</th>
     <th>Red Low</th>
     <th>Green Low</th>
+    <th>Red High</th>
+    <th>Green High</th>
    </tr>
   </thead>
   <tbody id="results">
-   <tr><td colspan="7" style="text-align:center;color:#9eacc0">No results yet</td></tr>
+   <tr><td colspan="9" style="text-align:center;color:#9eacc0">No results yet</td></tr>
   </tbody>
  </table>
  </div>
 </div>
 
 <div class="panel note">
- <b>Scanner Rules:</b><br>
- • First candle must be Red Marubozu.<br>
- • Red candle must fall at least 2% from Open to Close.<br>
- • Immediately next candle must be Green.<br>
- • Green candle Low must be equal to or higher than Red candle Low.<br>
- • Session timing is checked using the Green candle's closing time in IST.<br>
- • Only fully closed candles are considered.
+ <b>Scanner Conditions:</b><br>
+ 1. Binance USDT Perpetual Futures.<br>
+ 2. 1-hour timeframe and 30 days lookback.<br>
+ 3. First candle must be Red Marubozu.<br>
+ 4. Red candle movement according to selected option.<br>
+ 5. Marubozu body/range ratio according to selected option.<br>
+ 6. Immediately next candle must be Green.<br>
+ 7. Green Low must be equal to or higher than Red Low.<br>
+ 8. Green High must be strictly below Red High.<br>
+ 9. Session timing based on Green candle closing time in IST.<br>
+ 10. Only fully closed candles are considered.<br>
+ 11. Failed requests are retried up to 3 attempts.
 </div>
+
 </div>
 
 <script>
-const API = "https://fapi.binance.com";
-const LOOKBACK_DAYS = 30;
-const CONCURRENCY = 4;
+const API="https://fapi.binance.com";
+const LOOKBACK_DAYS=30;
+const CONCURRENCY=2;
+const MAX_ATTEMPTS=3;
 
-let results = [];
-let running = false;
-let stopRequested = false;
-let scannedCount = 0;
-let errorCount = 0;
+let results=[];
+let running=false;
+let stopRequested=false;
+let scannedCount=0;
+let errorCount=0;
+let retryCount=0;
+
+function sleep(ms){
+ return new Promise(resolve=>setTimeout(resolve,ms));
+}
 
 function istTime(timestamp){
  return new Date(timestamp).toLocaleString("en-IN",{
@@ -138,15 +155,16 @@ function istTime(timestamp){
  });
 }
 
-function inSession(timestamp, session){
- const parts = new Intl.DateTimeFormat("en-GB",{
+function inSession(timestamp,session){
+ const parts=new Intl.DateTimeFormat("en-GB",{
   timeZone:"Asia/Kolkata",
   hour:"2-digit",minute:"2-digit",
   hourCycle:"h23"
  }).formatToParts(new Date(timestamp));
- const hour = Number(parts.find(p=>p.type==="hour").value);
- const minute = Number(parts.find(p=>p.type==="minute").value);
- const t = hour*60+minute;
+
+ const hour=Number(parts.find(p=>p.type==="hour").value);
+ const minute=Number(parts.find(p=>p.type==="minute").value);
+ const t=hour*60+minute;
 
  if(session==="morning"){
   return t>=450 && t<=810;
@@ -155,21 +173,58 @@ function inSession(timestamp, session){
 }
 
 async function fetchJSON(url){
- const response = await fetch(url);
- if(!response.ok) throw new Error("HTTP "+response.status);
- return response.json();
+ let lastError;
+
+ for(let attempt=1;attempt<=MAX_ATTEMPTS;attempt++){
+  try{
+   const response=await fetch(url);
+
+   if(!response.ok){
+    const error=new Error("HTTP "+response.status);
+    error.status=response.status;
+    throw error;
+   }
+
+   return await response.json();
+
+  }catch(error){
+   lastError=error;
+
+   if(attempt===MAX_ATTEMPTS) break;
+
+   retryCount++;
+   updateStats();
+
+   let delay=1000*attempt;
+
+   if(error.status===429 || error.status===418){
+    delay=3000*attempt;
+   }
+
+   document.getElementById("status").textContent=
+    "API retry "+attempt+"/"+MAX_ATTEMPTS+
+    " · "+error.message;
+
+   await sleep(delay);
+  }
+ }
+
+ throw lastError || new Error("Request failed");
 }
 
 async function getSymbols(){
- const data = await fetchJSON(API+"/fapi/v1/exchangeInfo");
+ const data=await fetchJSON(API+"/fapi/v1/exchangeInfo");
+
  return data.symbols
-  .filter(s=>s.status==="TRADING" &&
+  .filter(s=>
+   s.status==="TRADING" &&
    s.contractType==="PERPETUAL" &&
-   s.quoteAsset==="USDT")
+   s.quoteAsset==="USDT"
+  )
   .map(s=>s.symbol);
 }
 
-function detect(symbol, candles, ratioLimit, session){
+function detect(symbol,candles,ratioLimit,movementMode,session){
  const matches=[];
  const now=Date.now();
 
@@ -196,9 +251,15 @@ function detect(symbol, candles, ratioLimit, session){
   // First candle must be RED
   if(rc>=ro) continue;
 
-  // Red candle minimum 2% fall
+  // Red candle percentage fall
   const redDropPct=((ro-rc)/ro)*100;
-  if(redDropPct<2) continue;
+
+  // Option 1: 2% or above
+  if(movementMode==="2plus" && redDropPct<2) continue;
+
+  // Option 2: strictly above 1% and below 3%
+  if(movementMode==="1to3" &&
+     !(redDropPct>1 && redDropPct<3)) continue;
 
   // Marubozu body/range ratio
   const range=rh-rl;
@@ -207,14 +268,16 @@ function detect(symbol, candles, ratioLimit, session){
   const bodyRatio=Math.abs(ro-rc)/range;
   if(bodyRatio<ratioLimit) continue;
 
-  // Immediately next candle must be GREEN
+  // Next candle must be GREEN
   if(gc<=go) continue;
 
-  // Green candle Low must not break red candle Low
+  // Green Low >= Red Low
   if(gl<rl) continue;
 
-  // Check session using green candle closing time.
-  // Binance close time is 1ms before the actual boundary.
+  // Green High < Red High
+  if(gh>=rh) continue;
+
+  // Session based on green candle closing time
   const greenActualClose=greenCloseTime+1;
   if(!inSession(greenActualClose,session)) continue;
 
@@ -226,6 +289,8 @@ function detect(symbol, candles, ratioLimit, session){
    ratio:bodyRatio.toFixed(3),
    redLow:rl,
    greenLow:gl,
+   redHigh:rh,
+   greenHigh:gh,
    sortTime:greenCloseTime
   });
  }
@@ -236,6 +301,8 @@ function updateStats(total){
  document.getElementById("scanned").textContent=scannedCount;
  document.getElementById("found").textContent=results.length;
  document.getElementById("errors").textContent=errorCount;
+ document.getElementById("retries").textContent=retryCount;
+
  if(total){
   document.getElementById("bar").style.width=
    Math.min(100,scannedCount/total*100)+"%";
@@ -244,10 +311,13 @@ function updateStats(total){
 
 function renderResults(){
  const tbody=document.getElementById("results");
+
  if(!results.length){
-  tbody.innerHTML='<tr><td colspan="7" style="text-align:center;color:#9eacc0">No matching patterns found</td></tr>';
+  tbody.innerHTML=
+   '<tr><td colspan="9" style="text-align:center;color:#9eacc0">No matching patterns found</td></tr>';
   return;
  }
+
  tbody.innerHTML=results.map(r=>`
   <tr>
    <td><b>${r.symbol}</b></td>
@@ -257,6 +327,8 @@ function renderResults(){
    <td>${r.ratio}</td>
    <td>${r.redLow}</td>
    <td>${r.greenLow}</td>
+   <td>${r.redHigh}</td>
+   <td>${r.greenHigh}</td>
   </tr>
  `).join("");
 }
@@ -269,18 +341,23 @@ async function startScan(session){
  results=[];
  scannedCount=0;
  errorCount=0;
+ retryCount=0;
 
  document.getElementById("results").innerHTML=
-  '<tr><td colspan="7">Scanning...</td></tr>';
+  '<tr><td colspan="9">Scanning...</td></tr>';
+
  document.getElementById("bar").style.width="0%";
  document.getElementById("stopBtn").disabled=false;
  document.getElementById("morningBtn").disabled=true;
  document.getElementById("eveningBtn").disabled=true;
 
  const ratioLimit=Number(document.getElementById("ratio").value);
+ const movementMode=document.getElementById("movement").value;
 
  try{
-  document.getElementById("status").textContent="Fetching Binance Futures symbols...";
+  document.getElementById("status").textContent=
+   "Fetching Binance Futures symbols...";
+
   const symbols=await getSymbols();
   const total=symbols.length;
   const endTime=Date.now();
@@ -297,27 +374,34 @@ async function startScan(session){
     if(index>=total) break;
 
     const symbol=symbols[index];
+
     try{
      const url=API+"/fapi/v1/klines?symbol="+symbol+
       "&interval=1h&startTime="+startTime+
       "&endTime="+endTime+"&limit=1000";
 
      const candles=await fetchJSON(url);
-     const found=detect(symbol,candles,ratioLimit,session);
+     const found=detect(
+      symbol,candles,ratioLimit,movementMode,session
+     );
+
      results.push(...found);
+
     }catch(error){
      errorCount++;
     }
 
     scannedCount++;
+    results.sort((a,b)=>b.sortTime-a.sortTime);
     updateStats(total);
 
-    if(scannedCount%10===0 || scannedCount===total){
-     results.sort((a,b)=>b.sortTime-a.sortTime);
+    if(scannedCount%5===0 || scannedCount===total){
      renderResults();
      document.getElementById("status").textContent=
       `Scanning ${session} session: ${scannedCount}/${total} symbols`;
     }
+
+    await sleep(350);
    }
   }
 
@@ -336,6 +420,56 @@ async function startScan(session){
  }catch(error){
   document.getElementById("status").textContent=
    "Scanner error: "+error.message+
+   ". Check internet connection or Binance API availability.";
+ }finally{
+  running=false;
+  document.getElementById("stopBtn").disabled=true;
+  document.getElementById("morningBtn").disabled=false;
+  document.getElementById("eveningBtn").disabled=false;
+ }
+}
+
+function stopScan(){
+ stopRequested=true;
+ document.getElementById("status").textContent="Stopping scan...";
+}
+
+function downloadCSV(){
+ if(!results.length){
+  alert("No results available to export.");
+  return;
+ }
+
+ const headers=[
+  "Symbol","Red Candle Close IST","Green Candle Close IST",
+  "Red Fall %","Body Ratio","Red Low","Green Low",
+  "Red High","Green High"
+ ];
+
+ const rows=results.map(r=>[
+  r.symbol,r.redTime,r.greenTime,r.redDrop,r.ratio,
+  r.redLow,r.greenLow,r.redHigh,r.greenHigh
+ ]);
+
+ const csv=[headers,...rows].map(row=>
+  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
+ ).join("\n");
+
+ const blob=new Blob(["\uFEFF"+csv],{
+  type:"text/csv;charset=utf-8;"
+ });
+
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="binance-marubozu-results.csv";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
+rror: "+error.message+
    ". Check internet connection or Binance API availability.";
  }finally{
   running=false;
