@@ -12,11 +12,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 IST = ZoneInfo("Asia/Kolkata")
 
-LOOKBACK_DAYS = 30
-MIN_MOVEMENT = 6.0
+LOOKBACK_DAYS = 60
+MIN_MOVEMENT = 3.0
 MIN_PRICE = 250.0
-MIN_PREVIOUS_VOLUME = 100_000
-MIN_CURRENT_VOLUME = 500_000
+MIN_VOLUME = 500_000
 CANDLE_TIME = "15:15"
 MAX_WORKERS = 4
 
@@ -83,6 +82,7 @@ def scan_stock(symbol):
 
         data.index = data.index.tz_convert(IST)
 
+        # NSE regular trading session
         data = data[
             (data.index.time >= datetime.strptime(
                 "09:15", "%H:%M"
@@ -96,9 +96,10 @@ def scan_stock(symbol):
         if data.empty:
             return []
 
-        data["Volume"] = pd.to_numeric(
-            data["Volume"], errors="coerce"
-        ).fillna(0)
+        for column in ["Open", "High", "Low", "Close", "Volume"]:
+            data[column] = pd.to_numeric(
+                data[column], errors="coerce"
+            )
 
         cutoff = (
             datetime.now(IST).date()
@@ -118,40 +119,34 @@ def scan_stock(symbol):
             if day < cutoff:
                 continue
 
-            # Require a complete 25-candle trading session
+            # Only complete 15-minute trading sessions
             if len(group) < 25:
                 continue
 
-            # Previous actual trading session
-            if i == 0:
-                continue
-
-            previous_day, previous_group = daily_groups[i - 1]
-
-            previous_volume = int(
-                previous_group["Volume"].sum()
+            group = group.dropna(
+                subset=["Open", "High", "Volume"]
             )
 
-            current_volume = int(
-                group["Volume"].sum()
-            )
-
-            # Previous day volume condition
-            if previous_volume < MIN_PREVIOUS_VOLUME:
+            if len(group) < 25:
                 continue
 
-            # Current day volume condition
-            if current_volume < MIN_CURRENT_VOLUME:
-                continue
-
-            # First candle open = daily opening price
+            # Daily opening price
             daily_open = float(group.iloc[0]["Open"])
 
+            # Price filter
             if daily_open <= MIN_PRICE:
                 continue
 
+            # Complete day volume
+            current_volume = int(group["Volume"].sum())
+
+            if current_volume < MIN_VOLUME:
+                continue
+
+            # Highest price of the entire day
             day_high = float(group["High"].max())
 
+            # Movement from daily open to intraday high
             movement = (
                 (day_high - daily_open) / daily_open
             ) * 100
@@ -170,7 +165,7 @@ def scan_stock(symbol):
             candle = target.iloc[-1]
             candle_high = float(candle["High"])
 
-            # 3:15 candle must equal the day's highest high
+            # Last 15-minute candle high must equal day high
             if abs(candle_high - day_high) > 0.01:
                 continue
 
@@ -181,8 +176,6 @@ def scan_stock(symbol):
                 "day_high": round(day_high, 2),
                 "movement": round(movement, 2),
                 "candle_high": round(candle_high, 2),
-                "previous_trading_day": str(previous_day),
-                "previous_volume": previous_volume,
                 "current_volume": current_volume
             })
 
@@ -194,7 +187,7 @@ def scan_stock(symbol):
 
 
 def main():
-    print("Starting updated NSE scanner...")
+    print("Starting NSE 60-day historical scanner...")
 
     symbols = get_nse_symbols()
     results = []
@@ -234,7 +227,7 @@ def main():
             time.sleep(0.02)
 
     results.sort(
-        key=lambda x: (x["date"], x["symbol"]),
+        key=lambda x: (x["date"], x["movement"]),
         reverse=True
     )
 
@@ -245,9 +238,9 @@ def main():
         "conditions": {
             "minimum_movement_percent": MIN_MOVEMENT,
             "minimum_opening_price": MIN_PRICE,
-            "minimum_previous_day_volume": MIN_PREVIOUS_VOLUME,
-            "minimum_current_day_volume": MIN_CURRENT_VOLUME,
-            "required_candle": "15:15-15:30"
+            "minimum_current_day_volume": MIN_VOLUME,
+            "required_candle": "15:15-15:30",
+            "candle_high_equals_day_high": True
         },
         "results": results
     }
