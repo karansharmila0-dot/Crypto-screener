@@ -1,15 +1,132 @@
 {
-  "updated_at": "2026-12-14T09:39:34.166638+05:30",
-  "lookback_days": 30,
-  "total_matches": 54,
+  "updated_at": "2026-12-14T17:10:37.537818+05:30",
+  "lookback_days": 60,
+  "total_matches": 537,
   "conditions": {
-    "minimum_movement_percent": 6.0,
+    "minimum_movement_percent": 3.0,
     "minimum_opening_price": 250.0,
-    "minimum_previous_day_volume": 100000,
     "minimum_current_day_volume": 500000,
-    "required_candle": "15:15-15:30"
+    "required_candle": "15:15-15:30",
+    "candle_high_equals_day_high": true
   },
   "results": [
+    {
+      "date": "2026-12-14",
+      "symbol": "BAJAJHCARE",
+      "open": 342.05,
+      "day_high": 392.05,
+      "movement": 14.62,
+      "candle_high": 392.05,
+      "current_volume": 7143442
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "RATNAVEER",
+      "open": 477.85,
+      "day_high": 517.1,
+      "movement": 8.21,
+      "candle_high": 517.1,
+      "current_volume": 4993439
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "SHILPAMED",
+      "open": 899.8,
+      "day_high": 967.0,
+      "movement": 7.47,
+      "candle_high": 967.0,
+      "current_volume": 2073062
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "LODHA",
+      "open": 1210.0,
+      "day_high": 1257.9,
+      "movement": 3.96,
+      "candle_high": 1257.9,
+      "current_volume": 2627618
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "STYLEBAAZA",
+      "open": 632.0,
+      "day_high": 652.5,
+      "movement": 3.24,
+      "candle_high": 652.5,
+      "current_volume": 3424433
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "LODHA",
+      "open": 1150.5,
+      "day_high": 1205.5,
+      "movement": 4.78,
+      "candle_high": 1205.5,
+      "current_volume": 834886
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "TVSMOTOR",
+      "open": 4295.0,
+      "day_high": 4493.7,
+      "movement": 4.63,
+      "candle_high": 4493.7,
+      "current_volume": 922172
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "AURIONPRO",
+      "open": 645.25,
+      "day_high": 670.75,
+      "movement": 3.95,
+      "candle_high": 670.75,
+      "current_volume": 588601
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "DIACABS",
+      "open": 404.0,
+      "day_high": 419.5,
+      "movement": 3.84,
+      "candle_high": 419.5,
+      "current_volume": 3194911
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "AXISBANK",
+      "open": 1417.0,
+      "day_high": 1470.0,
+      "movement": 3.74,
+      "candle_high": 1470.0,
+      "current_volume": 8574787
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "PPLPHARMA",
+      "open": 252.06,
+      "day_high": 261.08,
+      "movement": 3.58,
+      "candle_high": 261.08,
+      "current_volume": 2962882
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "M&M",
+      "open": 3388.6,
+      "day_high": 3500.2,
+      "movement": 3.29,
+      "candle_high": 3500.2,
+      "current_volume": 2068362
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "KOTAKBANK",
+      "open": 505.0,
+      "day_high": 520.9,
+      "movement": 3.15,
+      "candle_high": 520.9,
+      "current_volume": 10738038
+    },
     {
       "date": "2026-12-10",
       "symbol": "CHEMPLASTS",
@@ -17,9 +134,16 @@
       "day_high": 356.0,
       "movement": 14.89,
       "candle_high": 356.0,
-      "previous_trading_day": "2026-12-09",
-      "previous_volume": 552821,
       "current_volume": 7337477
+    },
+    {
+      "date": "2026-12-10",
+      "symbol": "FUSIONCX",
+      "open": 251.3,
+      "day_high": 282.2,
+      "movement": 12.3,
+      "candle_high": 282.2,
+      "current_volume": 1262061
     },
     {
       "date": "2026-12-09",
@@ -28,8 +152,6 @@
       "day_high": 316.81,
       "movement": 14.56,
       "candle_high": 316.81,
-      "previous_trading_day": "2026-12-08",
-      "previous_volume": 2241661,
       "current_volume": 25549204
     },
     {
@@ -39,31 +161,88 @@
       "day_high": 275.0,
       "movement": 7.13,
       "candle_high": 275.0,
-      "previous_trading_day": "2026-12-08",
-      "previous_volume": 550273,
       "current_volume": 869888
     },
     {
-      "date": "2026-12-08",
-      "symbol": "TEMPSENS",
-      "open": 523.1,
-      "day_high": 556.05,
-      "movement": 6.3,
-      "candle_high": 556.05,
-      "previous_trading_day": "2026-12-07",
-      "previous_volume": 624769,
-      "current_volume": 1471338
+      "date": "2026-12-09",
+      "symbol": "CUPID",
+      "open": 445.5,
+      "day_high": 469.95,
+      "movement": 5.49,
+      "candle_high": 469.95,
+      "current_volume": 27217939
     },
     {
-      "date": "2026-12-08",
-      "symbol": "CARRARO",
-      "open": 634.95,
-      "day_high": 689.9,
-      "movement": 8.65,
-      "candle_high": 689.9,
-      "previous_trading_day": "2026-12-07",
-      "previous_volume": 9059455,
-      "current_volume": 5080001
+      "date": "2026-12-09",
+      "symbol": "ARVIND",
+      "open": 506.0,
+      "day_high": 531.9,
+      "movement": 5.12,
+      "candle_high": 531.9,
+      "current_volume": 1035685
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "STLTECH",
+      "open": 588.9,
+      "day_high": 618.3,
+      "movement": 4.99,
+      "candle_high": 618.3,
+      "current_volume": 1486216
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "ACI",
+      "open": 524.0,
+      "day_high": 547.2,
+      "movement": 4.43,
+      "candle_high": 547.2,
+      "current_volume": 999274
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "HCLTECH",
+      "open": 1540.2,
+      "day_high": 1603.0,
+      "movement": 4.08,
+      "candle_high": 1603.0,
+      "current_volume": 7085414
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "GLENMARK",
+      "open": 2945.0,
+      "day_high": 3062.4,
+      "movement": 3.99,
+      "candle_high": 3062.4,
+      "current_volume": 768667
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "MPHASIS",
+      "open": 2453.6,
+      "day_high": 2544.2,
+      "movement": 3.69,
+      "candle_high": 2544.2,
+      "current_volume": 843114
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "APOLLOTYRE",
+      "open": 415.5,
+      "day_high": 430.8,
+      "movement": 3.68,
+      "candle_high": 430.8,
+      "current_volume": 1447929
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "360ONE",
+      "open": 1242.7,
+      "day_high": 1281.2,
+      "movement": 3.1,
+      "candle_high": 1281.2,
+      "current_volume": 956218
     },
     {
       "date": "2026-12-08",
@@ -72,20 +251,88 @@
       "day_high": 680.15,
       "movement": 18.29,
       "candle_high": 680.15,
-      "previous_trading_day": "2026-12-07",
-      "previous_volume": 121462,
-      "current_volume": 11643777
+      "current_volume": 11770216
     },
     {
-      "date": "2026-12-07",
-      "symbol": "JYOTICNC",
-      "open": 1126.9,
-      "day_high": 1195.9,
-      "movement": 6.12,
-      "candle_high": 1195.9,
-      "previous_trading_day": "2026-12-04",
-      "previous_volume": 429445,
-      "current_volume": 1728682
+      "date": "2026-12-08",
+      "symbol": "MANCREDIT",
+      "open": 264.45,
+      "day_high": 308.15,
+      "movement": 16.52,
+      "candle_high": 308.15,
+      "current_volume": 1540718
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "CARRARO",
+      "open": 634.95,
+      "day_high": 689.9,
+      "movement": 8.65,
+      "candle_high": 689.9,
+      "current_volume": 5589414
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "ROSSTECH",
+      "open": 1599.9,
+      "day_high": 1727.3,
+      "movement": 7.96,
+      "candle_high": 1727.3,
+      "current_volume": 613317
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "TEMPSENS",
+      "open": 523.1,
+      "day_high": 556.05,
+      "movement": 6.3,
+      "candle_high": 556.05,
+      "current_volume": 1496616
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "SFCTECH",
+      "open": 455.0,
+      "day_high": 478.35,
+      "movement": 5.13,
+      "candle_high": 478.35,
+      "current_volume": 735879
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "GABRIEL",
+      "open": 1451.6,
+      "day_high": 1525.9,
+      "movement": 5.12,
+      "candle_high": 1525.9,
+      "current_volume": 516010
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "ZENSARTECH",
+      "open": 567.0,
+      "day_high": 589.0,
+      "movement": 3.88,
+      "candle_high": 589.0,
+      "current_volume": 951910
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "TENNIND",
+      "open": 453.0,
+      "day_high": 469.95,
+      "movement": 3.74,
+      "candle_high": 469.95,
+      "current_volume": 2004075
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "AKUMS",
+      "open": 869.0,
+      "day_high": 899.0,
+      "movement": 3.45,
+      "candle_high": 899.0,
+      "current_volume": 586133
     },
     {
       "date": "2026-12-07",
@@ -94,8 +341,6 @@
       "day_high": 662.65,
       "movement": 15.3,
       "candle_high": 662.65,
-      "previous_trading_day": "2026-12-04",
-      "previous_volume": 11083848,
       "current_volume": 9059455
     },
     {
@@ -105,20 +350,79 @@
       "day_high": 349.25,
       "movement": 7.23,
       "candle_high": 349.25,
-      "previous_trading_day": "2026-12-04",
-      "previous_volume": 293489,
-      "current_volume": 1482693
+      "current_volume": 1417434
     },
     {
-      "date": "2026-12-04",
-      "symbol": "TATACHEM",
-      "open": 660.1,
-      "day_high": 714.0,
-      "movement": 8.17,
-      "candle_high": 714.0,
-      "previous_trading_day": "2026-12-03",
-      "previous_volume": 812106,
-      "current_volume": 8207623
+      "date": "2026-12-07",
+      "symbol": "JYOTICNC",
+      "open": 1126.9,
+      "day_high": 1195.9,
+      "movement": 6.12,
+      "candle_high": 1195.9,
+      "current_volume": 1642901
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "KARURVYSYA",
+      "open": 331.2,
+      "day_high": 350.05,
+      "movement": 5.69,
+      "candle_high": 350.05,
+      "current_volume": 7419649
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "STYLEBAAZA",
+      "open": 562.0,
+      "day_high": 590.95,
+      "movement": 5.15,
+      "candle_high": 590.95,
+      "current_volume": 1498454
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "COFORGE",
+      "open": 2150.3,
+      "day_high": 2249.9,
+      "movement": 4.63,
+      "candle_high": 2249.9,
+      "current_volume": 4231308
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "TI",
+      "open": 548.2,
+      "day_high": 571.5,
+      "movement": 4.25,
+      "candle_high": 571.5,
+      "current_volume": 1210631
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "TCS",
+      "open": 2571.4,
+      "day_high": 2665.0,
+      "movement": 3.64,
+      "candle_high": 2665.0,
+      "current_volume": 5771927
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "CUPID",
+      "open": 438.85,
+      "day_high": 454.0,
+      "movement": 3.45,
+      "candle_high": 454.0,
+      "current_volume": 17128288
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "JSWSTEEL",
+      "open": 1304.4,
+      "day_high": 1344.0,
+      "movement": 3.04,
+      "candle_high": 1344.0,
+      "current_volume": 1278052
     },
     {
       "date": "2026-12-04",
@@ -127,20 +431,124 @@
       "day_high": 419.25,
       "movement": 8.57,
       "candle_high": 419.25,
-      "previous_trading_day": "2026-12-03",
-      "previous_volume": 127371,
-      "current_volume": 2631464
+      "current_volume": 2626820
     },
     {
       "date": "2026-12-04",
-      "symbol": "EMUDHRA",
-      "open": 410.0,
-      "day_high": 442.65,
-      "movement": 7.96,
-      "candle_high": 442.65,
-      "previous_trading_day": "2026-12-03",
-      "previous_volume": 1272022,
-      "current_volume": 924044
+      "symbol": "TATACHEM",
+      "open": 660.1,
+      "day_high": 714.0,
+      "movement": 8.17,
+      "candle_high": 714.0,
+      "current_volume": 8510180
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "RATNAVEER",
+      "open": 456.75,
+      "day_high": 482.8,
+      "movement": 5.7,
+      "candle_high": 482.8,
+      "current_volume": 5366894
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "AARTIPHARM",
+      "open": 1078.9,
+      "day_high": 1139.9,
+      "movement": 5.65,
+      "candle_high": 1139.9,
+      "current_volume": 773912
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "TMCV",
+      "open": 414.25,
+      "day_high": 436.35,
+      "movement": 5.33,
+      "candle_high": 436.35,
+      "current_volume": 7997213
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "UTLSOLAR",
+      "open": 310.0,
+      "day_high": 326.4,
+      "movement": 5.29,
+      "candle_high": 326.4,
+      "current_volume": 1137423
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "UTTAMSUGAR",
+      "open": 390.5,
+      "day_high": 408.6,
+      "movement": 4.64,
+      "candle_high": 408.6,
+      "current_volume": 536146
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "STARHEALTH",
+      "open": 569.95,
+      "day_high": 595.0,
+      "movement": 4.4,
+      "candle_high": 595.0,
+      "current_volume": 830981
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "AKUMS",
+      "open": 820.15,
+      "day_high": 853.3,
+      "movement": 4.04,
+      "candle_high": 853.3,
+      "current_volume": 553743
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "CSBBANK",
+      "open": 289.05,
+      "day_high": 300.3,
+      "movement": 3.89,
+      "candle_high": 300.3,
+      "current_volume": 651570
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "PETRONET",
+      "open": 333.0,
+      "day_high": 345.0,
+      "movement": 3.6,
+      "candle_high": 345.0,
+      "current_volume": 4264071
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "DIACABS",
+      "open": 370.1,
+      "day_high": 382.2,
+      "movement": 3.27,
+      "candle_high": 382.2,
+      "current_volume": 3740470
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "CUPID",
+      "open": 427.4,
+      "day_high": 440.45,
+      "movement": 3.05,
+      "candle_high": 440.45,
+      "current_volume": 10815269
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "SOLEX",
+      "open": 604.5,
+      "day_high": 715.6,
+      "movement": 18.38,
+      "candle_high": 715.6,
+      "current_volume": 1113878
     },
     {
       "date": "2026-12-03",
@@ -149,8 +557,6 @@
       "day_high": 310.9,
       "movement": 9.2,
       "candle_high": 310.9,
-      "previous_trading_day": "2026-12-02",
-      "previous_volume": 600780,
       "current_volume": 700694
     },
     {
@@ -160,20 +566,88 @@
       "day_high": 763.0,
       "movement": 6.17,
       "candle_high": 763.0,
-      "previous_trading_day": "2026-12-02",
-      "previous_volume": 1795002,
-      "current_volume": 1320328
+      "current_volume": 1274466
     },
     {
-      "date": "2026-12-02",
-      "symbol": "MARINE",
-      "open": 425.9,
-      "day_high": 455.75,
-      "movement": 7.01,
-      "candle_high": 455.75,
-      "previous_trading_day": "2026-12-01",
-      "previous_volume": 546212,
-      "current_volume": 1941166
+      "date": "2026-12-03",
+      "symbol": "QPOWER",
+      "open": 1650.0,
+      "day_high": 1748.8,
+      "movement": 5.99,
+      "candle_high": 1748.8,
+      "current_volume": 504097
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "LCL",
+      "open": 443.15,
+      "day_high": 469.25,
+      "movement": 5.89,
+      "candle_high": 469.25,
+      "current_volume": 671019
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "FSL",
+      "open": 274.2,
+      "day_high": 288.95,
+      "movement": 5.38,
+      "candle_high": 288.95,
+      "current_volume": 2621380
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "ASTERDM",
+      "open": 741.0,
+      "day_high": 775.0,
+      "movement": 4.59,
+      "candle_high": 775.0,
+      "current_volume": 1087143
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "MEDANTA",
+      "open": 1463.3,
+      "day_high": 1520.0,
+      "movement": 3.87,
+      "candle_high": 1520.0,
+      "current_volume": 847016
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "DIACABS",
+      "open": 351.0,
+      "day_high": 364.0,
+      "movement": 3.7,
+      "candle_high": 364.0,
+      "current_volume": 1607452
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "SETL",
+      "open": 388.85,
+      "day_high": 403.05,
+      "movement": 3.65,
+      "candle_high": 403.05,
+      "current_volume": 1117126
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "INDOMIM",
+      "open": 1356.0,
+      "day_high": 1402.0,
+      "movement": 3.39,
+      "candle_high": 1402.0,
+      "current_volume": 838990
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "BLUESTONE",
+      "open": 659.25,
+      "day_high": 681.05,
+      "movement": 3.31,
+      "candle_high": 681.05,
+      "current_volume": 594765
     },
     {
       "date": "2026-12-02",
@@ -182,8 +656,6 @@
       "day_high": 384.5,
       "movement": 19.04,
       "candle_high": 384.5,
-      "previous_trading_day": "2026-12-01",
-      "previous_volume": 44228209,
       "current_volume": 74776429
     },
     {
@@ -193,9 +665,16 @@
       "day_high": 1525.5,
       "movement": 7.43,
       "candle_high": 1525.5,
-      "previous_trading_day": "2026-12-01",
-      "previous_volume": 2130749,
-      "current_volume": 1435626
+      "current_volume": 1524004
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "MARINE",
+      "open": 425.9,
+      "day_high": 455.75,
+      "movement": 7.01,
+      "candle_high": 455.75,
+      "current_volume": 1844835
     },
     {
       "date": "2026-12-02",
@@ -204,42 +683,34 @@
       "day_high": 268.9,
       "movement": 6.35,
       "candle_high": 268.9,
-      "previous_trading_day": "2026-12-01",
-      "previous_volume": 516486,
       "current_volume": 2155632
     },
     {
-      "date": "2026-12-01",
-      "symbol": "SUVEN",
-      "open": 284.4,
-      "day_high": 304.3,
-      "movement": 7.0,
-      "candle_high": 304.3,
-      "previous_trading_day": "2026-11-30",
-      "previous_volume": 1955487,
-      "current_volume": 1927270
+      "date": "2026-12-02",
+      "symbol": "IPCALAB",
+      "open": 1738.0,
+      "day_high": 1828.2,
+      "movement": 5.19,
+      "candle_high": 1828.2,
+      "current_volume": 976110
     },
     {
-      "date": "2026-12-01",
-      "symbol": "PARAGMILK",
-      "open": 320.5,
-      "day_high": 343.65,
-      "movement": 7.22,
-      "candle_high": 343.65,
-      "previous_trading_day": "2026-11-30",
-      "previous_volume": 901662,
-      "current_volume": 1999672
+      "date": "2026-12-02",
+      "symbol": "STYLEBAAZA",
+      "open": 532.0,
+      "day_high": 554.4,
+      "movement": 4.21,
+      "candle_high": 554.4,
+      "current_volume": 4013515
     },
     {
-      "date": "2026-12-01",
-      "symbol": "MTARTECH",
-      "open": 6265.0,
-      "day_high": 7047.5,
-      "movement": 12.49,
-      "candle_high": 7047.5,
-      "previous_trading_day": "2026-11-30",
-      "previous_volume": 122575,
-      "current_volume": 1273879
+      "date": "2026-12-02",
+      "symbol": "STLTECH",
+      "open": 649.95,
+      "day_high": 674.85,
+      "movement": 3.83,
+      "candle_high": 674.85,
+      "current_volume": 2064321
     },
     {
       "date": "2026-12-01",
@@ -248,9 +719,34 @@
       "day_high": 332.85,
       "movement": 17.04,
       "candle_high": 332.85,
-      "previous_trading_day": "2026-11-30",
-      "previous_volume": 3427850,
-      "current_volume": 44228209
+      "current_volume": 43864423
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "MTARTECH",
+      "open": 6265.0,
+      "day_high": 7047.5,
+      "movement": 12.49,
+      "candle_high": 7047.5,
+      "current_volume": 1273879
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "PARAGMILK",
+      "open": 320.5,
+      "day_high": 343.65,
+      "movement": 7.22,
+      "candle_high": 343.65,
+      "current_volume": 1999672
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "SUVEN",
+      "open": 284.4,
+      "day_high": 304.3,
+      "movement": 7.0,
+      "candle_high": 304.3,
+      "current_volume": 1878670
     },
     {
       "date": "2026-12-01",
@@ -259,31 +755,70 @@
       "day_high": 944.0,
       "movement": 6.69,
       "candle_high": 944.0,
-      "previous_trading_day": "2026-11-30",
-      "previous_volume": 586336,
       "current_volume": 1550485
     },
     {
-      "date": "2026-11-30",
-      "symbol": "VAML",
-      "open": 367.0,
-      "day_high": 390.8,
-      "movement": 6.49,
-      "candle_high": 390.8,
-      "previous_trading_day": "2026-11-27",
-      "previous_volume": 6082742,
-      "current_volume": 23255024
+      "date": "2026-12-01",
+      "symbol": "PCBL",
+      "open": 259.85,
+      "day_high": 272.9,
+      "movement": 5.02,
+      "candle_high": 272.9,
+      "current_volume": 1272510
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "SKYGOLD",
+      "open": 896.0,
+      "day_high": 940.0,
+      "movement": 4.91,
+      "candle_high": 940.0,
+      "current_volume": 1131008
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "RAYMOND",
+      "open": 1279.9,
+      "day_high": 1329.0,
+      "movement": 3.84,
+      "candle_high": 1329.0,
+      "current_volume": 786835
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "POONAWALLA",
+      "open": 503.3,
+      "day_high": 522.0,
+      "movement": 3.72,
+      "candle_high": 522.0,
+      "current_volume": 2796964
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "TDPOWERSYS",
+      "open": 656.0,
+      "day_high": 679.7,
+      "movement": 3.61,
+      "candle_high": 679.7,
+      "current_volume": 4714732
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "ICIL",
+      "open": 646.0,
+      "day_high": 668.75,
+      "movement": 3.52,
+      "candle_high": 668.75,
+      "current_volume": 1203525
     },
     {
       "date": "2026-11-30",
-      "symbol": "SYRMA",
-      "open": 1513.8,
-      "day_high": 1610.9,
-      "movement": 6.41,
-      "candle_high": 1610.9,
-      "previous_trading_day": "2026-11-27",
-      "previous_volume": 967657,
-      "current_volume": 2321234
+      "symbol": "INDOBORAX",
+      "open": 337.2,
+      "day_high": 400.0,
+      "movement": 18.62,
+      "candle_high": 400.0,
+      "current_volume": 3999953
     },
     {
       "date": "2026-11-30",
@@ -292,8 +827,6 @@
       "day_high": 472.6,
       "movement": 8.34,
       "candle_high": 472.6,
-      "previous_trading_day": "2026-11-27",
-      "previous_volume": 2430319,
       "current_volume": 5067609
     },
     {
@@ -303,31 +836,349 @@
       "day_high": 422.0,
       "movement": 7.78,
       "candle_high": 422.0,
-      "previous_trading_day": "2026-11-27",
-      "previous_volume": 19709531,
       "current_volume": 31696614
     },
     {
-      "date": "2026-11-27",
-      "symbol": "RAYMOND",
-      "open": 1208.3,
-      "day_high": 1294.1,
-      "movement": 7.1,
-      "candle_high": 1294.1,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 272421,
-      "current_volume": 1475290
+      "date": "2026-11-30",
+      "symbol": "VAML",
+      "open": 367.0,
+      "day_high": 390.8,
+      "movement": 6.49,
+      "candle_high": 390.8,
+      "current_volume": 23255024
     },
     {
-      "date": "2026-11-27",
-      "symbol": "POCL",
-      "open": 353.5,
-      "day_high": 386.35,
-      "movement": 9.29,
-      "candle_high": 386.35,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 169347,
-      "current_volume": 1663339
+      "date": "2026-11-30",
+      "symbol": "SYRMA",
+      "open": 1513.8,
+      "day_high": 1610.9,
+      "movement": 6.41,
+      "candle_high": 1610.9,
+      "current_volume": 2321234
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "AGARWALEYE",
+      "open": 584.3,
+      "day_high": 618.3,
+      "movement": 5.82,
+      "candle_high": 618.3,
+      "current_volume": 835590
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SHILPAMED",
+      "open": 849.95,
+      "day_high": 897.05,
+      "movement": 5.54,
+      "candle_high": 897.05,
+      "current_volume": 765712
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ATHERENERG",
+      "open": 1900.1,
+      "day_high": 2002.8,
+      "movement": 5.4,
+      "candle_high": 2002.8,
+      "current_volume": 1928332
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PAYTM",
+      "open": 1748.3,
+      "day_high": 1838.7,
+      "movement": 5.17,
+      "candle_high": 1838.7,
+      "current_volume": 5518141
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "NTPC",
+      "open": 319.3,
+      "day_high": 335.35,
+      "movement": 5.03,
+      "candle_high": 335.35,
+      "current_volume": 25333352
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "DIVISLAB",
+      "open": 11597.5,
+      "day_high": 12158.5,
+      "movement": 4.84,
+      "candle_high": 12158.5,
+      "current_volume": 948401
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ETERNAL",
+      "open": 364.35,
+      "day_high": 381.8,
+      "movement": 4.79,
+      "candle_high": 381.8,
+      "current_volume": 31231251
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "OBEROIRLTY",
+      "open": 1896.0,
+      "day_high": 1985.9,
+      "movement": 4.74,
+      "candle_high": 1985.9,
+      "current_volume": 1394539
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "TECHM",
+      "open": 908.7,
+      "day_high": 950.5,
+      "movement": 4.6,
+      "candle_high": 950.5,
+      "current_volume": 4886117
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PRESTIGE",
+      "open": 1809.9,
+      "day_high": 1891.9,
+      "movement": 4.53,
+      "candle_high": 1891.9,
+      "current_volume": 1112094
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ICICILIFE",
+      "open": 471.2,
+      "day_high": 492.4,
+      "movement": 4.5,
+      "candle_high": 492.4,
+      "current_volume": 2023093
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ICICIBANK",
+      "open": 1612.7,
+      "day_high": 1685.1,
+      "movement": 4.49,
+      "candle_high": 1685.1,
+      "current_volume": 19790135
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "EIHOTEL",
+      "open": 337.75,
+      "day_high": 351.9,
+      "movement": 4.19,
+      "candle_high": 351.9,
+      "current_volume": 2179654
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SONACOMS",
+      "open": 882.95,
+      "day_high": 918.9,
+      "movement": 4.07,
+      "candle_high": 918.9,
+      "current_volume": 3631381
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "FEDERALBNK",
+      "open": 363.25,
+      "day_high": 377.6,
+      "movement": 3.95,
+      "candle_high": 377.6,
+      "current_volume": 15929689
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "TONBO",
+      "open": 1369.3,
+      "day_high": 1423.2,
+      "movement": 3.94,
+      "candle_high": 1423.2,
+      "current_volume": 798513
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "OIL",
+      "open": 432.15,
+      "day_high": 449.1,
+      "movement": 3.92,
+      "candle_high": 449.1,
+      "current_volume": 3306556
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "VBL",
+      "open": 423.9,
+      "day_high": 440.1,
+      "movement": 3.82,
+      "candle_high": 440.1,
+      "current_volume": 4472066
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PHOENIXLTD",
+      "open": 2246.4,
+      "day_high": 2331.6,
+      "movement": 3.79,
+      "candle_high": 2331.6,
+      "current_volume": 1592688
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "GRASIM",
+      "open": 3121.2,
+      "day_high": 3239.0,
+      "movement": 3.77,
+      "candle_high": 3239.0,
+      "current_volume": 1582976
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "INDOMIM",
+      "open": 1354.5,
+      "day_high": 1405.0,
+      "movement": 3.73,
+      "candle_high": 1405.0,
+      "current_volume": 1595203
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "MCX",
+      "open": 3953.2,
+      "day_high": 4100.7,
+      "movement": 3.73,
+      "candle_high": 4100.7,
+      "current_volume": 2905068
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "POWERGRID",
+      "open": 269.7,
+      "day_high": 279.75,
+      "movement": 3.73,
+      "candle_high": 279.75,
+      "current_volume": 26015443
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "NATIONALUM",
+      "open": 302.2,
+      "day_high": 313.25,
+      "movement": 3.66,
+      "candle_high": 313.25,
+      "current_volume": 8643690
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "APLAPOLLO",
+      "open": 1548.4,
+      "day_high": 1603.8,
+      "movement": 3.58,
+      "candle_high": 1603.8,
+      "current_volume": 11370691
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SBIN",
+      "open": 1125.8,
+      "day_high": 1164.5,
+      "movement": 3.44,
+      "candle_high": 1164.5,
+      "current_volume": 13895695
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SUNPHARMA",
+      "open": 1905.0,
+      "day_high": 1970.0,
+      "movement": 3.41,
+      "candle_high": 1970.0,
+      "current_volume": 4688800
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ABCAPITAL",
+      "open": 413.4,
+      "day_high": 427.15,
+      "movement": 3.33,
+      "candle_high": 427.15,
+      "current_volume": 6580172
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PFC",
+      "open": 328.4,
+      "day_high": 339.35,
+      "movement": 3.33,
+      "candle_high": 339.35,
+      "current_volume": 8779713
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "AUBANK",
+      "open": 990.5,
+      "day_high": 1021.95,
+      "movement": 3.18,
+      "candle_high": 1021.95,
+      "current_volume": 3300244
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ANURAS",
+      "open": 1323.0,
+      "day_high": 1365.0,
+      "movement": 3.17,
+      "candle_high": 1365.0,
+      "current_volume": 590612
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ASTRAMICRO",
+      "open": 1693.3,
+      "day_high": 1746.5,
+      "movement": 3.14,
+      "candle_high": 1746.5,
+      "current_volume": 527777
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "AUROPHARMA",
+      "open": 1802.0,
+      "day_high": 1858.0,
+      "movement": 3.11,
+      "candle_high": 1858.0,
+      "current_volume": 1817526
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "UTLSOLAR",
+      "open": 288.0,
+      "day_high": 296.85,
+      "movement": 3.07,
+      "candle_high": 296.85,
+      "current_volume": 638693
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "RECLTD",
+      "open": 296.0,
+      "day_high": 305.0,
+      "movement": 3.04,
+      "candle_high": 305.0,
+      "current_volume": 12708537
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "BBOX",
+      "open": 865.0,
+      "day_high": 891.1,
+      "movement": 3.02,
+      "candle_high": 891.1,
+      "current_volume": 586336
     },
     {
       "date": "2026-11-27",
@@ -336,9 +1187,16 @@
       "day_high": 357.6,
       "movement": 20.0,
       "candle_high": 357.6,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 808066,
       "current_volume": 6781121
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "WAAREERTL",
+      "open": 699.5,
+      "day_high": 825.7,
+      "movement": 18.04,
+      "candle_high": 825.7,
+      "current_volume": 21936789
     },
     {
       "date": "2026-11-27",
@@ -347,20 +1205,16 @@
       "day_high": 498.0,
       "movement": 11.17,
       "candle_high": 498.0,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 196428,
       "current_volume": 819321
     },
     {
       "date": "2026-11-27",
-      "symbol": "EBGNG",
-      "open": 493.8,
-      "day_high": 524.0,
-      "movement": 6.12,
-      "candle_high": 524.0,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 288583,
-      "current_volume": 596884
+      "symbol": "POCL",
+      "open": 353.5,
+      "day_high": 386.35,
+      "movement": 9.29,
+      "candle_high": 386.35,
+      "current_volume": 1663339
     },
     {
       "date": "2026-11-27",
@@ -369,8 +1223,6 @@
       "day_high": 489.0,
       "movement": 8.51,
       "candle_high": 489.0,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 783396,
       "current_volume": 567918
     },
     {
@@ -380,20 +1232,70 @@
       "day_high": 1313.3,
       "movement": 7.21,
       "candle_high": 1313.3,
-      "previous_trading_day": "2026-11-26",
-      "previous_volume": 337114,
-      "current_volume": 1500028
+      "current_volume": 1591601
     },
     {
-      "date": "2026-11-26",
-      "symbol": "MOLBIO",
-      "open": 1436.8,
-      "day_high": 1530.0,
-      "movement": 6.49,
-      "candle_high": 1530.0,
-      "previous_trading_day": "2026-11-25",
-      "previous_volume": 256345,
-      "current_volume": 595224
+      "date": "2026-11-27",
+      "symbol": "RAYMOND",
+      "open": 1208.3,
+      "day_high": 1294.1,
+      "movement": 7.1,
+      "candle_high": 1294.1,
+      "current_volume": 1365851
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "EBGNG",
+      "open": 493.8,
+      "day_high": 524.0,
+      "movement": 6.12,
+      "candle_high": 524.0,
+      "current_volume": 596884
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "STLTECH",
+      "open": 589.9,
+      "day_high": 618.85,
+      "movement": 4.91,
+      "candle_high": 618.85,
+      "current_volume": 2758060
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "BALRAMCHIN",
+      "open": 648.65,
+      "day_high": 679.2,
+      "movement": 4.71,
+      "candle_high": 679.2,
+      "current_volume": 1764580
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "ENGINERSIN",
+      "open": 290.0,
+      "day_high": 301.9,
+      "movement": 4.1,
+      "candle_high": 301.9,
+      "current_volume": 1765506
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "EXIDEIND",
+      "open": 387.6,
+      "day_high": 402.5,
+      "movement": 3.84,
+      "candle_high": 402.5,
+      "current_volume": 1222707
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "E2E",
+      "open": 482.2,
+      "day_high": 499.65,
+      "movement": 3.62,
+      "candle_high": 499.65,
+      "current_volume": 1424293
     },
     {
       "date": "2026-11-26",
@@ -402,8 +1304,6 @@
       "day_high": 330.0,
       "movement": 9.49,
       "candle_high": 330.0,
-      "previous_trading_day": "2026-11-25",
-      "previous_volume": 39884202,
       "current_volume": 33220606
     },
     {
@@ -413,20 +1313,178 @@
       "day_high": 1298.9,
       "movement": 8.6,
       "candle_high": 1298.9,
-      "previous_trading_day": "2026-11-25",
-      "previous_volume": 343624,
       "current_volume": 3209703
     },
     {
+      "date": "2026-11-26",
+      "symbol": "MOLBIO",
+      "open": 1436.8,
+      "day_high": 1530.0,
+      "movement": 6.49,
+      "candle_high": 1530.0,
+      "current_volume": 612324
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "HCLTECH",
+      "open": 1394.2,
+      "day_high": 1468.6,
+      "movement": 5.34,
+      "candle_high": 1468.6,
+      "current_volume": 4744020
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "TCS",
+      "open": 2530.7,
+      "day_high": 2640.3,
+      "movement": 4.33,
+      "candle_high": 2640.3,
+      "current_volume": 5036004
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "E2E",
+      "open": 460.0,
+      "day_high": 475.9,
+      "movement": 3.46,
+      "candle_high": 475.9,
+      "current_volume": 587294
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "KISSHT",
+      "open": 324.55,
+      "day_high": 335.35,
+      "movement": 3.33,
+      "candle_high": 335.35,
+      "current_volume": 771730
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "HINDUNILVR",
+      "open": 2027.0,
+      "day_high": 2141.8,
+      "movement": 5.66,
+      "candle_high": 2141.8,
+      "current_volume": 5003014
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "GODREJCP",
+      "open": 916.0,
+      "day_high": 963.0,
+      "movement": 5.13,
+      "candle_high": 963.0,
+      "current_volume": 3700232
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "IIFLCAPS",
+      "open": 323.15,
+      "day_high": 336.45,
+      "movement": 4.12,
+      "candle_high": 336.45,
+      "current_volume": 2569505
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "BRITANNIA",
+      "open": 4876.9,
+      "day_high": 5076.2,
+      "movement": 4.09,
+      "candle_high": 5076.2,
+      "current_volume": 591367
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "DIVISLAB",
+      "open": 11287.0,
+      "day_high": 11716.5,
+      "movement": 3.81,
+      "candle_high": 11716.5,
+      "current_volume": 746631
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "SARDAEN",
+      "open": 461.0,
+      "day_high": 478.0,
+      "movement": 3.69,
+      "candle_high": 478.0,
+      "current_volume": 515190
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "NESTLEIND",
+      "open": 1311.2,
+      "day_high": 1358.5,
+      "movement": 3.61,
+      "candle_high": 1358.5,
+      "current_volume": 1451766
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "DMART",
+      "open": 3468.9,
+      "day_high": 3592.0,
+      "movement": 3.55,
+      "candle_high": 3592.0,
+      "current_volume": 1057377
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "MILKYMIST",
+      "open": 320.9,
+      "day_high": 339.8,
+      "movement": 5.89,
+      "candle_high": 339.8,
+      "current_volume": 2016849
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "SUNSHINE",
+      "open": 515.0,
+      "day_high": 541.8,
+      "movement": 5.2,
+      "candle_high": 541.8,
+      "current_volume": 816460
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "TECHNOCRAF",
+      "open": 502.3,
+      "day_high": 523.8,
+      "movement": 4.28,
+      "candle_high": 523.8,
+      "current_volume": 1388234
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "EBGNG",
+      "open": 473.0,
+      "day_high": 491.0,
+      "movement": 3.81,
+      "candle_high": 491.0,
+      "current_volume": 731503
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "JSWINFRA",
+      "open": 343.3,
+      "day_high": 355.1,
+      "movement": 3.44,
+      "candle_high": 355.1,
+      "current_volume": 4704316
+    },
+    {
       "date": "2026-11-20",
-      "symbol": "SGMART",
-      "open": 1018.6,
-      "day_high": 1105.9,
-      "movement": 8.57,
-      "candle_high": 1105.9,
-      "previous_trading_day": "2026-11-19",
-      "previous_volume": 438679,
-      "current_volume": 1824878
+      "symbol": "OAL",
+      "open": 433.05,
+      "day_high": 516.7,
+      "movement": 19.32,
+      "candle_high": 516.7,
+      "current_volume": 5265869
     },
     {
       "date": "2026-11-20",
@@ -435,8 +1493,6 @@
       "day_high": 1003.0,
       "movement": 10.22,
       "candle_high": 1003.0,
-      "previous_trading_day": "2026-11-19",
-      "previous_volume": 4122849,
       "current_volume": 18936773
     },
     {
@@ -446,9 +1502,16 @@
       "day_high": 337.1,
       "movement": 9.06,
       "candle_high": 337.1,
-      "previous_trading_day": "2026-11-19",
-      "previous_volume": 900149,
       "current_volume": 5072703
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "SGMART",
+      "open": 1018.6,
+      "day_high": 1105.9,
+      "movement": 8.57,
+      "candle_high": 1105.9,
+      "current_volume": 1834428
     },
     {
       "date": "2026-11-20",
@@ -457,9 +1520,61 @@
       "day_high": 781.8,
       "movement": 6.25,
       "candle_high": 781.8,
-      "previous_trading_day": "2026-11-19",
-      "previous_volume": 373933,
-      "current_volume": 2570292
+      "current_volume": 2640014
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "MILKYMIST",
+      "open": 311.0,
+      "day_high": 325.1,
+      "movement": 4.53,
+      "candle_high": 325.1,
+      "current_volume": 887977
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "AEGISVOPAK",
+      "open": 282.6,
+      "day_high": 295.16,
+      "movement": 4.44,
+      "candle_high": 295.16,
+      "current_volume": 598390
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "MFSL",
+      "open": 1389.2,
+      "day_high": 1435.1,
+      "movement": 3.3,
+      "candle_high": 1435.1,
+      "current_volume": 2008715
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "TMCV",
+      "open": 445.0,
+      "day_high": 458.5,
+      "movement": 3.03,
+      "candle_high": 458.5,
+      "current_volume": 4795851
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "JINDALSTEL",
+      "open": 1098.7,
+      "day_high": 1131.9,
+      "movement": 3.02,
+      "candle_high": 1131.9,
+      "current_volume": 1184364
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "TINNARUBR",
+      "open": 833.15,
+      "day_high": 993.3,
+      "movement": 19.22,
+      "candle_high": 993.3,
+      "current_volume": 5088920
     },
     {
       "date": "2026-11-19",
@@ -468,9 +1583,7 @@
       "day_high": 826.3,
       "movement": 16.97,
       "candle_high": 826.3,
-      "previous_trading_day": "2026-11-18",
-      "previous_volume": 232646,
-      "current_volume": 5689629
+      "current_volume": 5687642
     },
     {
       "date": "2026-11-19",
@@ -479,42 +1592,124 @@
       "day_high": 366.75,
       "movement": 6.92,
       "candle_high": 366.75,
-      "previous_trading_day": "2026-11-18",
-      "previous_volume": 206761,
-      "current_volume": 1585109
+      "current_volume": 1575804
     },
     {
-      "date": "2026-11-18",
-      "symbol": "VESUVIUS",
-      "open": 340.6,
-      "day_high": 382.65,
-      "movement": 12.35,
-      "candle_high": 382.65,
-      "previous_trading_day": "2026-11-17",
-      "previous_volume": 202492,
-      "current_volume": 19722102
+      "date": "2026-11-19",
+      "symbol": "MILKYMIST",
+      "open": 302.0,
+      "day_high": 318.85,
+      "movement": 5.58,
+      "candle_high": 318.85,
+      "current_volume": 1215474
     },
     {
-      "date": "2026-11-18",
-      "symbol": "SUNTV",
-      "open": 661.05,
-      "day_high": 703.65,
-      "movement": 6.44,
-      "candle_high": 703.65,
-      "previous_trading_day": "2026-11-17",
-      "previous_volume": 278883,
-      "current_volume": 2988757
+      "date": "2026-11-19",
+      "symbol": "SHADOWFAX",
+      "open": 299.0,
+      "day_high": 315.0,
+      "movement": 5.35,
+      "candle_high": 315.0,
+      "current_volume": 8082115
     },
     {
-      "date": "2026-11-18",
-      "symbol": "STLTECH",
-      "open": 622.0,
-      "day_high": 673.55,
-      "movement": 8.29,
-      "candle_high": 673.55,
-      "previous_trading_day": "2026-11-17",
-      "previous_volume": 2250112,
-      "current_volume": 2768938
+      "date": "2026-11-19",
+      "symbol": "TVSMOTOR",
+      "open": 4396.5,
+      "day_high": 4601.4,
+      "movement": 4.66,
+      "candle_high": 4601.4,
+      "current_volume": 1554968
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "TMPV",
+      "open": 251.95,
+      "day_high": 263.5,
+      "movement": 4.58,
+      "candle_high": 263.5,
+      "current_volume": 21224683
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "HINDCOPPER",
+      "open": 409.05,
+      "day_high": 426.55,
+      "movement": 4.28,
+      "candle_high": 426.55,
+      "current_volume": 4406000
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "BANKBARODA",
+      "open": 274.18,
+      "day_high": 285.9,
+      "movement": 4.27,
+      "candle_high": 285.9,
+      "current_volume": 23900068
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "HINDUNILVR",
+      "open": 1990.0,
+      "day_high": 2074.2,
+      "movement": 4.23,
+      "candle_high": 2074.2,
+      "current_volume": 2747661
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "MVELECTRO",
+      "open": 777.9,
+      "day_high": 809.2,
+      "movement": 4.02,
+      "candle_high": 809.2,
+      "current_volume": 1065596
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "PRICOLLTD",
+      "open": 611.35,
+      "day_high": 635.0,
+      "movement": 3.87,
+      "candle_high": 635.0,
+      "current_volume": 721334
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "AEGISVOPAK",
+      "open": 278.03,
+      "day_high": 288.75,
+      "movement": 3.86,
+      "candle_high": 288.75,
+      "current_volume": 765822
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "CUMMINSIND",
+      "open": 3996.9,
+      "day_high": 4141.5,
+      "movement": 3.62,
+      "candle_high": 4141.5,
+      "current_volume": 564047
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "EMAMILTD",
+      "open": 412.0,
+      "day_high": 425.5,
+      "movement": 3.28,
+      "candle_high": 425.5,
+      "current_volume": 930251
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "NAZARA",
+      "open": 414.4,
+      "day_high": 428.0,
+      "movement": 3.28,
+      "candle_high": 428.0,
+      "current_volume": 554871
     },
     {
       "date": "2026-11-18",
@@ -523,9 +1718,25 @@
       "day_high": 5187.3,
       "movement": 17.89,
       "candle_high": 5187.3,
-      "previous_trading_day": "2026-11-17",
-      "previous_volume": 905789,
       "current_volume": 869516
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "APOLLOPIPE",
+      "open": 494.0,
+      "day_high": 561.15,
+      "movement": 13.59,
+      "candle_high": 561.15,
+      "current_volume": 1153223
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "VESUVIUS",
+      "open": 340.6,
+      "day_high": 382.65,
+      "movement": 12.35,
+      "candle_high": 382.65,
+      "current_volume": 19899052
     },
     {
       "date": "2026-11-18",
@@ -534,9 +1745,16 @@
       "day_high": 2155.0,
       "movement": 11.46,
       "candle_high": 2155.0,
-      "previous_trading_day": "2026-11-17",
-      "previous_volume": 1209299,
       "current_volume": 3149163
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "STLTECH",
+      "open": 622.0,
+      "day_high": 673.55,
+      "movement": 8.29,
+      "candle_high": 673.55,
+      "current_volume": 2768938
     },
     {
       "date": "2026-11-18",
@@ -545,9 +1763,70 @@
       "day_high": 268.98,
       "movement": 7.5,
       "candle_high": 268.98,
-      "previous_trading_day": "2026-11-17",
-      "previous_volume": 12283441,
       "current_volume": 35392709
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "SUNTV",
+      "open": 661.05,
+      "day_high": 703.65,
+      "movement": 6.44,
+      "candle_high": 703.65,
+      "current_volume": 2988757
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "PGIL",
+      "open": 1371.7,
+      "day_high": 1450.0,
+      "movement": 5.71,
+      "candle_high": 1450.0,
+      "current_volume": 683691
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "ICIL",
+      "open": 550.05,
+      "day_high": 581.0,
+      "movement": 5.63,
+      "candle_high": 581.0,
+      "current_volume": 1285516
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "DEEPAKFERT",
+      "open": 1419.2,
+      "day_high": 1492.4,
+      "movement": 5.16,
+      "candle_high": 1492.4,
+      "current_volume": 1133477
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "VIJAYA",
+      "open": 1500.0,
+      "day_high": 1547.4,
+      "movement": 3.16,
+      "candle_high": 1547.4,
+      "current_volume": 552596
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "BONFIG",
+      "open": 783.0,
+      "day_high": 807.0,
+      "movement": 3.07,
+      "candle_high": 807.0,
+      "current_volume": 938035
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "KDDL",
+      "open": 3933.2,
+      "day_high": 4651.0,
+      "movement": 18.25,
+      "candle_high": 4651.0,
+      "current_volume": 905789
     },
     {
       "date": "2026-11-17",
@@ -556,8 +1835,6 @@
       "day_high": 844.0,
       "movement": 9.67,
       "candle_high": 844.0,
-      "previous_trading_day": "2026-11-16",
-      "previous_volume": 238731,
       "current_volume": 1797423
     },
     {
@@ -567,31 +1844,97 @@
       "day_high": 1458.0,
       "movement": 6.63,
       "candle_high": 1458.0,
-      "previous_trading_day": "2026-11-16",
-      "previous_volume": 3407968,
       "current_volume": 2426738
     },
     {
-      "date": "2026-11-16",
-      "symbol": "MAXHEALTH",
-      "open": 950.0,
-      "day_high": 1009.9,
-      "movement": 6.31,
-      "candle_high": 1009.9,
-      "previous_trading_day": "2026-11-13",
-      "previous_volume": 1392286,
-      "current_volume": 8154631
+      "date": "2026-11-17",
+      "symbol": "TTKHLTCARE",
+      "open": 1050.0,
+      "day_high": 1110.9,
+      "movement": 5.8,
+      "candle_high": 1110.9,
+      "current_volume": 1027240
     },
     {
-      "date": "2026-11-16",
-      "symbol": "DEEPAKFERT",
-      "open": 1286.2,
-      "day_high": 1369.6,
-      "movement": 6.48,
-      "candle_high": 1369.6,
-      "previous_trading_day": "2026-11-13",
-      "previous_volume": 228524,
-      "current_volume": 3407968
+      "date": "2026-11-17",
+      "symbol": "IGIL",
+      "open": 430.15,
+      "day_high": 453.0,
+      "movement": 5.31,
+      "candle_high": 453.0,
+      "current_volume": 1209672
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "ARTEMISMED",
+      "open": 332.75,
+      "day_high": 350.4,
+      "movement": 5.3,
+      "candle_high": 350.4,
+      "current_volume": 713812
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "RHIM",
+      "open": 327.65,
+      "day_high": 344.6,
+      "movement": 5.17,
+      "candle_high": 344.6,
+      "current_volume": 975892
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "SGMART",
+      "open": 977.1,
+      "day_high": 1024.75,
+      "movement": 4.88,
+      "candle_high": 1024.75,
+      "current_volume": 592971
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "CSBBANK",
+      "open": 318.15,
+      "day_high": 332.2,
+      "movement": 4.42,
+      "candle_high": 332.2,
+      "current_volume": 1004862
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "SHANTIGOLD",
+      "open": 254.0,
+      "day_high": 263.85,
+      "movement": 3.88,
+      "candle_high": 263.85,
+      "current_volume": 668078
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "MANINDS",
+      "open": 763.9,
+      "day_high": 792.5,
+      "movement": 3.74,
+      "candle_high": 792.5,
+      "current_volume": 795363
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "GHCL",
+      "open": 445.2,
+      "day_high": 459.4,
+      "movement": 3.19,
+      "candle_high": 459.4,
+      "current_volume": 541778
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "ADANIENSOL",
+      "open": 1450.0,
+      "day_high": 1493.7,
+      "movement": 3.01,
+      "candle_high": 1493.7,
+      "current_volume": 1602885
     },
     {
       "date": "2026-11-16",
@@ -600,9 +1943,2905 @@
       "day_high": 345.95,
       "movement": 8.48,
       "candle_high": 345.95,
-      "previous_trading_day": "2026-11-13",
-      "previous_volume": 153773,
       "current_volume": 4498577
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "DEEPAKFERT",
+      "open": 1286.2,
+      "day_high": 1369.6,
+      "movement": 6.48,
+      "candle_high": 1369.6,
+      "current_volume": 3407968
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "MAXHEALTH",
+      "open": 950.0,
+      "day_high": 1009.9,
+      "movement": 6.31,
+      "candle_high": 1009.9,
+      "current_volume": 8154631
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "TATACOMM",
+      "open": 1768.5,
+      "day_high": 1858.6,
+      "movement": 5.09,
+      "candle_high": 1858.6,
+      "current_volume": 638667
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "CSBBANK",
+      "open": 303.5,
+      "day_high": 318.8,
+      "movement": 5.04,
+      "candle_high": 318.8,
+      "current_volume": 522335
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "KPRMILL",
+      "open": 1160.0,
+      "day_high": 1215.8,
+      "movement": 4.81,
+      "candle_high": 1215.8,
+      "current_volume": 566075
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "PARAGMILK",
+      "open": 330.0,
+      "day_high": 345.14,
+      "movement": 4.59,
+      "candle_high": 345.14,
+      "current_volume": 2755829
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "ABDL",
+      "open": 757.5,
+      "day_high": 792.0,
+      "movement": 4.55,
+      "candle_high": 792.0,
+      "current_volume": 840031
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "TONBO",
+      "open": 1560.0,
+      "day_high": 1618.7,
+      "movement": 3.76,
+      "candle_high": 1618.7,
+      "current_volume": 1418619
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "TATACONSUM",
+      "open": 1078.4,
+      "day_high": 1117.5,
+      "movement": 3.63,
+      "candle_high": 1117.5,
+      "current_volume": 1406146
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ANUP",
+      "open": 1445.2,
+      "day_high": 1725.0,
+      "movement": 19.36,
+      "candle_high": 1725.0,
+      "current_volume": 1246179
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ALICON",
+      "open": 850.0,
+      "day_high": 994.7,
+      "movement": 17.02,
+      "candle_high": 994.7,
+      "current_volume": 3363505
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "MSTCLTD",
+      "open": 705.0,
+      "day_high": 783.35,
+      "movement": 11.11,
+      "candle_high": 783.35,
+      "current_volume": 5941338
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ANURAS",
+      "open": 1205.0,
+      "day_high": 1305.8,
+      "movement": 8.37,
+      "candle_high": 1305.8,
+      "current_volume": 1728157
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "BONFIG",
+      "open": 745.0,
+      "day_high": 794.55,
+      "movement": 6.65,
+      "candle_high": 794.55,
+      "current_volume": 2502960
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "GCSL",
+      "open": 786.95,
+      "day_high": 824.0,
+      "movement": 4.71,
+      "candle_high": 824.0,
+      "current_volume": 711684
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ASHAPURMIN",
+      "open": 407.25,
+      "day_high": 424.0,
+      "movement": 4.11,
+      "candle_high": 424.0,
+      "current_volume": 630540
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "VIYASH",
+      "open": 251.25,
+      "day_high": 258.9,
+      "movement": 3.04,
+      "candle_high": 258.9,
+      "current_volume": 3068970
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "JARO",
+      "open": 347.0,
+      "day_high": 414.0,
+      "movement": 19.31,
+      "candle_high": 414.0,
+      "current_volume": 9194478
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PREMEXPLN",
+      "open": 544.3,
+      "day_high": 624.0,
+      "movement": 14.64,
+      "candle_high": 624.0,
+      "current_volume": 731634
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "GODREJIND",
+      "open": 975.0,
+      "day_high": 1098.75,
+      "movement": 12.69,
+      "candle_high": 1098.75,
+      "current_volume": 4506922
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SFCTECH",
+      "open": 428.15,
+      "day_high": 471.3,
+      "movement": 10.08,
+      "candle_high": 471.3,
+      "current_volume": 1801453
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "AARTIPHARM",
+      "open": 927.5,
+      "day_high": 1019.0,
+      "movement": 9.87,
+      "candle_high": 1019.0,
+      "current_volume": 1764684
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "INDGN",
+      "open": 616.0,
+      "day_high": 672.2,
+      "movement": 9.12,
+      "candle_high": 672.2,
+      "current_volume": 2848427
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "RAYMONDREL",
+      "open": 557.0,
+      "day_high": 601.4,
+      "movement": 7.97,
+      "candle_high": 601.4,
+      "current_volume": 799180
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PAYTM",
+      "open": 1789.4,
+      "day_high": 1925.0,
+      "movement": 7.58,
+      "candle_high": 1925.0,
+      "current_volume": 8792568
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SYMBIOTEC",
+      "open": 1538.4,
+      "day_high": 1654.7,
+      "movement": 7.56,
+      "candle_high": 1654.7,
+      "current_volume": 979966
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "POLICYBZR",
+      "open": 976.4,
+      "day_high": 1050.1,
+      "movement": 7.55,
+      "candle_high": 1050.1,
+      "current_volume": 5290472
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SHILPAMED",
+      "open": 942.6,
+      "day_high": 1005.0,
+      "movement": 6.62,
+      "candle_high": 1005.0,
+      "current_volume": 898088
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PHOENIXLTD",
+      "open": 2165.0,
+      "day_high": 2292.0,
+      "movement": 5.87,
+      "candle_high": 2292.0,
+      "current_volume": 742242
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PFOCUS",
+      "open": 262.5,
+      "day_high": 277.0,
+      "movement": 5.52,
+      "candle_high": 277.0,
+      "current_volume": 3801180
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SSWL",
+      "open": 545.0,
+      "day_high": 575.0,
+      "movement": 5.5,
+      "candle_high": 575.0,
+      "current_volume": 984526
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "KTKBANK",
+      "open": 349.0,
+      "day_high": 367.85,
+      "movement": 5.4,
+      "candle_high": 367.85,
+      "current_volume": 4007624
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "MARKSANS",
+      "open": 306.3,
+      "day_high": 322.6,
+      "movement": 5.32,
+      "candle_high": 322.6,
+      "current_volume": 2027853
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "FUSIONCX",
+      "open": 290.2,
+      "day_high": 305.0,
+      "movement": 5.1,
+      "candle_high": 305.0,
+      "current_volume": 645693
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "ABDL",
+      "open": 730.35,
+      "day_high": 767.0,
+      "movement": 5.02,
+      "candle_high": 767.0,
+      "current_volume": 720187
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "MFSL",
+      "open": 1313.8,
+      "day_high": 1375.0,
+      "movement": 4.66,
+      "candle_high": 1375.0,
+      "current_volume": 1911678
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PVRINOX",
+      "open": 1588.8,
+      "day_high": 1658.7,
+      "movement": 4.4,
+      "candle_high": 1658.7,
+      "current_volume": 916375
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "TENNIND",
+      "open": 440.65,
+      "day_high": 460.0,
+      "movement": 4.39,
+      "candle_high": 460.0,
+      "current_volume": 1022148
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "RADICO",
+      "open": 4445.3,
+      "day_high": 4638.2,
+      "movement": 4.34,
+      "candle_high": 4638.2,
+      "current_volume": 657188
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SETL",
+      "open": 334.85,
+      "day_high": 348.7,
+      "movement": 4.14,
+      "candle_high": 348.7,
+      "current_volume": 596800
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SUNTV",
+      "open": 645.5,
+      "day_high": 672.0,
+      "movement": 4.11,
+      "candle_high": 672.0,
+      "current_volume": 620093
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "HDFCLIFE",
+      "open": 575.45,
+      "day_high": 597.8,
+      "movement": 3.88,
+      "candle_high": 597.8,
+      "current_volume": 6141646
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "GRAPHITE",
+      "open": 773.5,
+      "day_high": 801.0,
+      "movement": 3.56,
+      "candle_high": 801.0,
+      "current_volume": 1137395
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "KRN",
+      "open": 1005.0,
+      "day_high": 1040.1,
+      "movement": 3.49,
+      "candle_high": 1040.1,
+      "current_volume": 555033
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "INDUSINDBK",
+      "open": 900.8,
+      "day_high": 931.35,
+      "movement": 3.39,
+      "candle_high": 931.35,
+      "current_volume": 3027107
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "MSTCLTD",
+      "open": 604.1,
+      "day_high": 665.5,
+      "movement": 10.16,
+      "candle_high": 665.5,
+      "current_volume": 971749
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "APOLLO",
+      "open": 418.6,
+      "day_high": 457.75,
+      "movement": 9.35,
+      "candle_high": 457.75,
+      "current_volume": 27764903
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "PARASHLTH",
+      "open": 750.15,
+      "day_high": 813.55,
+      "movement": 8.45,
+      "candle_high": 813.55,
+      "current_volume": 1003877
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "JSLL",
+      "open": 338.45,
+      "day_high": 364.0,
+      "movement": 7.55,
+      "candle_high": 364.0,
+      "current_volume": 1339672
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "TDPOWERSYS",
+      "open": 583.0,
+      "day_high": 620.2,
+      "movement": 6.38,
+      "candle_high": 620.2,
+      "current_volume": 12549900
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "RKFORGE",
+      "open": 724.4,
+      "day_high": 769.9,
+      "movement": 6.28,
+      "candle_high": 769.9,
+      "current_volume": 2269592
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "JSFB",
+      "open": 407.65,
+      "day_high": 431.5,
+      "movement": 5.85,
+      "candle_high": 431.5,
+      "current_volume": 1000372
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "STLTECH",
+      "open": 672.0,
+      "day_high": 704.45,
+      "movement": 4.83,
+      "candle_high": 704.45,
+      "current_volume": 2772986
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "MANINDS",
+      "open": 809.9,
+      "day_high": 846.0,
+      "movement": 4.46,
+      "candle_high": 846.0,
+      "current_volume": 647448
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "JSL",
+      "open": 695.0,
+      "day_high": 720.0,
+      "movement": 3.6,
+      "candle_high": 720.0,
+      "current_volume": 611271
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "M&M",
+      "open": 3347.7,
+      "day_high": 3465.0,
+      "movement": 3.5,
+      "candle_high": 3465.0,
+      "current_volume": 4934239
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "INDUSTOWER",
+      "open": 384.5,
+      "day_high": 397.5,
+      "movement": 3.38,
+      "candle_high": 397.5,
+      "current_volume": 4154761
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "CUPID",
+      "open": 345.65,
+      "day_high": 357.0,
+      "movement": 3.28,
+      "candle_high": 357.0,
+      "current_volume": 8175755
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "CIEINDIA",
+      "open": 365.0,
+      "day_high": 376.75,
+      "movement": 3.22,
+      "candle_high": 376.75,
+      "current_volume": 662027
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "GUFICBIO",
+      "open": 438.45,
+      "day_high": 480.95,
+      "movement": 9.69,
+      "candle_high": 480.95,
+      "current_volume": 706342
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "QUESS",
+      "open": 318.55,
+      "day_high": 348.0,
+      "movement": 9.25,
+      "candle_high": 348.0,
+      "current_volume": 1420077
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "GHCL",
+      "open": 426.25,
+      "day_high": 453.45,
+      "movement": 6.38,
+      "candle_high": 453.45,
+      "current_volume": 797968
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "AEGISLOG",
+      "open": 1162.2,
+      "day_high": 1232.8,
+      "movement": 6.07,
+      "candle_high": 1232.8,
+      "current_volume": 1551653
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "VOLTAS",
+      "open": 1032.2,
+      "day_high": 1090.1,
+      "movement": 5.61,
+      "candle_high": 1090.1,
+      "current_volume": 2359005
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "GRAPHITE",
+      "open": 730.0,
+      "day_high": 766.45,
+      "movement": 4.99,
+      "candle_high": 766.45,
+      "current_volume": 832649
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "ENTERO",
+      "open": 2040.1,
+      "day_high": 2137.6,
+      "movement": 4.78,
+      "candle_high": 2137.6,
+      "current_volume": 751151
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "BALUFORGE",
+      "open": 513.1,
+      "day_high": 533.25,
+      "movement": 3.93,
+      "candle_high": 533.25,
+      "current_volume": 891167
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "AARTIIND",
+      "open": 444.2,
+      "day_high": 461.25,
+      "movement": 3.84,
+      "candle_high": 461.25,
+      "current_volume": 757038
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "KTKBANK",
+      "open": 321.05,
+      "day_high": 333.0,
+      "movement": 3.72,
+      "candle_high": 333.0,
+      "current_volume": 1737514
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "SAREGAMA",
+      "open": 627.25,
+      "day_high": 649.95,
+      "movement": 3.62,
+      "candle_high": 649.95,
+      "current_volume": 844096
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "SHRINGARMS",
+      "open": 310.15,
+      "day_high": 320.25,
+      "movement": 3.26,
+      "candle_high": 320.25,
+      "current_volume": 608684
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SYMBIOTEC",
+      "open": 1334.2,
+      "day_high": 1525.8,
+      "movement": 14.36,
+      "candle_high": 1525.8,
+      "current_volume": 6786288
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "CLEANMAX",
+      "open": 1155.1,
+      "day_high": 1284.5,
+      "movement": 11.2,
+      "candle_high": 1284.5,
+      "current_volume": 752836
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "MMFL",
+      "open": 576.2,
+      "day_high": 629.6,
+      "movement": 9.27,
+      "candle_high": 629.6,
+      "current_volume": 4888937
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "KMEW",
+      "open": 633.3,
+      "day_high": 675.0,
+      "movement": 6.58,
+      "candle_high": 675.0,
+      "current_volume": 934431
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "CEMPRO",
+      "open": 1272.7,
+      "day_high": 1356.0,
+      "movement": 6.55,
+      "candle_high": 1356.0,
+      "current_volume": 840454
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "KISSHT",
+      "open": 329.45,
+      "day_high": 349.1,
+      "movement": 5.96,
+      "candle_high": 349.1,
+      "current_volume": 1028426
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SIEMENS",
+      "open": 3367.6,
+      "day_high": 3560.0,
+      "movement": 5.71,
+      "candle_high": 3560.0,
+      "current_volume": 774169
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HAVELLS",
+      "open": 1068.0,
+      "day_high": 1128.0,
+      "movement": 5.62,
+      "candle_high": 1128.0,
+      "current_volume": 2620204
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "IIFL",
+      "open": 594.0,
+      "day_high": 626.9,
+      "movement": 5.54,
+      "candle_high": 626.9,
+      "current_volume": 4836905
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "TATACAP",
+      "open": 341.05,
+      "day_high": 359.15,
+      "movement": 5.31,
+      "candle_high": 359.15,
+      "current_volume": 3431558
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SOMANYCERA",
+      "open": 540.5,
+      "day_high": 568.8,
+      "movement": 5.24,
+      "candle_high": 568.8,
+      "current_volume": 584552
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "ABB",
+      "open": 6485.5,
+      "day_high": 6774.0,
+      "movement": 4.45,
+      "candle_high": 6774.0,
+      "current_volume": 747881
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HINDPETRO",
+      "open": 371.2,
+      "day_high": 387.15,
+      "movement": 4.3,
+      "candle_high": 387.15,
+      "current_volume": 3949778
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HDFCLIFE",
+      "open": 543.0,
+      "day_high": 565.3,
+      "movement": 4.11,
+      "candle_high": 565.3,
+      "current_volume": 5777280
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "TECHNOCRAF",
+      "open": 496.75,
+      "day_high": 516.4,
+      "movement": 3.96,
+      "candle_high": 516.4,
+      "current_volume": 913207
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "M&M",
+      "open": 3165.0,
+      "day_high": 3287.2,
+      "movement": 3.86,
+      "candle_high": 3287.2,
+      "current_volume": 7246228
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "VAML",
+      "open": 368.05,
+      "day_high": 382.05,
+      "movement": 3.8,
+      "candle_high": 382.05,
+      "current_volume": 3700117
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HINDALCO",
+      "open": 923.6,
+      "day_high": 958.4,
+      "movement": 3.77,
+      "candle_high": 958.4,
+      "current_volume": 11920201
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SBILIFE",
+      "open": 1719.3,
+      "day_high": 1784.0,
+      "movement": 3.76,
+      "candle_high": 1784.0,
+      "current_volume": 1404425
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "BAJFINANCE",
+      "open": 1048.85,
+      "day_high": 1087.75,
+      "movement": 3.71,
+      "candle_high": 1087.75,
+      "current_volume": 8367619
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SHYAMMETL",
+      "open": 1259.8,
+      "day_high": 1305.0,
+      "movement": 3.59,
+      "candle_high": 1305.0,
+      "current_volume": 1146556
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "ICICIBANK",
+      "open": 1517.1,
+      "day_high": 1571.2,
+      "movement": 3.57,
+      "candle_high": 1571.2,
+      "current_volume": 33589998
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "NTPC",
+      "open": 312.55,
+      "day_high": 323.45,
+      "movement": 3.49,
+      "candle_high": 323.45,
+      "current_volume": 11740511
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "KOTAKBANK",
+      "open": 464.45,
+      "day_high": 480.0,
+      "movement": 3.35,
+      "candle_high": 480.0,
+      "current_volume": 23003056
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "JAINREC",
+      "open": 279.8,
+      "day_high": 289.1,
+      "movement": 3.32,
+      "candle_high": 289.1,
+      "current_volume": 728200
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HDFCBANK",
+      "open": 763.0,
+      "day_high": 788.25,
+      "movement": 3.31,
+      "candle_high": 788.25,
+      "current_volume": 64990932
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "ICICILIFE",
+      "open": 424.95,
+      "day_high": 438.9,
+      "movement": 3.28,
+      "candle_high": 438.9,
+      "current_volume": 2972819
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "INDIGO",
+      "open": 5307.3,
+      "day_high": 5476.0,
+      "movement": 3.18,
+      "candle_high": 5476.0,
+      "current_volume": 1093165
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "TONBO",
+      "open": 1278.0,
+      "day_high": 1530.3,
+      "movement": 19.74,
+      "candle_high": 1530.3,
+      "current_volume": 10362021
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "POKARNA",
+      "open": 711.15,
+      "day_high": 810.4,
+      "movement": 13.96,
+      "candle_high": 810.4,
+      "current_volume": 2012950
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "UNOMINDA",
+      "open": 1221.0,
+      "day_high": 1335.0,
+      "movement": 9.34,
+      "candle_high": 1335.0,
+      "current_volume": 6175897
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "SANGHVIMOV",
+      "open": 354.7,
+      "day_high": 381.95,
+      "movement": 7.68,
+      "candle_high": 381.95,
+      "current_volume": 1045474
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "PIRAMALFIN",
+      "open": 1988.0,
+      "day_high": 2132.0,
+      "movement": 7.24,
+      "candle_high": 2132.0,
+      "current_volume": 754697
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "CYIENTDLM",
+      "open": 765.0,
+      "day_high": 819.95,
+      "movement": 7.18,
+      "candle_high": 819.95,
+      "current_volume": 513343
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "GICRE",
+      "open": 327.75,
+      "day_high": 340.85,
+      "movement": 4.0,
+      "candle_high": 340.85,
+      "current_volume": 848709
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "KALYANKJIL",
+      "open": 543.3,
+      "day_high": 560.0,
+      "movement": 3.07,
+      "candle_high": 560.0,
+      "current_volume": 5574044
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "DALMIASUG",
+      "open": 420.8,
+      "day_high": 495.0,
+      "movement": 17.63,
+      "candle_high": 495.0,
+      "current_volume": 5588414
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SAREGAMA",
+      "open": 561.7,
+      "day_high": 652.0,
+      "movement": 16.08,
+      "candle_high": 652.0,
+      "current_volume": 21224639
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ICIL",
+      "open": 468.8,
+      "day_high": 535.95,
+      "movement": 14.32,
+      "candle_high": 535.95,
+      "current_volume": 10640501
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "VRLLOG",
+      "open": 297.4,
+      "day_high": 340.0,
+      "movement": 14.32,
+      "candle_high": 340.0,
+      "current_volume": 3939512
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "FAZE3Q",
+      "open": 475.0,
+      "day_high": 541.8,
+      "movement": 14.06,
+      "candle_high": 541.8,
+      "current_volume": 1749935
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HEGAM",
+      "open": 255.01,
+      "day_high": 288.79,
+      "movement": 13.25,
+      "candle_high": 288.79,
+      "current_volume": 20384813
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AEROFLEX",
+      "open": 513.45,
+      "day_high": 570.0,
+      "movement": 11.01,
+      "candle_high": 570.0,
+      "current_volume": 5965005
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AEGISLOG",
+      "open": 1142.9,
+      "day_high": 1259.0,
+      "movement": 10.16,
+      "candle_high": 1259.0,
+      "current_volume": 2674824
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "APOLLO",
+      "open": 398.35,
+      "day_high": 438.0,
+      "movement": 9.95,
+      "candle_high": 438.0,
+      "current_volume": 18105206
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SANGHVIMOV",
+      "open": 324.95,
+      "day_high": 353.55,
+      "movement": 8.8,
+      "candle_high": 353.55,
+      "current_volume": 753236
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "STLTECH",
+      "open": 738.3,
+      "day_high": 797.6,
+      "movement": 8.03,
+      "candle_high": 797.6,
+      "current_volume": 2168541
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "DHOOTTRANS",
+      "open": 1517.9,
+      "day_high": 1637.2,
+      "movement": 7.86,
+      "candle_high": 1637.2,
+      "current_volume": 1742546
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "MARINE",
+      "open": 417.75,
+      "day_high": 449.9,
+      "movement": 7.7,
+      "candle_high": 449.9,
+      "current_volume": 1124336
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LALPATHLAB",
+      "open": 1905.3,
+      "day_high": 2049.0,
+      "movement": 7.54,
+      "candle_high": 2049.0,
+      "current_volume": 729836
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "INDSWFTLAB",
+      "open": 347.5,
+      "day_high": 373.0,
+      "movement": 7.34,
+      "candle_high": 373.0,
+      "current_volume": 669799
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HSCL",
+      "open": 526.5,
+      "day_high": 564.95,
+      "movement": 7.3,
+      "candle_high": 564.95,
+      "current_volume": 3476581
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "JSFB",
+      "open": 379.35,
+      "day_high": 407.0,
+      "movement": 7.29,
+      "candle_high": 407.0,
+      "current_volume": 518938
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDCOPPER",
+      "open": 397.55,
+      "day_high": 426.5,
+      "movement": 7.28,
+      "candle_high": 426.5,
+      "current_volume": 7211328
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ELLEN",
+      "open": 328.0,
+      "day_high": 351.55,
+      "movement": 7.18,
+      "candle_high": 351.55,
+      "current_volume": 537814
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "IIFL",
+      "open": 546.7,
+      "day_high": 585.0,
+      "movement": 7.01,
+      "candle_high": 585.0,
+      "current_volume": 1983610
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LODHA",
+      "open": 1049.3,
+      "day_high": 1122.0,
+      "movement": 6.93,
+      "candle_high": 1122.0,
+      "current_volume": 2271357
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "DIACABS",
+      "open": 361.0,
+      "day_high": 385.85,
+      "movement": 6.88,
+      "candle_high": 385.85,
+      "current_volume": 2392473
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "E2E",
+      "open": 486.1,
+      "day_high": 519.35,
+      "movement": 6.84,
+      "candle_high": 519.35,
+      "current_volume": 2025356
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LCL",
+      "open": 515.2,
+      "day_high": 547.8,
+      "movement": 6.33,
+      "candle_high": 547.8,
+      "current_volume": 906929
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "NAZARA",
+      "open": 399.25,
+      "day_high": 424.0,
+      "movement": 6.2,
+      "candle_high": 424.0,
+      "current_volume": 2300292
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "GOODLUCK",
+      "open": 514.0,
+      "day_high": 545.5,
+      "movement": 6.13,
+      "candle_high": 545.5,
+      "current_volume": 565297
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDZINC",
+      "open": 519.1,
+      "day_high": 550.15,
+      "movement": 5.98,
+      "candle_high": 550.15,
+      "current_volume": 4603711
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "JSWINFRA",
+      "open": 329.4,
+      "day_high": 349.0,
+      "movement": 5.95,
+      "candle_high": 349.0,
+      "current_volume": 2295025
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "PFOCUS",
+      "open": 290.55,
+      "day_high": 307.75,
+      "movement": 5.92,
+      "candle_high": 307.75,
+      "current_volume": 4838788
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ENGINERSIN",
+      "open": 286.1,
+      "day_high": 302.5,
+      "movement": 5.73,
+      "candle_high": 302.5,
+      "current_volume": 4526738
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ENRIN",
+      "open": 2804.5,
+      "day_high": 2963.0,
+      "movement": 5.65,
+      "candle_high": 2963.0,
+      "current_volume": 575311
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "TARIL",
+      "open": 301.55,
+      "day_high": 318.45,
+      "movement": 5.6,
+      "candle_high": 318.45,
+      "current_volume": 2721963
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "OLECTRA",
+      "open": 1008.85,
+      "day_high": 1063.0,
+      "movement": 5.37,
+      "candle_high": 1063.0,
+      "current_volume": 602488
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "GVT&D",
+      "open": 4051.0,
+      "day_high": 4265.0,
+      "movement": 5.28,
+      "candle_high": 4265.0,
+      "current_volume": 768788
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SSWL",
+      "open": 514.25,
+      "day_high": 541.3,
+      "movement": 5.26,
+      "candle_high": 541.3,
+      "current_volume": 887189
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "TITAN",
+      "open": 4520.2,
+      "day_high": 4754.4,
+      "movement": 5.18,
+      "candle_high": 4754.4,
+      "current_volume": 1194308
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ANANTRAJ",
+      "open": 439.95,
+      "day_high": 462.0,
+      "movement": 5.01,
+      "candle_high": 462.0,
+      "current_volume": 1916255
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "WELCORP",
+      "open": 2312.5,
+      "day_high": 2427.0,
+      "movement": 4.95,
+      "candle_high": 2427.0,
+      "current_volume": 860298
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LTF",
+      "open": 251.36,
+      "day_high": 263.7,
+      "movement": 4.91,
+      "candle_high": 263.7,
+      "current_volume": 5001694
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SUMICHEM",
+      "open": 313.95,
+      "day_high": 328.7,
+      "movement": 4.7,
+      "candle_high": 328.7,
+      "current_volume": 629128
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AUGMONT",
+      "open": 976.3,
+      "day_high": 1021.1,
+      "movement": 4.59,
+      "candle_high": 1021.1,
+      "current_volume": 760105
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "CGPOWER",
+      "open": 804.6,
+      "day_high": 841.45,
+      "movement": 4.58,
+      "candle_high": 841.45,
+      "current_volume": 2570527
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SENCO",
+      "open": 299.0,
+      "day_high": 312.05,
+      "movement": 4.36,
+      "candle_high": 312.05,
+      "current_volume": 785800
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "WAAREEENER",
+      "open": 2308.4,
+      "day_high": 2408.0,
+      "movement": 4.31,
+      "candle_high": 2408.0,
+      "current_volume": 639107
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "PARASHLTH",
+      "open": 731.45,
+      "day_high": 762.65,
+      "movement": 4.27,
+      "candle_high": 762.65,
+      "current_volume": 506315
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SCI",
+      "open": 258.79,
+      "day_high": 269.6,
+      "movement": 4.18,
+      "candle_high": 269.6,
+      "current_volume": 2324628
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SBIFUNDS",
+      "open": 480.25,
+      "day_high": 499.95,
+      "movement": 4.1,
+      "candle_high": 499.95,
+      "current_volume": 1735371
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "MANIPALHOS",
+      "open": 645.95,
+      "day_high": 671.55,
+      "movement": 3.96,
+      "candle_high": 671.55,
+      "current_volume": 1466132
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "KEC",
+      "open": 311.0,
+      "day_high": 322.75,
+      "movement": 3.78,
+      "candle_high": 322.75,
+      "current_volume": 10151703
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "RAMCOCEM",
+      "open": 750.0,
+      "day_high": 777.0,
+      "movement": 3.6,
+      "candle_high": 777.0,
+      "current_volume": 566711
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "RADICO",
+      "open": 4244.0,
+      "day_high": 4396.5,
+      "movement": 3.59,
+      "candle_high": 4396.5,
+      "current_volume": 606382
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "INTELLECT",
+      "open": 514.05,
+      "day_high": 531.8,
+      "movement": 3.45,
+      "candle_high": 531.8,
+      "current_volume": 1123772
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDALCO",
+      "open": 904.85,
+      "day_high": 935.8,
+      "movement": 3.42,
+      "candle_high": 935.8,
+      "current_volume": 5108600
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LICI",
+      "open": 396.25,
+      "day_high": 409.8,
+      "movement": 3.42,
+      "candle_high": 409.8,
+      "current_volume": 5649962
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AADHARHFC",
+      "open": 420.1,
+      "day_high": 433.95,
+      "movement": 3.3,
+      "candle_high": 433.95,
+      "current_volume": 807232
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "MAXHEALTH",
+      "open": 898.3,
+      "day_high": 927.15,
+      "movement": 3.21,
+      "candle_high": 927.15,
+      "current_volume": 3746817
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "JYOTICNC",
+      "open": 1008.0,
+      "day_high": 1039.55,
+      "movement": 3.13,
+      "candle_high": 1039.55,
+      "current_volume": 3060304
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDPETRO",
+      "open": 355.35,
+      "day_high": 366.35,
+      "movement": 3.1,
+      "candle_high": 366.35,
+      "current_volume": 3723211
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "UNITDSPR",
+      "open": 1376.9,
+      "day_high": 1419.3,
+      "movement": 3.08,
+      "candle_high": 1419.3,
+      "current_volume": 524362
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "EMCURE",
+      "open": 2110.1,
+      "day_high": 2174.2,
+      "movement": 3.04,
+      "candle_high": 2174.2,
+      "current_volume": 953919
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "IZMO",
+      "open": 695.2,
+      "day_high": 825.95,
+      "movement": 18.81,
+      "candle_high": 825.95,
+      "current_volume": 2264110
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "MARICO",
+      "open": 836.65,
+      "day_high": 878.4,
+      "movement": 4.99,
+      "candle_high": 878.4,
+      "current_volume": 12531680
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "BRITANNIA",
+      "open": 4700.3,
+      "day_high": 4930.0,
+      "movement": 4.89,
+      "candle_high": 4930.0,
+      "current_volume": 571419
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "PAYTM",
+      "open": 1651.0,
+      "day_high": 1720.0,
+      "movement": 4.18,
+      "candle_high": 1720.0,
+      "current_volume": 2847578
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "STARHEALTH",
+      "open": 512.9,
+      "day_high": 533.85,
+      "movement": 4.08,
+      "candle_high": 533.85,
+      "current_volume": 501553
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "MENONBE",
+      "open": 309.65,
+      "day_high": 322.05,
+      "movement": 4.0,
+      "candle_high": 322.05,
+      "current_volume": 546869
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "TATACONSUM",
+      "open": 1033.2,
+      "day_high": 1073.0,
+      "movement": 3.85,
+      "candle_high": 1073.0,
+      "current_volume": 2605836
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "EBGNG",
+      "open": 665.95,
+      "day_high": 691.35,
+      "movement": 3.81,
+      "candle_high": 691.35,
+      "current_volume": 606842
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "NESTLEIND",
+      "open": 1202.8,
+      "day_high": 1248.4,
+      "movement": 3.79,
+      "candle_high": 1248.4,
+      "current_volume": 3339553
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "DIACABS",
+      "open": 356.0,
+      "day_high": 367.5,
+      "movement": 3.23,
+      "candle_high": 367.5,
+      "current_volume": 2775276
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "DMART",
+      "open": 3254.7,
+      "day_high": 3359.0,
+      "movement": 3.2,
+      "candle_high": 3359.0,
+      "current_volume": 741739
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "ICICIGI",
+      "open": 1547.2,
+      "day_high": 1595.4,
+      "movement": 3.12,
+      "candle_high": 1595.4,
+      "current_volume": 804545
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "BOROLTD",
+      "open": 293.8,
+      "day_high": 333.95,
+      "movement": 13.67,
+      "candle_high": 333.95,
+      "current_volume": 8703814
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "POONAWALLA",
+      "open": 454.65,
+      "day_high": 491.2,
+      "movement": 8.04,
+      "candle_high": 491.2,
+      "current_volume": 4512115
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "JKTYRE",
+      "open": 304.75,
+      "day_high": 324.8,
+      "movement": 6.58,
+      "candle_high": 324.8,
+      "current_volume": 826638
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "RELIANCE",
+      "open": 1228.1,
+      "day_high": 1300.0,
+      "movement": 5.85,
+      "candle_high": 1300.0,
+      "current_volume": 73289654
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "KPIGREEN",
+      "open": 273.1,
+      "day_high": 288.9,
+      "movement": 5.79,
+      "candle_high": 288.9,
+      "current_volume": 710052
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "RAYMOND",
+      "open": 1089.2,
+      "day_high": 1142.0,
+      "movement": 4.85,
+      "candle_high": 1142.0,
+      "current_volume": 738670
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "CUPID",
+      "open": 325.7,
+      "day_high": 341.0,
+      "movement": 4.7,
+      "candle_high": 341.0,
+      "current_volume": 16372431
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "TEJASNET",
+      "open": 403.8,
+      "day_high": 421.0,
+      "movement": 4.26,
+      "candle_high": 421.0,
+      "current_volume": 1256067
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "STYLEBAAZA",
+      "open": 355.0,
+      "day_high": 369.7,
+      "movement": 4.14,
+      "candle_high": 369.7,
+      "current_volume": 710768
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "GANDHAR",
+      "open": 250.96,
+      "day_high": 261.23,
+      "movement": 4.09,
+      "candle_high": 261.23,
+      "current_volume": 1099990
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "GMDCLTD",
+      "open": 411.65,
+      "day_high": 427.1,
+      "movement": 3.75,
+      "candle_high": 427.1,
+      "current_volume": 1658245
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "COALINDIA",
+      "open": 395.6,
+      "day_high": 408.0,
+      "movement": 3.13,
+      "candle_high": 408.0,
+      "current_volume": 11357066
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "HINDCOPPER",
+      "open": 399.85,
+      "day_high": 411.9,
+      "movement": 3.01,
+      "candle_high": 411.9,
+      "current_volume": 4068516
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "BOROLTD",
+      "open": 251.65,
+      "day_high": 286.4,
+      "movement": 13.81,
+      "candle_high": 286.4,
+      "current_volume": 15706975
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "LAURUSLABS",
+      "open": 2246.6,
+      "day_high": 2405.5,
+      "movement": 7.07,
+      "candle_high": 2405.5,
+      "current_volume": 7088245
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "SAILIFE",
+      "open": 1499.5,
+      "day_high": 1568.0,
+      "movement": 4.57,
+      "candle_high": 1568.0,
+      "current_volume": 1238031
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "INDIGO",
+      "open": 4667.8,
+      "day_high": 4877.6,
+      "movement": 4.49,
+      "candle_high": 4877.6,
+      "current_volume": 1539451
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "KIRIINDUS",
+      "open": 521.6,
+      "day_high": 543.05,
+      "movement": 4.11,
+      "candle_high": 543.05,
+      "current_volume": 748285
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "PIDILITIND",
+      "open": 1417.0,
+      "day_high": 1461.6,
+      "movement": 3.15,
+      "candle_high": 1461.6,
+      "current_volume": 736569
+    },
+    {
+      "date": "2026-10-30",
+      "symbol": "INFY",
+      "open": 1149.0,
+      "day_high": 1185.0,
+      "movement": 3.13,
+      "candle_high": 1185.0,
+      "current_volume": 12548555
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "SGFIN",
+      "open": 653.25,
+      "day_high": 744.0,
+      "movement": 13.89,
+      "candle_high": 744.0,
+      "current_volume": 2147773
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "OPTIEMUS",
+      "open": 735.6,
+      "day_high": 832.0,
+      "movement": 13.1,
+      "candle_high": 832.0,
+      "current_volume": 944872
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "TATACAP",
+      "open": 307.9,
+      "day_high": 328.4,
+      "movement": 6.66,
+      "candle_high": 328.4,
+      "current_volume": 14442623
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "KIRIINDUS",
+      "open": 494.15,
+      "day_high": 524.0,
+      "movement": 6.04,
+      "candle_high": 524.0,
+      "current_volume": 909192
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "ADANIENSOL",
+      "open": 1289.0,
+      "day_high": 1365.0,
+      "movement": 5.9,
+      "candle_high": 1365.0,
+      "current_volume": 1685776
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "CEMPRO",
+      "open": 1231.6,
+      "day_high": 1298.6,
+      "movement": 5.44,
+      "candle_high": 1298.6,
+      "current_volume": 749539
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "DIACABS",
+      "open": 325.0,
+      "day_high": 341.65,
+      "movement": 5.12,
+      "candle_high": 341.65,
+      "current_volume": 2943882
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "BLUESTARCO",
+      "open": 1595.0,
+      "day_high": 1673.0,
+      "movement": 4.89,
+      "candle_high": 1673.0,
+      "current_volume": 604670
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "RAYMOND",
+      "open": 1058.9,
+      "day_high": 1110.0,
+      "movement": 4.83,
+      "candle_high": 1110.0,
+      "current_volume": 1041089
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "ADANIPORTS",
+      "open": 1786.3,
+      "day_high": 1872.0,
+      "movement": 4.8,
+      "candle_high": 1872.0,
+      "current_volume": 7119450
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "MARICO",
+      "open": 769.65,
+      "day_high": 802.9,
+      "movement": 4.32,
+      "candle_high": 802.9,
+      "current_volume": 3349435
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "RKFORGE",
+      "open": 649.7,
+      "day_high": 675.95,
+      "movement": 4.04,
+      "candle_high": 675.95,
+      "current_volume": 1298596
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "LODHA",
+      "open": 1008.3,
+      "day_high": 1045.8,
+      "movement": 3.72,
+      "candle_high": 1045.8,
+      "current_volume": 1333758
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "BAJAJCON",
+      "open": 379.3,
+      "day_high": 392.5,
+      "movement": 3.48,
+      "candle_high": 392.5,
+      "current_volume": 500448
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "ADANIGREEN",
+      "open": 1271.0,
+      "day_high": 1314.0,
+      "movement": 3.38,
+      "candle_high": 1314.0,
+      "current_volume": 1791967
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "DELHIVERY",
+      "open": 385.05,
+      "day_high": 397.3,
+      "movement": 3.18,
+      "candle_high": 397.3,
+      "current_volume": 1096957
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "NYKAA",
+      "open": 342.5,
+      "day_high": 352.9,
+      "movement": 3.04,
+      "candle_high": 352.9,
+      "current_volume": 7246988
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "RAMKY",
+      "open": 255.0,
+      "day_high": 306.9,
+      "movement": 20.35,
+      "candle_high": 306.9,
+      "current_volume": 6994240
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "SMSPHARMA",
+      "open": 435.0,
+      "day_high": 478.0,
+      "movement": 9.89,
+      "candle_high": 478.0,
+      "current_volume": 767779
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "TITAGARH",
+      "open": 651.6,
+      "day_high": 710.15,
+      "movement": 8.99,
+      "candle_high": 710.15,
+      "current_volume": 3985710
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "SUDEEPPHRM",
+      "open": 1032.0,
+      "day_high": 1124.6,
+      "movement": 8.97,
+      "candle_high": 1124.6,
+      "current_volume": 796499
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "TIPSMUSIC",
+      "open": 740.0,
+      "day_high": 798.95,
+      "movement": 7.97,
+      "candle_high": 798.95,
+      "current_volume": 1624850
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "KISSHT",
+      "open": 305.4,
+      "day_high": 327.4,
+      "movement": 7.2,
+      "candle_high": 327.4,
+      "current_volume": 982904
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "OMNI",
+      "open": 684.0,
+      "day_high": 728.4,
+      "movement": 6.49,
+      "candle_high": 728.4,
+      "current_volume": 1615969
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "BIOCON",
+      "open": 331.45,
+      "day_high": 350.7,
+      "movement": 5.81,
+      "candle_high": 350.7,
+      "current_volume": 4199203
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "KPRMILL",
+      "open": 1039.5,
+      "day_high": 1099.0,
+      "movement": 5.72,
+      "candle_high": 1099.0,
+      "current_volume": 1606572
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "INDOMIM",
+      "open": 1099.0,
+      "day_high": 1158.0,
+      "movement": 5.37,
+      "candle_high": 1158.0,
+      "current_volume": 1281469
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "JSWENERGY",
+      "open": 463.95,
+      "day_high": 483.0,
+      "movement": 4.11,
+      "candle_high": 483.0,
+      "current_volume": 1340781
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "TRENT",
+      "open": 2814.8,
+      "day_high": 2913.9,
+      "movement": 3.52,
+      "candle_high": 2913.9,
+      "current_volume": 804575
+    },
+    {
+      "date": "2026-10-28",
+      "symbol": "JSWINFRA",
+      "open": 306.1,
+      "day_high": 316.7,
+      "movement": 3.46,
+      "candle_high": 316.7,
+      "current_volume": 3843588
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "SMT",
+      "open": 412.6,
+      "day_high": 492.7,
+      "movement": 19.41,
+      "candle_high": 492.7,
+      "current_volume": 4132031
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "INDIAGLYCO",
+      "open": 284.9,
+      "day_high": 337.3,
+      "movement": 18.39,
+      "candle_high": 337.3,
+      "current_volume": 7081612
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "INDSWFTLAB",
+      "open": 335.0,
+      "day_high": 376.0,
+      "movement": 12.24,
+      "candle_high": 376.0,
+      "current_volume": 842618
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "SUNTV",
+      "open": 583.9,
+      "day_high": 653.3,
+      "movement": 11.89,
+      "candle_high": 653.3,
+      "current_volume": 3888310
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "ACMESOLAR",
+      "open": 381.85,
+      "day_high": 423.05,
+      "movement": 10.79,
+      "candle_high": 423.05,
+      "current_volume": 2272575
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "MARINE",
+      "open": 390.9,
+      "day_high": 430.1,
+      "movement": 10.03,
+      "candle_high": 430.1,
+      "current_volume": 1992439
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "PFOCUS",
+      "open": 275.0,
+      "day_high": 300.0,
+      "movement": 9.09,
+      "candle_high": 300.0,
+      "current_volume": 5693152
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "DATAPATTNS",
+      "open": 3807.2,
+      "day_high": 4147.6,
+      "movement": 8.94,
+      "candle_high": 4147.6,
+      "current_volume": 1480201
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "BATAINDIA",
+      "open": 628.6,
+      "day_high": 683.0,
+      "movement": 8.65,
+      "candle_high": 683.0,
+      "current_volume": 1152594
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "AARTIPHARM",
+      "open": 825.5,
+      "day_high": 890.05,
+      "movement": 7.82,
+      "candle_high": 890.05,
+      "current_volume": 540195
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "AVALON",
+      "open": 2024.1,
+      "day_high": 2180.0,
+      "movement": 7.7,
+      "candle_high": 2180.0,
+      "current_volume": 553145
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "MODISONLTD",
+      "open": 377.0,
+      "day_high": 399.0,
+      "movement": 5.84,
+      "candle_high": 399.0,
+      "current_volume": 589094
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "WELCORP",
+      "open": 2372.0,
+      "day_high": 2510.0,
+      "movement": 5.82,
+      "candle_high": 2510.0,
+      "current_volume": 1079893
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "GANDHAR",
+      "open": 302.9,
+      "day_high": 318.85,
+      "movement": 5.27,
+      "candle_high": 318.85,
+      "current_volume": 2487166
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "APLAPOLLO",
+      "open": 2104.4,
+      "day_high": 2213.9,
+      "movement": 5.2,
+      "candle_high": 2213.9,
+      "current_volume": 1903351
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "EUREKAFORB",
+      "open": 304.35,
+      "day_high": 319.05,
+      "movement": 4.83,
+      "candle_high": 319.05,
+      "current_volume": 941902
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "DIVISLAB",
+      "open": 9074.0,
+      "day_high": 9505.5,
+      "movement": 4.76,
+      "candle_high": 9505.5,
+      "current_volume": 765497
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "KARURVYSYA",
+      "open": 337.25,
+      "day_high": 352.7,
+      "movement": 4.58,
+      "candle_high": 352.7,
+      "current_volume": 2346056
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "COHANCE",
+      "open": 462.6,
+      "day_high": 483.5,
+      "movement": 4.52,
+      "candle_high": 483.5,
+      "current_volume": 1219044
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "AEROFLEX",
+      "open": 462.85,
+      "day_high": 483.5,
+      "movement": 4.46,
+      "candle_high": 483.5,
+      "current_volume": 3246501
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "UPL",
+      "open": 497.95,
+      "day_high": 519.0,
+      "movement": 4.23,
+      "candle_high": 519.0,
+      "current_volume": 2208100
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "HINDPETRO",
+      "open": 339.85,
+      "day_high": 354.0,
+      "movement": 4.16,
+      "candle_high": 354.0,
+      "current_volume": 8218825
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "TATACONSUM",
+      "open": 961.0,
+      "day_high": 1000.0,
+      "movement": 4.06,
+      "candle_high": 1000.0,
+      "current_volume": 6982715
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "ADANIENSOL",
+      "open": 1265.4,
+      "day_high": 1311.6,
+      "movement": 3.65,
+      "candle_high": 1311.6,
+      "current_volume": 1497147
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "GODREJPROP",
+      "open": 1532.5,
+      "day_high": 1585.6,
+      "movement": 3.46,
+      "candle_high": 1585.6,
+      "current_volume": 785071
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "BHARTIARTL",
+      "open": 1913.8,
+      "day_high": 1978.8,
+      "movement": 3.4,
+      "candle_high": 1978.8,
+      "current_volume": 12504194
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "BSOFT",
+      "open": 303.6,
+      "day_high": 313.9,
+      "movement": 3.39,
+      "candle_high": 313.9,
+      "current_volume": 895765
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "ADANIGREEN",
+      "open": 1247.1,
+      "day_high": 1289.0,
+      "movement": 3.36,
+      "candle_high": 1289.0,
+      "current_volume": 1486986
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "CONCOR",
+      "open": 411.6,
+      "day_high": 425.15,
+      "movement": 3.29,
+      "candle_high": 425.15,
+      "current_volume": 1032235
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "IRCTC",
+      "open": 438.85,
+      "day_high": 453.0,
+      "movement": 3.22,
+      "candle_high": 453.0,
+      "current_volume": 899704
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "LODHA",
+      "open": 980.0,
+      "day_high": 1010.4,
+      "movement": 3.1,
+      "candle_high": 1010.4,
+      "current_volume": 986650
+    },
+    {
+      "date": "2026-10-27",
+      "symbol": "CUMMINSIND",
+      "open": 4400.0,
+      "day_high": 4532.0,
+      "movement": 3.0,
+      "candle_high": 4532.0,
+      "current_volume": 567750
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "SSWL",
+      "open": 465.0,
+      "day_high": 558.65,
+      "movement": 20.14,
+      "candle_high": 558.65,
+      "current_volume": 35003848
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "E2E",
+      "open": 537.75,
+      "day_high": 594.35,
+      "movement": 10.53,
+      "candle_high": 594.35,
+      "current_volume": 2025862
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "SIGMAADV",
+      "open": 742.3,
+      "day_high": 820.3,
+      "movement": 10.51,
+      "candle_high": 820.3,
+      "current_volume": 626151
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "BONFIG",
+      "open": 564.0,
+      "day_high": 620.0,
+      "movement": 9.93,
+      "candle_high": 620.0,
+      "current_volume": 8920940
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "GRAPHITE",
+      "open": 677.45,
+      "day_high": 741.7,
+      "movement": 9.48,
+      "candle_high": 741.7,
+      "current_volume": 2032892
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "STLTECH",
+      "open": 800.0,
+      "day_high": 867.95,
+      "movement": 8.49,
+      "candle_high": 867.95,
+      "current_volume": 2822718
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "MILKYMIST",
+      "open": 263.4,
+      "day_high": 285.3,
+      "movement": 8.31,
+      "candle_high": 285.3,
+      "current_volume": 646953
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "TDPOWERSYS",
+      "open": 642.75,
+      "day_high": 692.7,
+      "movement": 7.77,
+      "candle_high": 692.7,
+      "current_volume": 4430685
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "ESDS",
+      "open": 1207.2,
+      "day_high": 1293.2,
+      "movement": 7.12,
+      "candle_high": 1293.2,
+      "current_volume": 2109096
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "JSWSTEEL",
+      "open": 1187.7,
+      "day_high": 1260.0,
+      "movement": 6.09,
+      "candle_high": 1260.0,
+      "current_volume": 2937731
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "DHOOTTRANS",
+      "open": 1368.9,
+      "day_high": 1450.1,
+      "movement": 5.93,
+      "candle_high": 1450.1,
+      "current_volume": 650725
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "ADANIGREEN",
+      "open": 1181.2,
+      "day_high": 1250.0,
+      "movement": 5.82,
+      "candle_high": 1250.0,
+      "current_volume": 2004784
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "BLUESTONE",
+      "open": 730.65,
+      "day_high": 772.4,
+      "movement": 5.71,
+      "candle_high": 772.4,
+      "current_volume": 1071684
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "DIACABS",
+      "open": 312.0,
+      "day_high": 328.0,
+      "movement": 5.13,
+      "candle_high": 328.0,
+      "current_volume": 942382
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "LAURUSLABS",
+      "open": 1961.4,
+      "day_high": 2058.9,
+      "movement": 4.97,
+      "candle_high": 2058.9,
+      "current_volume": 1801652
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "NYKAA",
+      "open": 315.9,
+      "day_high": 329.85,
+      "movement": 4.42,
+      "candle_high": 329.85,
+      "current_volume": 1894166
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "LENSKART",
+      "open": 625.95,
+      "day_high": 653.0,
+      "movement": 4.32,
+      "candle_high": 653.0,
+      "current_volume": 4198745
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "NATIONALUM",
+      "open": 299.45,
+      "day_high": 312.4,
+      "movement": 4.32,
+      "candle_high": 312.4,
+      "current_volume": 4300745
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "INFY",
+      "open": 1118.0,
+      "day_high": 1166.0,
+      "movement": 4.29,
+      "candle_high": 1166.0,
+      "current_volume": 21798953
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "LODHA",
+      "open": 941.0,
+      "day_high": 980.0,
+      "movement": 4.14,
+      "candle_high": 980.0,
+      "current_volume": 1464314
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "KFINTECH",
+      "open": 800.75,
+      "day_high": 829.7,
+      "movement": 3.62,
+      "candle_high": 829.7,
+      "current_volume": 903286
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "BPCL",
+      "open": 280.3,
+      "day_high": 290.4,
+      "movement": 3.6,
+      "candle_high": 290.4,
+      "current_volume": 6940003
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "ABCAPITAL",
+      "open": 341.15,
+      "day_high": 353.05,
+      "movement": 3.49,
+      "candle_high": 353.05,
+      "current_volume": 1903934
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "FORTIS",
+      "open": 710.0,
+      "day_high": 734.7,
+      "movement": 3.48,
+      "candle_high": 734.7,
+      "current_volume": 1313697
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "HINDPETRO",
+      "open": 331.9,
+      "day_high": 343.45,
+      "movement": 3.48,
+      "candle_high": 343.45,
+      "current_volume": 4177214
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "ACMESOLAR",
+      "open": 371.0,
+      "day_high": 382.95,
+      "movement": 3.22,
+      "candle_high": 382.95,
+      "current_volume": 1061080
+    },
+    {
+      "date": "2026-10-26",
+      "symbol": "HINDCOPPER",
+      "open": 396.85,
+      "day_high": 409.05,
+      "movement": 3.07,
+      "candle_high": 409.05,
+      "current_volume": 3704181
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "SSWL",
+      "open": 390.05,
+      "day_high": 468.75,
+      "movement": 20.18,
+      "candle_high": 468.75,
+      "current_volume": 19829907
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "SGMART",
+      "open": 754.6,
+      "day_high": 804.55,
+      "movement": 6.62,
+      "candle_high": 804.55,
+      "current_volume": 652032
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "ACI",
+      "open": 460.65,
+      "day_high": 490.05,
+      "movement": 6.38,
+      "candle_high": 490.05,
+      "current_volume": 587315
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "CSBBANK",
+      "open": 306.15,
+      "day_high": 319.5,
+      "movement": 4.36,
+      "candle_high": 319.5,
+      "current_volume": 1296026
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "CYIENTDLM",
+      "open": 742.05,
+      "day_high": 772.0,
+      "movement": 4.04,
+      "candle_high": 772.0,
+      "current_volume": 993371
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "NAZARA",
+      "open": 389.05,
+      "day_high": 404.4,
+      "movement": 3.95,
+      "candle_high": 404.4,
+      "current_volume": 3276137
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "CEMPRO",
+      "open": 1132.3,
+      "day_high": 1174.0,
+      "movement": 3.68,
+      "candle_high": 1174.0,
+      "current_volume": 816326
+    },
+    {
+      "date": "2026-10-23",
+      "symbol": "ETERNAL",
+      "open": 306.75,
+      "day_high": 317.4,
+      "movement": 3.47,
+      "candle_high": 317.4,
+      "current_volume": 51677194
+    },
+    {
+      "date": "2026-10-22",
+      "symbol": "BETA",
+      "open": 1660.0,
+      "day_high": 1997.6,
+      "movement": 20.34,
+      "candle_high": 1997.6,
+      "current_volume": 566819
+    },
+    {
+      "date": "2026-10-22",
+      "symbol": "GANDHAR",
+      "open": 278.7,
+      "day_high": 296.85,
+      "movement": 6.51,
+      "candle_high": 296.85,
+      "current_volume": 691747
+    },
+    {
+      "date": "2026-10-22",
+      "symbol": "IGIL",
+      "open": 338.0,
+      "day_high": 353.2,
+      "movement": 4.5,
+      "candle_high": 353.2,
+      "current_volume": 7581248
+    },
+    {
+      "date": "2026-10-22",
+      "symbol": "BLUESTONE",
+      "open": 739.2,
+      "day_high": 769.9,
+      "movement": 4.15,
+      "candle_high": 769.9,
+      "current_volume": 793384
+    },
+    {
+      "date": "2026-10-22",
+      "symbol": "BAJFINANCE",
+      "open": 907.5,
+      "day_high": 942.1,
+      "movement": 3.81,
+      "candle_high": 942.1,
+      "current_volume": 9992876
+    },
+    {
+      "date": "2026-10-22",
+      "symbol": "PATANJALI",
+      "open": 352.0,
+      "day_high": 365.0,
+      "movement": 3.69,
+      "candle_high": 365.0,
+      "current_volume": 2193774
+    },
+    {
+      "date": "2026-10-21",
+      "symbol": "INDIACEM",
+      "open": 299.65,
+      "day_high": 348.35,
+      "movement": 16.25,
+      "candle_high": 348.35,
+      "current_volume": 28383991
+    },
+    {
+      "date": "2026-10-21",
+      "symbol": "FRACTAL",
+      "open": 713.0,
+      "day_high": 822.65,
+      "movement": 15.38,
+      "candle_high": 822.65,
+      "current_volume": 13703436
+    },
+    {
+      "date": "2026-10-21",
+      "symbol": "JUSTDIAL",
+      "open": 702.1,
+      "day_high": 787.9,
+      "movement": 12.22,
+      "candle_high": 787.9,
+      "current_volume": 6849956
+    },
+    {
+      "date": "2026-10-21",
+      "symbol": "UTTAMSUGAR",
+      "open": 363.0,
+      "day_high": 393.0,
+      "movement": 8.26,
+      "candle_high": 393.0,
+      "current_volume": 1798568
+    },
+    {
+      "date": "2026-10-21",
+      "symbol": "CYIENTDLM",
+      "open": 734.2,
+      "day_high": 785.9,
+      "movement": 7.04,
+      "candle_high": 785.9,
+      "current_volume": 1156746
+    },
+    {
+      "date": "2026-10-21",
+      "symbol": "PERSISTENT",
+      "open": 5690.0,
+      "day_high": 5868.0,
+      "movement": 3.13,
+      "candle_high": 5868.0,
+      "current_volume": 864462
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "ONWARDTEC",
+      "open": 358.0,
+      "day_high": 427.4,
+      "movement": 19.39,
+      "candle_high": 427.4,
+      "current_volume": 2394270
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "OAL",
+      "open": 579.0,
+      "day_high": 635.0,
+      "movement": 9.67,
+      "candle_high": 635.0,
+      "current_volume": 1100820
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "TIPSMUSIC",
+      "open": 700.0,
+      "day_high": 757.4,
+      "movement": 8.2,
+      "candle_high": 757.4,
+      "current_volume": 4468468
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "SHANTIGOLD",
+      "open": 395.5,
+      "day_high": 425.0,
+      "movement": 7.46,
+      "candle_high": 425.0,
+      "current_volume": 5621641
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "SHRINGARMS",
+      "open": 296.04,
+      "day_high": 317.73,
+      "movement": 7.33,
+      "candle_high": 317.73,
+      "current_volume": 3936715
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "KPITTECH",
+      "open": 528.85,
+      "day_high": 555.0,
+      "movement": 4.94,
+      "candle_high": 555.0,
+      "current_volume": 5100908
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "RATNAVEER",
+      "open": 331.4,
+      "day_high": 346.15,
+      "movement": 4.45,
+      "candle_high": 346.15,
+      "current_volume": 4589545
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "TATAELXSI",
+      "open": 3689.9,
+      "day_high": 3850.1,
+      "movement": 4.34,
+      "candle_high": 3850.1,
+      "current_volume": 1245961
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "SSWL",
+      "open": 403.15,
+      "day_high": 420.35,
+      "movement": 4.27,
+      "candle_high": 420.35,
+      "current_volume": 613202
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "LALITHAA",
+      "open": 356.45,
+      "day_high": 371.5,
+      "movement": 4.22,
+      "candle_high": 371.5,
+      "current_volume": 4305847
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "LTM",
+      "open": 4258.9,
+      "day_high": 4418.9,
+      "movement": 3.76,
+      "candle_high": 4418.9,
+      "current_volume": 549706
+    },
+    {
+      "date": "2026-10-16",
+      "symbol": "NAZARA",
+      "open": 407.0,
+      "day_high": 419.9,
+      "movement": 3.17,
+      "candle_high": 419.9,
+      "current_volume": 1797350
+    },
+    {
+      "date": "2026-10-15",
+      "symbol": "HINDPETRO",
+      "open": 333.1,
+      "day_high": 348.5,
+      "movement": 4.62,
+      "candle_high": 348.5,
+      "current_volume": 10367898
+    },
+    {
+      "date": "2026-10-15",
+      "symbol": "ICICIBANK",
+      "open": 1344.0,
+      "day_high": 1389.4,
+      "movement": 3.38,
+      "candle_high": 1389.4,
+      "current_volume": 16478744
     }
   ]
 }
