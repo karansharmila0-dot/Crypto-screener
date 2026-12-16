@@ -1,338 +1,436 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4H Crypto Screener</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Red Marubozu Inside Scanner</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#e5e7eb;font-family:Arial,sans-serif}
-header{padding:22px 16px;background:#111c30;border-bottom:1px solid #26344c}
-h1{font-size:23px;margin:0 0 8px}
-.sub{color:#94a3b8;font-size:13px}
-main{padding:16px;max-width:1100px;margin:auto}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
-.card{background:#17243a;padding:15px;border-radius:10px}
-.card small{color:#94a3b8}
-.card strong{display:block;font-size:23px;margin-top:8px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
-input,select,button{padding:12px;border-radius:8px;border:1px solid #334155;background:#17243a;color:white}
-input{flex:1;min-width:150px}
-button{background:#2563eb;border:0;cursor:pointer}
-.tablewrap{overflow-x:auto;background:#111c30;border-radius:10px}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:left;padding:13px 10px;border-bottom:1px solid #26344c;font-size:13px}
-th{color:#94a3b8}
-.green{color:#4ade80;font-weight:bold}
-.wait{color:#facc15}
-.muted{color:#94a3b8}
-#status{padding:12px;background:#17243a;border-radius:8px;margin:12px 0;color:#cbd5e1;font-size:13px}
-footer{color:#64748b;font-size:12px;padding:20px 0}
-@media(max-width:500px){h1{font-size:19px}.cards{gap:7px}.card{padding:10px}.card strong{font-size:19px}}
+body{margin:0;padding:18px;background:#0b1220;color:#e5e7eb;font-family:Arial,sans-serif}
+.container{max-width:1400px;margin:auto}
+h1{font-size:24px;margin:0 0 7px}
+.sub{color:#94a3b8;font-size:13px;margin-bottom:22px}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;background:#111c2e;padding:17px;border:1px solid #25344b;border-radius:12px;margin-bottom:16px}
+label{display:block;font-size:12px;color:#aab8cc;margin-bottom:7px}
+select,button{width:100%;padding:12px;border-radius:7px;border:1px solid #334155;background:#0b1220;color:white;font-size:14px}
+button{background:#2563eb;border:0;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.status{background:#111c2e;border:1px solid #25344b;border-radius:10px;padding:15px;margin-bottom:15px;font-size:13px;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat{background:#111c2e;padding:14px;border-radius:9px;border:1px solid #25344b}
+.stat small{display:block;color:#94a3b8;font-size:11px}
+.stat strong{display:block;font-size:22px;margin-top:7px}
+.results{background:#111c2e;border:1px solid #25344b;border-radius:10px;overflow:hidden}
+.result-head{padding:15px;border-bottom:1px solid #25344b}
+.result-head h2{font-size:17px;margin:0}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:1100px;font-size:12px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid #263449;white-space:nowrap}
+th{background:#17243a;color:#aab8cc}
+td{color:#e2e8f0}
+.symbol{font-weight:bold;color:#60a5fa}
+.green{color:#4ade80}
+.red{color:#fb7185}
+.empty{padding:30px;text-align:center;color:#94a3b8}
+.progress{height:6px;background:#263449;border-radius:10px;overflow:hidden;margin-top:9px}
+.progress div{height:100%;width:0;background:#3b82f6}
+.note{font-size:11px;color:#94a3b8;padding:12px;line-height:1.7}
+@media(max-width:600px){body{padding:10px}h1{font-size:20px}.stats{grid-template-columns:repeat(3,1fr)}.stat{padding:10px}.stat strong{font-size:18px}}
 </style>
 </head>
 <body>
-<header>
-<h1>🟢 4H GREEN CANDLE SCREENER</h1>
-<div class="sub">Binance USDT-M Perpetual Futures · Minimum 6 consecutive green candles</div>
-</header>
+<div class="container">
 
-<main>
-<div id="status">Connecting to Binance Futures...</div>
-
-<div class="cards">
-<div class="card"><small>Eligible Coins</small><strong id="total">--</strong></div>
-<div class="card"><small>Matching Coins</small><strong id="matches">--</strong></div>
-<div class="card"><small>Timeframe</small><strong>4H</strong></div>
-</div>
+<h1>RED MARUBOZU + GREEN INSIDE SCANNER</h1>
+<div class="sub">Binance USDT-M Futures | EMA 10 | Previous Candle Filter</div>
 
 <div class="controls">
-<input id="search" placeholder="Search coin e.g. BTCUSDT">
-<select id="sort">
-<option value="desc">Most green candles first</option>
-<option value="asc">Least green candles first</option>
+<div>
+<label>TIMEFRAME</label>
+<select id="timeframe">
+<option value="1h">1 Hour</option>
+<option value="4h">4 Hours</option>
 </select>
-<button onclick="startScanner()">Rescan</button>
 </div>
 
-<div class="tablewrap">
+<div>
+<label>COIN UNIVERSE</label>
+<select id="universe">
+<option value="100">Top 100</option>
+<option value="250">Top 250</option>
+<option value="all">All Coins</option>
+</select>
+</div>
+
+<div>
+<label>LOOKBACK PERIOD</label>
+<select id="lookback">
+<option value="10">10 Days</option>
+<option value="45">45 Days</option>
+<option value="90">90 Days</option>
+</select>
+</div>
+
+<div>
+<label>MARUBOZU STRENGTH</label>
+<select id="strength">
+<option value="0.8">0.8</option>
+<option value="0.9">0.9</option>
+</select>
+</div>
+
+<div style="display:flex;align-items:end">
+<button id="scanBtn" onclick="startScan()">START SCAN</button>
+</div>
+</div>
+
+<div class="status">
+<div id="status">Ready to scan.</div>
+<div class="progress"><div id="progressBar"></div></div>
+</div>
+
+<div class="stats">
+<div class="stat"><small>COINS SCANNED</small><strong id="scanned">0</strong></div>
+<div class="stat"><small>TOTAL SIGNALS</small><strong id="signals">0</strong></div>
+<div class="stat"><small>UNIQUE COINS</small><strong id="unique">0</strong></div>
+</div>
+
+<div class="results">
+<div class="result-head"><h2>SCANNER RESULTS</h2></div>
+<div class="table-wrap">
 <table>
 <thead>
 <tr>
-<th>Coin</th>
-<th>Green Candles</th>
-<th>Current Candle</th>
-<th>Live Price</th>
+<th>COIN</th>
+<th>TIMEFRAME</th>
+<th>RED CANDLE TIME</th>
+<th>RED OPEN</th>
+<th>RED HIGH</th>
+<th>RED LOW</th>
+<th>RED CLOSE</th>
+<th>MOVEMENT %</th>
+<th>MARUBOZU</th>
+<th>GREEN OPEN</th>
+<th>GREEN HIGH</th>
+<th>GREEN LOW</th>
+<th>GREEN CLOSE</th>
 </tr>
 </thead>
-<tbody id="results">
-<tr><td colspan="4" class="muted">Waiting for scan...</td></tr>
+<tbody id="resultsBody">
+<tr><td colspan="13" class="empty">No results yet. Click START SCAN.</td></tr>
 </tbody>
 </table>
 </div>
-
-<footer>
-Only closed candles count toward the minimum six. The current 4H candle is monitored live. A red live candle removes the coin; a doji is kept pending until it closes.
-</footer>
-</main>
+<div class="note">
+1. Previous candle OHLC must be strictly above EMA 10.<br>
+2. Previous candle colour does not matter.<br>
+3. Red Marubozu Open must be above EMA 10. Red Low and Close have no EMA restriction.<br>
+4. Red candle movement maximum 5%.<br>
+5. Immediately next candle must be green and completely inside the red candle.
+</div>
+</div>
+</div>
 
 <script>
-const API = "https://fapi.binance.com";
-const WS = "wss://fstream.binance.com/stream?streams=";
+const API="https://fapi.binance.com";
+let isScanning=false;
+let stopRequested=false;
 
-let histories = {};
-let matches = {};
-let symbols = [];
-let sockets = [];
-let scanRunning = false;
-
-const statusEl = document.getElementById("status");
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 
 function setStatus(message){
-  statusEl.textContent = message;
+ document.getElementById("status").textContent=message;
+}
+function setProgress(value){
+ document.getElementById("progressBar").style.width=Math.min(100,value)+"%";
+}
+function formatTime(timestamp){
+ return new Date(timestamp).toLocaleString("en-IN",{
+  day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:true
+ });
+}
+function fmt(value){
+ return Number(value).toLocaleString("en-US",{maximumFractionDigits:8});
 }
 
-function number(value){
-  return Number(value).toLocaleString("en-US",{
-    maximumFractionDigits:8
-  });
-}
-
-async function getJSON(url){
-  const response = await fetch(url);
-  if(!response.ok){
-    throw new Error("Binance API error: " + response.status);
-  }
-  return response.json();
-}
-
-function parseCandle(c){
-  return {
-    time:Number(c[0]),
-    open:Number(c[1]),
-    high:Number(c[2]),
-    low:Number(c[3]),
-    close:Number(c[4]),
-    closeTime:Number(c[6]),
-    closed:Number(c[6]) < Date.now()
-  };
-}
-
-function updateCoin(symbol){
-  const candles = histories[symbol] || [];
-
-  const closed = candles.filter(c => c.closed);
-  let streak = 0;
-
-  for(let i=closed.length-1;i>=0;i--){
-    if(closed[i].close > closed[i].open){
-      streak++;
-    }else{
-      break;
-    }
-  }
-
-  if(streak < 6){
-    delete matches[symbol];
-    return;
-  }
-
-  const current = candles.find(c => !c.closed);
-
-  if(current && current.close < current.open){
-    delete matches[symbol];
-    return;
-  }
-
-  let state = "WAITING";
-
-  if(current && current.close > current.open){
-    state = "LIVE GREEN";
-  }
-
-  matches[symbol] = {
-    symbol,
-    streak,
-    state,
-    price:current ? current.close : closed[closed.length-1].close
-  };
-}
-
-function handleKline(symbol,k){
-  if(!histories[symbol]) return;
-
-  const candle = {
-    time:Number(k.t),
-    open:Number(k.o),
-    high:Number(k.h),
-    low:Number(k.l),
-    close:Number(k.c),
-    closeTime:Number(k.T),
-    closed:Boolean(k.x)
-  };
-
-  const list = histories[symbol];
-  const index = list.findIndex(c => c.time === candle.time);
-
-  if(index >= 0){
-    list[index] = candle;
-  }else{
-    list.push(candle);
-  }
-
-  if(list.length > 12){
-    list.splice(0,list.length-12);
-  }
-
-  updateCoin(symbol);
-  render();
-}
-
-function connectWebSockets(){
-  sockets.forEach(s=>s.close());
-  sockets=[];
-
-  // Keep each combined stream URL manageable.
-  for(let i=0;i<symbols.length;i+=80){
-    const group=symbols.slice(i,i+80);
-    const streams=group.map(s=>s.toLowerCase()+"@kline_4h");
-    const socket=new WebSocket(WS+streams.join("/"));
-
-    socket.onopen=()=>{
-      setStatus("Live connection active · Monitoring "+symbols.length+" coins");
-    };
-
-    socket.onmessage=(event)=>{
-      try{
-        const msg=JSON.parse(event.data);
-        if(msg.data && msg.data.k){
-          handleKline(msg.data.s,msg.data.k);
-        }
-      }catch(e){}
-    };
-
-    socket.onerror=()=>{
-      setStatus("WebSocket connection issue. Trying to reconnect...");
-    };
-
-    socket.onclose=()=>{
-      setStatus("A live connection closed. Press Rescan to reconnect.");
-    };
-
-    sockets.push(socket);
-  }
-}
-
-function render(){
-  const query=document.getElementById("search").value.toUpperCase();
-  const sort=document.getElementById("sort").value;
-
-  let rows=Object.values(matches).filter(x=>
-    x.symbol.includes(query)
-  );
-
-  rows.sort((a,b)=>
-    sort==="desc" ? b.streak-a.streak : a.streak-b.streak
-  );
-
-  document.getElementById("matches").textContent=rows.length;
-
-  const body=document.getElementById("results");
-
-  if(!rows.length){
-    body.innerHTML='<tr><td colspan="4" class="muted">No matching coins right now.</td></tr>';
-    return;
-  }
-
-  body.innerHTML=rows.map(x=>`
-    <tr>
-      <td><strong>${x.symbol}</strong></td>
-      <td class="green">${x.streak}</td>
-      <td class="${x.state==="LIVE GREEN"?"green":"wait"}">${x.state}</td>
-      <td>${number(x.price)}</td>
-    </tr>
-  `).join("");
-}
-
-async function startScanner(){
-  if(scanRunning) return;
-  scanRunning=true;
-
-  sockets.forEach(s=>s.close());
-  sockets=[];
-
-  histories={};
-  matches={};
-  symbols=[];
-
-  document.getElementById("results").innerHTML=
-    '<tr><td colspan="4">Loading Binance symbols and candles...</td></tr>';
-
+async function apiFetch(url,retries=4){
+ for(let attempt=0;attempt<retries;attempt++){
   try{
-    setStatus("Getting eligible Binance USDT perpetual symbols...");
-
-    const info=await getJSON(API+"/fapi/v1/exchangeInfo");
-
-    symbols=info.symbols
-      .filter(s=>
-        s.quoteAsset==="USDT" &&
-        s.contractType==="PERPETUAL" &&
-        s.status==="TRADING"
-      )
-      .map(s=>s.symbol);
-
-    document.getElementById("total").textContent=symbols.length;
-
-    let completed=0;
-    let next=0;
-
-    async function worker(){
-      while(next<symbols.length){
-        const symbol=symbols[next++];
-
-        try{
-          const data=await getJSON(
-            API+"/fapi/v1/klines?symbol="+symbol+"&interval=4h&limit=10"
-          );
-
-          histories[symbol]=data.map(parseCandle);
-          updateCoin(symbol);
-
-        }catch(e){
-          // Skip a coin if its data cannot be fetched.
-        }
-
-        completed++;
-        if(completed%10===0 || completed===symbols.length){
-          setStatus("Initial scan: "+completed+" / "+symbols.length+" coins");
-        }
-      }
-    }
-
-    await Promise.all(
-      Array.from({length:8},()=>worker())
-    );
-
-    render();
-    connectWebSockets();
-
-    setStatus(
-      "Initial scan complete · Live monitoring active · "+symbols.length+" coins"
-    );
-
+   const response=await fetch(url);
+   if(response.status===429||response.status===418){
+    await sleep(1500*(attempt+1));
+    continue;
+   }
+   if(!response.ok)throw new Error("API Error: "+response.status);
+   return await response.json();
   }catch(error){
-    setStatus("ERROR: "+error.message);
+   if(attempt===retries-1)throw error;
+   await sleep(1000*(attempt+1));
   }
-
-  scanRunning=false;
+ }
+ throw new Error("API request failed");
 }
 
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("sort").addEventListener("change",render);
+async function getUniverse(){
+ const [exchangeInfo,tickers]=await Promise.all([
+  apiFetch(API+"/fapi/v1/exchangeInfo"),
+  apiFetch(API+"/fapi/v1/ticker/24hr")
+ ]);
 
-startScanner();
+ const volumes={};
+ tickers.forEach(t=>{
+  volumes[t.symbol]=Number(t.quoteVolume)||0;
+ });
+
+ let symbols=exchangeInfo.symbols.filter(s=>
+  s.status==="TRADING"&&
+  s.contractType==="PERPETUAL"&&
+  s.quoteAsset==="USDT"
+ );
+
+ symbols.sort((a,b)=>(volumes[b.symbol]||0)-(volumes[a.symbol]||0));
+
+ const selection=document.getElementById("universe").value;
+ if(selection!=="all")symbols=symbols.slice(0,Number(selection));
+
+ return symbols.map(s=>s.symbol);
+}
+
+function calculateEMA(candles,period=10){
+ const multiplier=2/(period+1);
+ const ema=new Array(candles.length);
+ let previous=Number(candles[0][4]);
+ ema[0]=previous;
+
+ for(let i=1;i<candles.length;i++){
+  const close=Number(candles[i][4]);
+  previous=(close-previous)*multiplier+previous;
+  ema[i]=previous;
+ }
+ return ema;
+}
+
+async function getCandles(symbol,interval,days){
+ const intervalMs=interval==="1h"?3600000:14400000;
+ const now=Date.now();
+ const startTime=now-days*86400000-50*intervalMs;
+
+ let all=[];
+ let cursor=startTime;
+
+ while(cursor<now){
+  if(stopRequested)break;
+
+  const url=API+"/fapi/v1/klines"+
+   "?symbol="+symbol+
+   "&interval="+interval+
+   "&startTime="+cursor+
+   "&limit=1500";
+
+  const data=await apiFetch(url);
+  if(!data.length)break;
+
+  all=all.concat(data);
+
+  const next=Number(data[data.length-1][0])+intervalMs;
+  if(next<=cursor)break;
+  cursor=next;
+
+  if(data.length<1500)break;
+ }
+
+ // Only fully closed candles
+ return all.filter(c=>Number(c[6])<now);
+}
+
+function findPatterns(symbol,candles,ema,interval,days,strength){
+ const matches=[];
+ const cutoff=Date.now()-days*86400000;
+
+ for(let i=1;i<candles.length-1;i++){
+
+  const previous=candles[i-1];
+  const red=candles[i];
+  const green=candles[i+1];
+
+  if(Number(red[0])<cutoff)continue;
+
+  // PREVIOUS CANDLE: ALL OHLC STRICTLY ABOVE EMA 10
+  // Previous candle colour does not matter
+  const po=Number(previous[1]);
+  const ph=Number(previous[2]);
+  const pl=Number(previous[3]);
+  const pc=Number(previous[4]);
+  const previousEMA=ema[i-1];
+
+  if(!(po>previousEMA &&
+       ph>previousEMA &&
+       pl>previousEMA &&
+       pc>previousEMA))continue;
+
+  // RED MARUBOZU CANDLE
+  const ro=Number(red[1]);
+  const rh=Number(red[2]);
+  const rl=Number(red[3]);
+  const rc=Number(red[4]);
+
+  if(rc>=ro)continue;
+
+  // ONLY RED OPEN MUST BE ABOVE EMA 10
+  if(!(ro>ema[i]))continue;
+
+  const range=rh-rl;
+  if(range<=0||ro<=0)continue;
+
+  // MARUBOZU BODY STRENGTH
+  const bodyRatio=Math.abs(ro-rc)/range;
+  if(bodyRatio+1e-10<strength)continue;
+
+  // MAXIMUM MOVEMENT 5%
+  const movement=(range/ro)*100;
+  if(movement>5+1e-10)continue;
+
+  // NEXT CANDLE MUST BE GREEN
+  const go=Number(green[1]);
+  const gh=Number(green[2]);
+  const gl=Number(green[3]);
+  const gc=Number(green[4]);
+
+  if(gc<=go)continue;
+
+  // GREEN CANDLE COMPLETELY INSIDE RED CANDLE
+  if(gh>rh||gl<rl)continue;
+
+  matches.push({
+   symbol,
+   interval,
+   time:Number(red[0]),
+   ro,rh,rl,rc,
+   go,gh,gl,gc,
+   movement,
+   bodyRatio
+  });
+ }
+ return matches;
+}
+
+async function processSymbol(symbol,interval,days,strength){
+ try{
+  const candles=await getCandles(symbol,interval,days);
+  if(candles.length<12)return [];
+
+  const ema=calculateEMA(candles,10);
+  return findPatterns(symbol,candles,ema,interval,days,strength);
+ }catch(error){
+  console.warn(symbol,error.message);
+  return [];
+ }
+}
+
+function renderResults(results){
+ const body=document.getElementById("resultsBody");
+
+ if(!results.length){
+  body.innerHTML='<tr><td colspan="13" class="empty">No matching patterns found.</td></tr>';
+  return;
+ }
+
+ body.innerHTML=results.map(r=>`
+ <tr>
+ <td class="symbol">${r.symbol}</td>
+ <td>${r.interval.toUpperCase()}</td>
+ <td>${formatTime(r.time)}</td>
+ <td>${fmt(r.ro)}</td>
+ <td>${fmt(r.rh)}</td>
+ <td>${fmt(r.rl)}</td>
+ <td class="red">${fmt(r.rc)}</td>
+ <td class="red">${r.movement.toFixed(2)}%</td>
+ <td class="green">${r.bodyRatio.toFixed(2)}</td>
+ <td>${fmt(r.go)}</td>
+ <td>${fmt(r.gh)}</td>
+ <td>${fmt(r.gl)}</td>
+ <td class="green">${fmt(r.gc)}</td>
+ </tr>`).join("");
+}
+
+async function startScan(){
+ if(isScanning)return;
+
+ isScanning=true;
+ stopRequested=false;
+
+ const button=document.getElementById("scanBtn");
+ button.disabled=true;
+ button.textContent="SCANNING...";
+
+ document.getElementById("resultsBody").innerHTML=
+ '<tr><td colspan="13" class="empty">Scanning Binance Futures...</td></tr>';
+
+ ["scanned","signals","unique"].forEach(id=>{
+  document.getElementById(id).textContent="0";
+ });
+
+ const interval=document.getElementById("timeframe").value;
+ const days=Number(document.getElementById("lookback").value);
+ const strength=Number(document.getElementById("strength").value);
+
+ const results=[];
+ let completed=0;
+
+ try{
+  setStatus("Loading Binance Futures coins...");
+  const symbols=await getUniverse();
+  const total=symbols.length;
+
+  setStatus("Scanning "+total+" coins...");
+
+  const concurrency=5;
+
+  for(let start=0;start<total;start+=concurrency){
+   if(stopRequested)break;
+
+   const batch=symbols.slice(start,start+concurrency);
+
+   const batchResults=await Promise.all(
+    batch.map(symbol=>processSymbol(symbol,interval,days,strength))
+   );
+
+   batchResults.forEach(matches=>results.push(...matches));
+
+   completed+=batch.length;
+
+   document.getElementById("scanned").textContent=completed;
+   document.getElementById("signals").textContent=results.length;
+   document.getElementById("unique").textContent=
+    new Set(results.map(r=>r.symbol)).size;
+
+   results.sort((a,b)=>b.time-a.time);
+   renderResults(results);
+
+   setProgress((completed/total)*100);
+   setStatus("Scanning: "+completed+" / "+total+
+    " coins | Signals: "+results.length);
+
+   await sleep(120);
+  }
+
+  if(stopRequested){
+   setStatus("Scan stopped. Showing collected results.");
+  }else{
+   setStatus("Scan completed! "+completed+
+    " coins checked | "+results.length+" signals found.");
+  }
+
+ }catch(error){
+  setStatus("Error: "+error.message);
+  console.error(error);
+ }finally{
+  isScanning=false;
+  button.disabled=false;
+  button.textContent="START SCAN";
+ }
+}
 </script>
 </body>
 </html>
