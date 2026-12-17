@@ -41,7 +41,6 @@ td{color:#e2e8f0}
 </head>
 <body>
 <div class="container">
-
 <h1>RED MARUBOZU + GREEN INSIDE SCANNER</h1>
 <div class="sub">Binance USDT-M Futures | EMA 10 | Previous Candle Filter</div>
 
@@ -50,7 +49,7 @@ td{color:#e2e8f0}
 <label>TIMEFRAME</label>
 <select id="timeframe">
 <option value="1h">1 Hour</option>
-<option value="4h">4 Hours</option>
+<option value="4h" selected>4 Hours</option>
 </select>
 </div>
 
@@ -59,7 +58,7 @@ td{color:#e2e8f0}
 <select id="universe">
 <option value="100">Top 100</option>
 <option value="250">Top 250</option>
-<option value="all">All Coins</option>
+<option value="all" selected>All Coins</option>
 </select>
 </div>
 
@@ -142,14 +141,17 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function setStatus(message){
  document.getElementById("status").textContent=message;
 }
+
 function setProgress(value){
  document.getElementById("progressBar").style.width=Math.min(100,value)+"%";
 }
+
 function formatTime(timestamp){
  return new Date(timestamp).toLocaleString("en-IN",{
   day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",hour12:true
  });
 }
+
 function fmt(value){
  return Number(value).toLocaleString("en-US",{maximumFractionDigits:8});
 }
@@ -189,10 +191,15 @@ async function getUniverse(){
   s.quoteAsset==="USDT"
  );
 
- symbols.sort((a,b)=>(volumes[b.symbol]||0)-(volumes[a.symbol]||0));
+ symbols.sort((a,b)=>
+  (volumes[b.symbol]||0)-(volumes[a.symbol]||0)
+ );
 
  const selection=document.getElementById("universe").value;
- if(selection!=="all")symbols=symbols.slice(0,Number(selection));
+
+ if(selection!=="all"){
+  symbols=symbols.slice(0,Number(selection));
+ }
 
  return symbols.map(s=>s.symbol);
 }
@@ -235,8 +242,8 @@ async function getCandles(symbol,interval,days){
 
   const next=Number(data[data.length-1][0])+intervalMs;
   if(next<=cursor)break;
-  cursor=next;
 
+  cursor=next;
   if(data.length<1500)break;
  }
 
@@ -258,6 +265,7 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
 
   // PREVIOUS CANDLE: ALL OHLC STRICTLY ABOVE EMA 10
   // Previous candle colour does not matter
+
   const po=Number(previous[1]);
   const ph=Number(previous[2]);
   const pl=Number(previous[3]);
@@ -270,6 +278,7 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
        pc>previousEMA))continue;
 
   // RED MARUBOZU CANDLE
+
   const ro=Number(red[1]);
   const rh=Number(red[2]);
   const rl=Number(red[3]);
@@ -278,20 +287,24 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
   if(rc>=ro)continue;
 
   // ONLY RED OPEN MUST BE ABOVE EMA 10
+
   if(!(ro>ema[i]))continue;
 
   const range=rh-rl;
   if(range<=0||ro<=0)continue;
 
   // MARUBOZU BODY STRENGTH
+
   const bodyRatio=Math.abs(ro-rc)/range;
   if(bodyRatio+1e-10<strength)continue;
 
   // MAXIMUM MOVEMENT 5%
+
   const movement=(range/ro)*100;
   if(movement>5+1e-10)continue;
 
   // NEXT CANDLE MUST BE GREEN
+
   const go=Number(green[1]);
   const gh=Number(green[2]);
   const gl=Number(green[3]);
@@ -300,6 +313,7 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
   if(gc<=go)continue;
 
   // GREEN CANDLE COMPLETELY INSIDE RED CANDLE
+
   if(gh>rh||gl<rl)continue;
 
   matches.push({
@@ -312,6 +326,7 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
    bodyRatio
   });
  }
+
  return matches;
 }
 
@@ -321,7 +336,9 @@ async function processSymbol(symbol,interval,days,strength){
   if(candles.length<12)return [];
 
   const ema=calculateEMA(candles,10);
+
   return findPatterns(symbol,candles,ema,interval,days,strength);
+
  }catch(error){
   console.warn(symbol,error.message);
   return [];
@@ -363,6 +380,85 @@ async function startScan(){
  const button=document.getElementById("scanBtn");
  button.disabled=true;
  button.textContent="SCANNING...";
+
+ document.getElementById("resultsBody").innerHTML=
+ '<tr><td colspan="13" class="empty">Scanning Binance Futures...</td></tr>';
+
+ ["scanned","signals","unique"].forEach(id=>{
+  document.getElementById(id).textContent="0";
+ });
+
+ const interval=document.getElementById("timeframe").value;
+ const days=Number(document.getElementById("lookback").value);
+ const strength=Number(document.getElementById("strength").value);
+
+ const results=[];
+ let completed=0;
+
+ try{
+  setStatus("Loading Binance Futures coins...");
+
+  const symbols=await getUniverse();
+  const total=symbols.length;
+
+  setStatus("Scanning "+total+" coins...");
+
+  const concurrency=5;
+
+  for(let start=0;start<total;start+=concurrency){
+
+   if(stopRequested)break;
+
+   const batch=symbols.slice(start,start+concurrency);
+
+   const batchResults=await Promise.all(
+    batch.map(symbol=>
+     processSymbol(symbol,interval,days,strength)
+    )
+   );
+
+   batchResults.forEach(matches=>results.push(...matches));
+
+   completed+=batch.length;
+
+   document.getElementById("scanned").textContent=completed;
+   document.getElementById("signals").textContent=results.length;
+
+   document.getElementById("unique").textContent=
+    new Set(results.map(r=>r.symbol)).size;
+
+   results.sort((a,b)=>b.time-a.time);
+   renderResults(results);
+
+   setProgress((completed/total)*100);
+
+   setStatus("Scanning: "+completed+" / "+total+
+    " coins | Signals: "+results.length);
+
+   await sleep(120);
+  }
+
+  if(stopRequested){
+   setStatus("Scan stopped. Showing collected results.");
+  }else{
+   setStatus("Scan completed! "+completed+
+    " coins checked | "+results.length+" signals found.");
+  }
+
+ }catch(error){
+  setStatus("Error: "+error.message);
+  console.error(error);
+
+ }finally{
+  isScanning=false;
+  button.disabled=false;
+  button.textContent="START SCAN";
+ }
+}
+</script>
+</body>
+</html>
+"SCANNING...";
 
  document.getElementById("resultsBody").innerHTML=
  '<tr><td colspan="13" class="empty">Scanning Binance Futures...</td></tr>';
