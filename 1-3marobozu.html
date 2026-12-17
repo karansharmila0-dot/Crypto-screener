@@ -3,130 +3,36 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Red Marubozu Crypto Screener</title>
 
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- background:#0b1220;
- color:#edf3fb;
- font:14px Arial,sans-serif;
- padding:16px;
-}
-
+body{margin:0;background:#0b1220;color:#edf3fb;font:14px Arial;padding:16px}
 .wrap{max-width:1100px;margin:auto}
-
-.panel{
- background:#142137;
- border:1px solid #293c56;
- border-radius:12px;
- padding:16px;
- margin:14px 0;
-}
-
+.panel{background:#142137;border:1px solid #293c56;border-radius:12px;padding:16px;margin:14px 0}
 h2{margin:0 0 6px;font-size:23px}
-h3{margin:0 0 12px;font-size:18px}
-
 small,.muted{color:#9aabc0}
-
-.grid{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
-}
-
-label{
- display:block;
- color:#9aabc0;
- margin-bottom:7px;
- font-size:12px;
-}
-
-select{
- width:100%;
- padding:11px;
- background:#0b1627;
- color:white;
- border:1px solid #3b506d;
- border-radius:8px;
-}
-
-button{
- padding:12px 18px;
- border:0;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
-}
-
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:block;color:#9aabc0;margin-bottom:7px;font-size:12px}
+select{width:100%;padding:11px;background:#0b1627;color:white;border:1px solid #3b506d;border-radius:8px}
+button{padding:12px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
 #scan{background:#28c58b;color:#062218}
-#scan:disabled{opacity:.5;cursor:not-allowed}
+#scan:disabled{opacity:.5}
 #clear{background:#34465f;color:white}
-
-.actions{
- display:flex;
- gap:10px;
- margin-top:15px;
- flex-wrap:wrap;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
-}
-
-.stat{
- background:#0c192a;
- padding:14px;
- border-radius:9px;
- color:#9aabc0;
-}
-
-.stat strong{
- display:block;
- color:#edf3fb;
- font-size:22px;
- margin-top:6px;
-}
-
-.tablewrap{
- width:100%;
- overflow-x:auto;
-}
-
-table{
- width:100%;
- border-collapse:collapse;
- min-width:850px;
-}
-
-th,td{
- padding:11px 10px;
- border-bottom:1px solid #293c56;
- text-align:left;
- white-space:nowrap;
-}
-
+.actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0c192a;padding:12px;border-radius:9px}
+.stat strong{display:block;font-size:21px;margin-top:5px}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:10px;border-bottom:1px solid #293c56;text-align:left;white-space:nowrap}
 th{color:#9aabc0;font-size:11px}
+.tablewrap{overflow-x:auto}
 .red{color:#ff7186}
 .green{color:#28c58b}
-
-#status{
- color:#a9bbd0;
- margin-top:12px;
- line-height:1.5;
-}
-
+#status{color:#a9bbd0;margin-top:12px;line-height:1.5}
 @media(max-width:700px){
- body{padding:10px}
- .grid{grid-template-columns:repeat(2,1fr)}
- .panel{padding:13px}
- .stat{padding:12px}
- .stat strong{font-size:20px}
+.grid{grid-template-columns:repeat(2,1fr)}
 }
 </style>
 </head>
@@ -139,94 +45,99 @@ th{color:#9aabc0;font-size:11px}
 
 <div class="panel">
 
- <div class="grid">
+<div class="grid">
 
-  <div>
-   <label>COIN SELECTION</label>
-   <select id="universe">
-    <option value="100">Top 100</option>
-    <option value="250">Top 250</option>
-    <option value="all" selected>All Coins</option>
-   </select>
-  </div>
+<div>
+<label>COIN SELECTION</label>
+<select id="universe">
+<option value="100">Top 100</option>
+<option value="250" selected>Top 250</option>
+<option value="all">All Coins</option>
+</select>
+</div>
 
-  <div>
-   <label>LOOKBACK PERIOD</label>
-   <select id="days">
-    <option value="10" selected>10 Days</option>
-    <option value="45">45 Days</option>
-    <option value="90">90 Days</option>
-   </select>
-  </div>
+<div>
+<label>LOOKBACK PERIOD</label>
+<select id="days">
+<option value="10">10 Days</option>
+<option value="45" selected>45 Days</option>
+<option value="90">90 Days</option>
+</select>
+</div>
 
-  <div>
-   <label>BODY STRENGTH</label>
-   <select id="strength">
-    <option value="0.8">0.8 (80%)</option>
-    <option value="0.9">0.9 (90%)</option>
-   </select>
-  </div>
+<div>
+<label>BODY STRENGTH</label>
+<select id="strength">
+<option value="0.8">0.8 (80%)</option>
+<option value="0.9">0.9 (90%)</option>
+</select>
+</div>
 
-  <div>
-   <label>TIMEFRAME</label>
-   <select disabled>
-    <option selected>4 Hours</option>
-   </select>
-  </div>
+<div>
+<label>TIMEFRAME</label>
+<select disabled>
+<option>4 Hours</option>
+</select>
+</div>
 
- </div>
+</div>
 
- <div class="actions">
-  <button id="scan" onclick="runScan()">SCAN / REFRESH</button>
-  <button id="clear" onclick="clearResults()">CLEAR RESULTS</button>
- </div>
+<div class="actions">
+<button id="scan" onclick="runScan()">SCAN / REFRESH</button>
+<button id="clear" onclick="clearResults()">CLEAR RESULTS</button>
+</div>
 
- <div id="status">Ready. Press Scan to start.</div>
+<div id="status">Ready. Press Scan to start.</div>
 
 </div>
 
 <div class="panel stats">
- <div class="stat">
-  Coins scanned
-  <strong id="scanned">0</strong>
- </div>
 
- <div class="stat">
-  Signals found
-  <strong id="found">0</strong>
- </div>
+<div class="stat">
+Coins scanned
+<strong id="scanned">0</strong>
+</div>
 
- <div class="stat">
-  Lookback
-  <strong id="period">10 Days</strong>
- </div>
+<div class="stat">
+Signals found
+<strong id="found">0</strong>
+</div>
+
+<div class="stat">
+Lookback
+<strong id="period">45 Days</strong>
+</div>
+
 </div>
 
 <div class="panel">
- <h3>SCREENER RESULTS</h3>
- <small>Latest signals first · Multiple signals per coin allowed</small>
 
- <div class="tablewrap">
-  <table>
-   <thead>
-    <tr>
-     <th>COIN</th>
-     <th>DATE (IST)</th>
-     <th>OPEN</th>
-     <th>HIGH</th>
-     <th>LOW</th>
-     <th>CLOSE</th>
-     <th>BODY SIZE %</th>
-     <th>BODY STRENGTH</th>
-     <th>PREVIOUS EMA CHECK</th>
-    </tr>
-   </thead>
+<h3>SCREENER RESULTS</h3>
+<small>Latest signals first · Multiple signals per coin allowed</small>
 
-   <tbody id="results">
-    <tr><td colspan="9">No scan performed.</td></tr>
-   </tbody>
-  </table>
- </div>
+<div class="tablewrap">
+<table>
+
+<thead>
+<tr>
+<th>COIN</th>
+<th>DATE (IST)</th>
+<th>OPEN</th>
+<th>HIGH</th>
+<th>LOW</th>
+<th>CLOSE</th>
+<th>BODY SIZE %</th>
+<th>BODY STRENGTH</th>
+<th>PREVIOUS EMA CHECK</th>
+</tr>
+</thead>
+
+<tbody id="results">
+<tr><td colspan="9">No scan performed.</td></tr>
+</tbody>
+
+</table>
+</div>
 </div>
 
 </div>
@@ -237,11 +148,7 @@ let busy=false;
 
 async function getJSON(url){
  const response=await fetch(url);
-
- if(!response.ok){
-  throw Error("API error "+response.status);
- }
-
+ if(!response.ok)throw Error("API error "+response.status);
  return response.json();
 }
 
@@ -253,10 +160,8 @@ function calculateEMA(candles){
  for(let i=1;i<candles.length;i++){
   ema=Number(candles[i][4])*alpha+
       ema*(1-alpha);
-
   values.push(ema);
  }
-
  return values;
 }
 
@@ -283,23 +188,16 @@ async function runScan(){
  const button=document.getElementById("scan");
  button.disabled=true;
 
- const bodyMin=Number(
-  document.getElementById("strength").value
- );
-
- const days=Number(
-  document.getElementById("days").value
- );
-
+ const bodyMin=Number(document.getElementById("strength").value);
+ const days=Number(document.getElementById("days").value);
  const universe=document.getElementById("universe").value;
-
  const cutoff=Date.now()-days*86400000;
 
  let results=[];
  let scanned=0;
 
  document.getElementById("results").innerHTML=
-  '<tr><td colspan="9">Scanning Binance market data...</td></tr>';
+ '<tr><td colspan="9">Scanning Binance market data...</td></tr>';
 
  document.getElementById("found").textContent="0";
  document.getElementById("scanned").textContent="0";
@@ -340,7 +238,6 @@ async function runScan(){
    while(true){
 
     const index=next++;
-
     if(index>=markets.length)return;
 
     const market=markets[index];
@@ -358,11 +255,7 @@ async function runScan(){
       Number(c[6])<Date.now()
      );
 
-     if(closed.length<12){
-      scanned++;
-      document.getElementById("scanned").textContent=scanned;
-      continue;
-     }
+     if(closed.length<12)continue;
 
      const emas=calculateEMA(closed);
 
@@ -372,7 +265,6 @@ async function runScan(){
       const p=closed[i-1];
 
       const time=Number(c[0]);
-
       if(time<cutoff)continue;
 
       const o=Number(c[1]);
@@ -384,10 +276,9 @@ async function runScan(){
       if(!(cl<o))continue;
 
       const range=h-l;
-
       if(range<=0 || o<=0)continue;
 
-      // CONDITION 2: OPEN TO CLOSE SIZE
+      // CONDITION 2: BODY SIZE
       const bodySize=((o-cl)/o)*100;
 
       // Strictly greater than 1%, less than 3%
@@ -456,17 +347,17 @@ async function runScan(){
 
    document.getElementById("results").innerHTML=
     results.map(r=>`
-     <tr>
-      <td><b>${r.symbol}</b></td>
-      <td>${ist(r.time)}</td>
-      <td>${price(r.o)}</td>
-      <td>${price(r.h)}</td>
-      <td>${price(r.l)}</td>
-      <td class="red">${price(r.cl)}</td>
-      <td>${r.bodySize.toFixed(2)}%</td>
-      <td class="green">${(r.bodyStrength*100).toFixed(1)}%</td>
-      <td class="green">ALL ABOVE EMA</td>
-     </tr>
+    <tr>
+     <td><b>${r.symbol}</b></td>
+     <td>${ist(r.time)}</td>
+     <td>${price(r.o)}</td>
+     <td>${price(r.h)}</td>
+     <td>${price(r.l)}</td>
+     <td class="red">${price(r.cl)}</td>
+     <td>${r.bodySize.toFixed(2)}%</td>
+     <td class="green">${(r.bodyStrength*100).toFixed(1)}%</td>
+     <td class="green">ALL ABOVE EMA</td>
+    </tr>
     `).join("");
 
   }
@@ -508,25 +399,11 @@ document.getElementById("days").addEventListener("change",e=>{
  document.getElementById("period").textContent=
   e.target.value+" Days";
 });
-</script>
 
+</script>
 </body>
 </html>
- const movementMode=document.getElementById("movement").value;
- const emaMode=document.getElementById("scanMode").value==="ema";
-
- try{
-  document.getElementById("status").textContent=
-   "Fetching Binance Futures symbols...";
-
-  const symbols=await getSymbols();
-  const total=symbols.length;
-
-  const endTime=Date.now();
-  const lookbackStart=endTime-LOOKBACK_DAYS*24*60*60*1000;
-
-  // Extra historical candles provide EMA warm-up.
-  const apiStart=lookbackStart-(100*4*60*60*1000);
+ackStart-(100*4*60*60*1000);
 
   document.getElementById("status").textContent=
    `Found ${total} symbols. Starting 4H scan...`;
