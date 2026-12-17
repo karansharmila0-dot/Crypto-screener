@@ -4,63 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Red Marubozu Crypto Screener</title>
-
+<title>1-3 Marobozu Screener</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1220;color:#edf3fb;font:14px Arial;padding:16px}
+body{margin:0;padding:15px;background:#0b1220;color:#edf3fb;font:14px Arial}
 .wrap{max-width:1100px;margin:auto}
-.panel{background:#142137;border:1px solid #293c56;border-radius:12px;padding:16px;margin:14px 0}
-h2{margin:0 0 6px;font-size:23px}
-small,.muted{color:#9aabc0}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-label{display:block;color:#9aabc0;margin-bottom:7px;font-size:12px}
-select{width:100%;padding:11px;background:#0b1627;color:white;border:1px solid #3b506d;border-radius:8px}
+.panel{background:#142137;border:1px solid #293c56;border-radius:12px;padding:15px;margin:13px 0}
+h2{margin:0 0 5px;font-size:23px}
+.sub,label{color:#9aabc0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+label{display:block;font-size:12px;margin-bottom:7px}
+select{width:100%;padding:11px;background:#0b1627;color:white;border:1px solid #405675;border-radius:8px}
+.actions{display:flex;gap:10px;margin-top:14px}
 button{padding:12px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-#scan{background:#28c58b;color:#062218}
-#scan:disabled{opacity:.5}
-#clear{background:#34465f;color:white}
-.actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+#scan{background:#25c58a;color:#062218}
+#clear{background:#344963;color:white}
+button:disabled{opacity:.5}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.stat{background:#0c192a;padding:12px;border-radius:9px}
-.stat strong{display:block;font-size:21px;margin-top:5px}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{padding:10px;border-bottom:1px solid #293c56;text-align:left;white-space:nowrap}
-th{color:#9aabc0;font-size:11px}
+.stat{background:#0b192b;padding:12px;border-radius:9px;color:#a9bbd0}
+.stat strong{display:block;color:white;font-size:21px;margin-top:5px}
+#status{color:#a9bbd0;margin-top:12px}
 .tablewrap{overflow-x:auto}
+table{width:100%;min-width:850px;border-collapse:collapse}
+th,td{padding:10px;border-bottom:1px solid #293c56;text-align:left;white-space:nowrap}
+th{font-size:11px;color:#9aabc0}
 .red{color:#ff7186}
-.green{color:#28c58b}
-#status{color:#a9bbd0;margin-top:12px;line-height:1.5}
-@media(max-width:700px){
-.grid{grid-template-columns:repeat(2,1fr)}
-}
+.green{color:#25c58a}
+@media(max-width:650px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
-
 <body>
 <div class="wrap">
 
-<h2>RED MARUBOZU SCREENER</h2>
-<small>BINANCE USDⓈ-M FUTURES | 4H TIMEFRAME</small>
+<h2>1-3 MAROBOZU SCREENER</h2>
+<div class="sub">BINANCE USDⓈ-M FUTURES · 4H</div>
 
 <div class="panel">
-
 <div class="grid">
 
 <div>
-<label>COIN SELECTION</label>
+<label>COINS</label>
 <select id="universe">
+<option value="all" selected>All Coins</option>
 <option value="100">Top 100</option>
-<option value="250" selected>Top 250</option>
-<option value="all">All Coins</option>
+<option value="250">Top 250</option>
 </select>
 </div>
 
 <div>
-<label>LOOKBACK PERIOD</label>
+<label>LOOKBACK</label>
 <select id="days">
-<option value="10">10 Days</option>
-<option value="45" selected>45 Days</option>
+<option value="10" selected>10 Days</option>
+<option value="45">45 Days</option>
 <option value="90">90 Days</option>
 </select>
 </div>
@@ -73,51 +68,26 @@ th{color:#9aabc0;font-size:11px}
 </select>
 </div>
 
-<div>
-<label>TIMEFRAME</label>
-<select disabled>
-<option>4 Hours</option>
-</select>
-</div>
-
 </div>
 
 <div class="actions">
 <button id="scan" onclick="runScan()">SCAN / REFRESH</button>
-<button id="clear" onclick="clearResults()">CLEAR RESULTS</button>
+<button id="clear" onclick="clearResults()">CLEAR</button>
 </div>
-
 <div id="status">Ready. Press Scan to start.</div>
-
 </div>
 
 <div class="panel stats">
-
-<div class="stat">
-Coins scanned
-<strong id="scanned">0</strong>
-</div>
-
-<div class="stat">
-Signals found
-<strong id="found">0</strong>
-</div>
-
-<div class="stat">
-Lookback
-<strong id="period">45 Days</strong>
-</div>
-
+<div class="stat">Coins Scanned<strong id="scanned">0</strong></div>
+<div class="stat">Signals Found<strong id="found">0</strong></div>
+<div class="stat">Lookback<strong id="period">10 Days</strong></div>
 </div>
 
 <div class="panel">
-
 <h3>SCREENER RESULTS</h3>
-<small>Latest signals first · Multiple signals per coin allowed</small>
-
+<div class="sub">Latest signals first</div>
 <div class="tablewrap">
 <table>
-
 <thead>
 <tr>
 <th>COIN</th>
@@ -127,15 +97,13 @@ Lookback
 <th>LOW</th>
 <th>CLOSE</th>
 <th>BODY SIZE %</th>
-<th>BODY STRENGTH</th>
-<th>PREVIOUS EMA CHECK</th>
+<th>STRENGTH</th>
+<th>EMA CHECK</th>
 </tr>
 </thead>
-
 <tbody id="results">
 <tr><td colspan="9">No scan performed.</td></tr>
 </tbody>
-
 </table>
 </div>
 </div>
@@ -143,89 +111,89 @@ Lookback
 </div>
 
 <script>
+"use strict";
+
 const API="https://fapi.binance.com";
 let busy=false;
+let stopRequested=false;
 
 async function getJSON(url){
- const response=await fetch(url);
- if(!response.ok)throw Error("API error "+response.status);
- return response.json();
+ const r=await fetch(url);
+ if(!r.ok)throw Error("API "+r.status);
+ return r.json();
 }
 
-function calculateEMA(candles){
+function emaCalc(candles){
  const alpha=2/11;
  let ema=Number(candles[0][4]);
  const values=[ema];
-
  for(let i=1;i<candles.length;i++){
-  ema=Number(candles[i][4])*alpha+
-      ema*(1-alpha);
+  ema=Number(candles[i][4])*alpha+ema*(1-alpha);
   values.push(ema);
  }
  return values;
 }
 
-function price(n){
+function fmt(n){
  return Number(n).toPrecision(7);
 }
 
-function ist(t){
+function dateIST(t){
  return new Date(t).toLocaleString("en-IN",{
   timeZone:"Asia/Kolkata",
-  day:"2-digit",
-  month:"short",
-  year:"2-digit",
-  hour:"2-digit",
-  minute:"2-digit"
+  day:"2-digit",month:"short",
+  year:"2-digit",hour:"2-digit",minute:"2-digit"
  });
 }
 
+function clearResults(){
+ if(busy){
+  stopRequested=true;
+  return;
+ }
+ document.getElementById("results").innerHTML=
+ '<tr><td colspan="9">No scan performed.</td></tr>';
+ document.getElementById("scanned").textContent="0";
+ document.getElementById("found").textContent="0";
+ document.getElementById("status").textContent="Ready. Press Scan to start.";
+}
+
 async function runScan(){
-
  if(busy)return;
+
  busy=true;
+ stopRequested=false;
 
- const button=document.getElementById("scan");
- button.disabled=true;
+ const scanBtn=document.getElementById("scan");
+ scanBtn.disabled=true;
 
- const bodyMin=Number(document.getElementById("strength").value);
  const days=Number(document.getElementById("days").value);
+ const strength=Number(document.getElementById("strength").value);
  const universe=document.getElementById("universe").value;
  const cutoff=Date.now()-days*86400000;
 
  let results=[];
  let scanned=0;
 
- document.getElementById("results").innerHTML=
- '<tr><td colspan="9">Scanning Binance market data...</td></tr>';
-
- document.getElementById("found").textContent="0";
- document.getElementById("scanned").textContent="0";
  document.getElementById("period").textContent=days+" Days";
+ document.getElementById("results").innerHTML=
+ '<tr><td colspan="9">Loading market data...</td></tr>';
 
  try{
-
-  document.getElementById("status").textContent=
-   "Loading Binance markets...";
 
   const [info,tickers]=await Promise.all([
    getJSON(API+"/fapi/v1/exchangeInfo"),
    getJSON(API+"/fapi/v1/ticker/24hr")
   ]);
 
-  const validSymbols=new Set(
-   info.symbols.filter(s=>
-    s.contractType==="PERPETUAL" &&
-    s.quoteAsset==="USDT" &&
-    s.status==="TRADING"
-   ).map(s=>s.symbol)
-  );
+  const valid=new Set(info.symbols.filter(s=>
+   s.contractType==="PERPETUAL" &&
+   s.quoteAsset==="USDT" &&
+   s.status==="TRADING"
+  ).map(s=>s.symbol));
 
-  let markets=tickers.filter(t=>
-   validSymbols.has(t.symbol)
-  ).sort((a,b)=>
-   Number(b.quoteVolume)-Number(a.quoteVolume)
-  );
+  let markets=tickers.filter(t=>valid.has(t.symbol))
+   .sort((a,b)=>Number(b.quoteVolume)-Number(a.quoteVolume));
 
   if(universe!=="all"){
    markets=markets.slice(0,Number(universe));
@@ -234,8 +202,7 @@ async function runScan(){
   let next=0;
 
   async function worker(){
-
-   while(true){
+   while(!stopRequested){
 
     const index=next++;
     if(index>=markets.length)return;
@@ -243,508 +210,123 @@ async function runScan(){
     const market=markets[index];
 
     try{
-
      const candles=await getJSON(
       API+"/fapi/v1/klines?symbol="+
       encodeURIComponent(market.symbol)+
       "&interval=4h&limit=600"
      );
 
-     // Only completed candles
-     const closed=candles.filter(c=>
-      Number(c[6])<Date.now()
-     );
+     const closed=candles.filter(c=>Number(c[6])<Date.now());
 
-     if(closed.length<12)continue;
+     if(closed.length>12){
 
-     const emas=calculateEMA(closed);
+      const emas=emaCalc(closed);
 
-     for(let i=1;i<closed.length;i++){
+      for(let i=1;i<closed.length;i++){
 
-      const c=closed[i];
-      const p=closed[i-1];
+       const c=closed[i];
+       const p=closed[i-1];
 
-      const time=Number(c[0]);
-      if(time<cutoff)continue;
+       if(Number(c[0])<cutoff)continue;
 
-      const o=Number(c[1]);
-      const h=Number(c[2]);
-      const l=Number(c[3]);
-      const cl=Number(c[4]);
+       const o=Number(c[1]);
+       const h=Number(c[2]);
+       const l=Number(c[3]);
+       const cl=Number(c[4]);
 
-      // CONDITION 1: RED CANDLE
-      if(!(cl<o))continue;
+       // RED CANDLE
+       if(cl>=o)continue;
 
-      const range=h-l;
-      if(range<=0 || o<=0)continue;
+       // MAROBOZU BODY SIZE: OPEN TO CLOSE
+       const bodySize=((o-cl)/o)*100;
 
-      // CONDITION 2: BODY SIZE
-      const bodySize=((o-cl)/o)*100;
+       // STRICTLY ABOVE 1% AND BELOW 3%
+       if(!(bodySize>1 && bodySize<3))continue;
 
-      // Strictly greater than 1%, less than 3%
-      if(!(bodySize>1 && bodySize<3))continue;
+       // BODY STRENGTH
+       const range=h-l;
+       if(range<=0)continue;
 
-      // CONDITION 3: BODY STRENGTH
-      const bodyStrength=(o-cl)/range;
+       const bodyStrength=(o-cl)/range;
+       if(bodyStrength+1e-10<strength)continue;
 
-      if(bodyStrength+1e-10<bodyMin)continue;
+       // PREVIOUS CANDLE COMPLETE OHLC ABOVE 10 EMA
+       const prevOHLC=[
+        Number(p[1]),
+        Number(p[2]),
+        Number(p[3]),
+        Number(p[4])
+       ];
 
-      // CONDITION 4: PREVIOUS CANDLE
-      // ALL OHLC STRICTLY ABOVE 10 EMA
+       const prevEMA=emas[i-1];
 
-      const previousOHLC=[
-       Number(p[1]),
-       Number(p[2]),
-       Number(p[3]),
-       Number(p[4])
-      ];
+       if(!prevOHLC.every(v=>v>prevEMA))continue;
 
-      const previousEMA=emas[i-1];
-
-      if(!previousOHLC.every(v=>v>previousEMA)){
-       continue;
+       results.push({
+        symbol:market.symbol,
+        time:Number(c[0]),
+        o,h,l,cl,
+        bodySize,
+        bodyStrength
+       });
       }
-
-      results.push({
-       symbol:market.symbol,
-       time,o,h,l,cl,
-       bodySize,
-       bodyStrength
-      });
-
      }
 
-    }catch(error){
-     // Skip individual symbol errors
-    }
+    }catch(e){}
 
     scanned++;
-
     document.getElementById("scanned").textContent=scanned;
-
     document.getElementById("status").textContent=
-     "Scanning "+scanned+" / "+markets.length+" coins...";
+     (stopRequested?"Stopping · ":"Scanning · ")+
+     scanned+" / "+markets.length+" coins";
    }
   }
 
-  const workers=Array.from(
-   {length:Math.min(8,markets.length)},
-   ()=>worker()
+  await Promise.all(
+   Array.from({length:Math.min(6,markets.length)},()=>worker())
   );
-
-  await Promise.all(workers);
 
   results.sort((a,b)=>b.time-a.time);
 
   document.getElementById("found").textContent=results.length;
 
-  if(results.length===0){
-
-   document.getElementById("results").innerHTML=
-    '<tr><td colspan="9">No matching signals found.</td></tr>';
-
-  }else{
-
-   document.getElementById("results").innerHTML=
-    results.map(r=>`
+  if(results.length){
+   document.getElementById("results").innerHTML=results.map(r=>`
     <tr>
      <td><b>${r.symbol}</b></td>
-     <td>${ist(r.time)}</td>
-     <td>${price(r.o)}</td>
-     <td>${price(r.h)}</td>
-     <td>${price(r.l)}</td>
-     <td class="red">${price(r.cl)}</td>
+     <td>${dateIST(r.time)}</td>
+     <td>${fmt(r.o)}</td>
+     <td>${fmt(r.h)}</td>
+     <td>${fmt(r.l)}</td>
+     <td class="red">${fmt(r.cl)}</td>
      <td>${r.bodySize.toFixed(2)}%</td>
      <td class="green">${(r.bodyStrength*100).toFixed(1)}%</td>
      <td class="green">ALL ABOVE EMA</td>
     </tr>
-    `).join("");
-
+   `).join("");
+  }else{
+   document.getElementById("results").innerHTML=
+    '<tr><td colspan="9">No matching signals found.</td></tr>';
   }
 
   document.getElementById("status").textContent=
-   "Scan completed. "+results.length+" signals found.";
+   (stopRequested?"Scan stopped. ":"Scan completed. ")+
+   results.length+" signals found.";
 
- }catch(error){
-
+ }catch(e){
   document.getElementById("status").textContent=
-   "Error: "+error.message+
-   ". Check internet or Binance API availability.";
-
+   "Error: "+e.message+". Check internet/API.";
   document.getElementById("results").innerHTML=
-   '<tr><td colspan="9">Scan failed. Please try again.</td></tr>';
-
+   '<tr><td colspan="9">Scan failed.</td></tr>';
  }finally{
-
   busy=false;
-  button.disabled=false;
-
+  scanBtn.disabled=false;
  }
-}
-
-function clearResults(){
-
- document.getElementById("results").innerHTML=
-  '<tr><td colspan="9">Results cleared.</td></tr>';
-
- document.getElementById("found").textContent="0";
- document.getElementById("scanned").textContent="0";
-
- document.getElementById("status").textContent=
-  "Ready for manual scan.";
-
 }
 
 document.getElementById("days").addEventListener("change",e=>{
- document.getElementById("period").textContent=
-  e.target.value+" Days";
+ document.getElementById("period").textContent=e.target.value+" Days";
 });
-
-</script>
-</body>
-</html>
-ackStart-(100*4*60*60*1000);
-
-  document.getElementById("status").textContent=
-   `Found ${total} symbols. Starting 4H scan...`;
-
-  let nextIndex=0;
-
-  async function worker(){
-   while(!stopRequested){
-    const index=nextIndex++;
-    if(index>=total) break;
-
-    const symbol=symbols[index];
-
-    try{
-     const url=API+"/fapi/v1/klines?symbol="+symbol+
-      "&interval=4h&startTime="+apiStart+
-      "&endTime="+endTime+"&limit=1000";
-
-     const candles=await fetchJSON(url);
-
-     const found=detect(
-      symbol,
-      candles,
-      ratioLimit,
-      movementMode,
-      emaMode,
-      lookbackStart
-     );
-
-     results.push(...found);
-
-    }catch(error){
-     errorCount++;
-    }
-
-    scannedCount++;
-    results.sort((a,b)=>b.sortTime-a.sortTime);
-    updateStats(total);
-
-    if(scannedCount%5===0 || scannedCount===total){
-     renderResults();
-     document.getElementById("status").textContent=
-      `Scanning 4H: ${scannedCount}/${total} symbols`;
-    }
-
-    await sleep(350);
-   }
-  }
-
-  await Promise.all(
-   Array.from({length:CONCURRENCY},()=>worker())
-  );
-
-  results.sort((a,b)=>b.sortTime-a.sortTime);
-  renderResults();
-  updateStats(total);
-
-  document.getElementById("status").textContent=stopRequested
-   ? `Scan stopped. ${scannedCount} of ${total} symbols scanned.`
-   : `Scan completed. ${scannedCount} symbols checked.`;
-
- }catch(error){
-  document.getElementById("status").textContent=
-   "Scanner error: "+error.message+
-   ". Check internet connection or Binance API availability.";
- }finally{
-  running=false;
-  document.getElementById("stopBtn").disabled=true;
-  document.getElementById("scanBtn").disabled=false;
- }
-}
-
-function stopScan(){
- stopRequested=true;
- document.getElementById("status").textContent="Stopping scan...";
-}
-
-function downloadCSV(){
- if(!results.length){
-  alert("No results available to export.");
-  return;
- }
-
- const headers=[
-  "Symbol","Red Candle Close IST","Green Candle Close IST",
-  "Red Fall %","Body Ratio","Red Open","10 EMA",
-  "Red Low","Green Low","Red High","Green High"
- ];
-
- const rows=results.map(r=>[
-  r.symbol,r.redTime,r.greenTime,r.redDrop,r.ratio,
-  r.redOpen,r.ema,r.redLow,r.greenLow,r.redHigh,r.greenHigh
- ]);
-
- const csv=[headers,...rows].map(row=>
-  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
- ).join("\n");
-
- const blob=new Blob(["\uFEFF"+csv],{
-  type:"text/csv;charset=utf-8;"
- });
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="binance-4h-marubozu-results.csv";
- a.click();
- URL.revokeObjectURL(url);
-}
-</script>
-</body>
-</html>
-
-    results.sort((a,b)=>b.sortTime-a.sortTime);
-    updateStats(total);
-
-    if(scannedCount%5===0 || scannedCount===total){
-     renderResults();
-     document.getElementById("status").textContent=
-      `Scanning 4H: ${scannedCount}/${total} symbols`;
-    }
-
-    await sleep(350);
-   }
-  }
-
-  await Promise.all(
-   Array.from({length:CONCURRENCY},()=>worker())
-  );
-
-  results.sort((a,b)=>b.sortTime-a.sortTime);
-  renderResults();
-  updateStats(total);
-
-  document.getElementById("status").textContent=stopRequested
-   ? `Scan stopped. ${scannedCount} of ${total} symbols scanned.`
-   : `Scan completed. ${scannedCount} symbols checked.`;
-
- }catch(error){
-  document.getElementById("status").textContent=
-   "Scanner error: "+error.message+
-   ". Check internet connection or Binance API availability.";
- }finally{
-  running=false;
-  document.getElementById("stopBtn").disabled=true;
-  document.getElementById("scanBtn").disabled=false;
- }
-}
-
-function stopScan(){
- stopRequested=true;
- document.getElementById("status").textContent="Stopping scan...";
-}
-
-function downloadCSV(){
- if(!results.length){
-  alert("No results available to export.");
-  return;
- }
-
- const headers=[
-  "Symbol","Red Candle Close IST","Green Candle Close IST",
-  "Red Fall %","Body Ratio","Red Low","Green Low",
-  "Red High","Green High"
- ];
-
- const rows=results.map(r=>[
-  r.symbol,r.redTime,r.greenTime,r.redDrop,r.ratio,
-  r.redLow,r.greenLow,r.redHigh,r.greenHigh
- ]);
-
- const csv=[headers,...rows].map(row=>
-  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
- ).join("\n");
-
- const blob=new Blob(["\uFEFF"+csv],{
-  type:"text/csv;charset=utf-8;"
- });
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="binance-4h-marubozu-results.csv";
- a.click();
- URL.revokeObjectURL(url);
-}
-</script>
-</body>
-</html>
-...";
-
-  const symbols=await getSymbols();
-  const total=symbols.length;
-  const endTime=Date.now();
-  const startTime=endTime-LOOKBACK_DAYS*24*60*60*1000;
-
-  document.getElementById("status").textContent=
-   `Found ${total} symbols. Starting ${session} scan...`;
-
-  let nextIndex=0;
-
-  async function worker(){
-   while(!stopRequested){
-    const index=nextIndex++;
-    if(index>=total) break;
-
-    const symbol=symbols[index];
-
-    try{
-     const url=API+"/fapi/v1/klines?symbol="+symbol+
-      "&interval=1h&startTime="+startTime+
-      "&endTime="+endTime+"&limit=1000";
-
-     const candles=await fetchJSON(url);
-     const found=detect(
-      symbol,candles,ratioLimit,movementMode,session
-     );
-
-     results.push(...found);
-
-    }catch(error){
-     errorCount++;
-    }
-
-    scannedCount++;
-    results.sort((a,b)=>b.sortTime-a.sortTime);
-    updateStats(total);
-
-    if(scannedCount%5===0 || scannedCount===total){
-     renderResults();
-     document.getElementById("status").textContent=
-      `Scanning ${session} session: ${scannedCount}/${total} symbols`;
-    }
-
-    await sleep(350);
-   }
-  }
-
-  await Promise.all(
-   Array.from({length:CONCURRENCY},()=>worker())
-  );
-
-  results.sort((a,b)=>b.sortTime-a.sortTime);
-  renderResults();
-  updateStats(total);
-
-  document.getElementById("status").textContent=stopRequested
-   ? `Scan stopped. ${scannedCount} of ${total} symbols scanned.`
-   : `Scan completed. ${scannedCount} symbols checked.`;
-
- }catch(error){
-  document.getElementById("status").textContent=
-   "Scanner error: "+error.message+
-   ". Check internet connection or Binance API availability.";
- }finally{
-  running=false;
-  document.getElementById("stopBtn").disabled=true;
-  document.getElementById("morningBtn").disabled=false;
-  document.getElementById("eveningBtn").disabled=false;
- }
-}
-
-function stopScan(){
- stopRequested=true;
- document.getElementById("status").textContent="Stopping scan...";
-}
-
-function downloadCSV(){
- if(!results.length){
-  alert("No results available to export.");
-  return;
- }
-
- const headers=[
-  "Symbol","Red Candle Close IST","Green Candle Close IST",
-  "Red Fall %","Body Ratio","Red Low","Green Low",
-  "Red High","Green High"
- ];
-
- const rows=results.map(r=>[
-  r.symbol,r.redTime,r.greenTime,r.redDrop,r.ratio,
-  r.redLow,r.greenLow,r.redHigh,r.greenHigh
- ]);
-
- const csv=[headers,...rows].map(row=>
-  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
- ).join("\n");
-
- const blob=new Blob(["\uFEFF"+csv],{
-  type:"text/csv;charset=utf-8;"
- });
-
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="binance-marubozu-results.csv";
- a.click();
- URL.revokeObjectURL(url);
-}
-</script>
-</body>
-</html>
-rror: "+error.message+
-   ". Check internet connection or Binance API availability.";
- }finally{
-  running=false;
-  document.getElementById("stopBtn").disabled=true;
-  document.getElementById("morningBtn").disabled=false;
-  document.getElementById("eveningBtn").disabled=false;
- }
-}
-
-function stopScan(){
- stopRequested=true;
- document.getElementById("status").textContent="Stopping scan...";
-}
-
-function downloadCSV(){
- if(!results.length){
-  alert("No results available to export.");
-  return;
- }
- const headers=[
-  "Symbol","Red Candle Close IST","Green Candle Close IST",
-  "Red Fall %","Body Ratio","Red Low","Green Low"
- ];
- const rows=results.map(r=>[
-  r.symbol,r.redTime,r.greenTime,r.redDrop,r.ratio,r.redLow,r.greenLow
- ]);
- const csv=[headers,...rows].map(row=>
-  row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")
- ).join("\n");
-
- const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8;"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="binance-marubozu-results.csv";
- a.click();
- URL.revokeObjectURL(url);
-}
 </script>
 </body>
 </html>
