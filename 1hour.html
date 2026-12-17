@@ -3,360 +3,384 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Binance 4H Marubozu Scanner</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Red Marubozu Crypto Screener</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:16px;background:#10151f;color:#e8edf5;font-family:Arial,sans-serif}
-.container{max-width:1100px;margin:auto}
-h2{margin:5px 0 8px}
-.sub{color:#9eacc0;font-size:13px;margin-bottom:18px}
-.panel{background:#192333;border:1px solid #2a394e;border-radius:12px;padding:15px;margin-bottom:14px}
-label{display:block;font-size:13px;color:#b8c5d8;margin-bottom:7px}
-select,button{padding:12px;border-radius:8px;border:1px solid #3b4b62;background:#101a29;color:#fff;font-size:14px}
-select{width:100%}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-button{cursor:pointer;font-weight:bold}
-.scan{background:#176b54;border:0}
-.stop{background:#8c3030;border:0}
-.csv{background:#304d83;border:0}
-button:disabled{opacity:.5;cursor:not-allowed}
-.progress{height:10px;background:#0d1420;border-radius:10px;overflow:hidden;margin-top:12px}
-.bar{height:100%;width:0;background:#36c99a;transition:width .2s}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:14px}
-.stat{background:#101a29;padding:12px;border-radius:9px;text-align:center}
-.stat strong{display:block;font-size:22px;margin-bottom:4px}
-.stat span{font-size:11px;color:#9eacc0}
-.status{font-size:13px;color:#b8c5d8;margin-top:10px;line-height:1.5}
+body{margin:0;background:#0b1220;color:#edf3fb;font:14px Arial;padding:16px}
+.wrap{max-width:1100px;margin:auto}
+.panel{background:#142137;border:1px solid #293c56;border-radius:12px;padding:16px;margin:14px 0}
+h2{margin:0 0 6px;font-size:23px}
+small,.muted{color:#9aabc0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+label{display:block;color:#9aabc0;margin-bottom:7px;font-size:12px}
+select{width:100%;padding:11px;background:#0b1627;color:white;border:1px solid #3b506d;border-radius:8px}
+button{padding:12px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+#scan{background:#28c58b;color:#062218}
+#scan:disabled{opacity:.5}
+#clear{background:#34465f;color:white}
+.actions{display:flex;gap:10px;margin-top:15px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:#0c192a;padding:12px;border-radius:9px}
+.stat strong{display:block;font-size:21px;margin-top:5px}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{padding:10px;border-bottom:1px solid #293c56;text-align:left;white-space:nowrap}
+th{color:#9aabc0;font-size:11px}
 .tablewrap{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:12px;min-width:950px}
-th,td{padding:11px 9px;border-bottom:1px solid #2a394e;text-align:left;white-space:nowrap}
-th{color:#9eacc0;background:#142033}
-.green{color:#36d6a1}
-.red{color:#ff7777}
-.note{font-size:12px;color:#9eacc0;line-height:1.7}
-.mode-info{font-size:12px;color:#9eacc0;margin-top:8px;line-height:1.5}
-@media(max-width:600px){
- body{padding:10px}
- .controls{grid-template-columns:1fr}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat strong{font-size:18px}
-}
+.red{color:#ff7186}
+.green{color:#28c58b}
+#status{color:#a9bbd0;margin-top:12px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
-<h2>🔴 Binance 4H Marubozu Scanner</h2>
-<div class="sub">USDT Perpetual Futures · 4H · 30 Days Historical Scan</div>
+<h2>RED MARUBOZU SCREENER</h2>
+<small>BINANCE USDⓈ-M FUTURES | 4H TIMEFRAME</small>
 
 <div class="panel">
- <div class="controls">
-  <div>
-   <label>Scan Mode</label>
-   <select id="scanMode">
-    <option value="normal">Normal Scan</option>
-    <option value="ema">10 EMA Momentum Scan</option>
-   </select>
-   <div class="mode-info" id="modeInfo">
-    Normal scan: No EMA condition.
-   </div>
-  </div>
+<div class="grid">
 
-  <div>
-   <label>Marubozu Body / Range Ratio</label>
-   <select id="ratio">
-    <option value="0.7">0.7 or above</option>
-    <option value="0.8">0.8 or above</option>
-    <option value="0.9">0.9 or above</option>
-   </select>
-  </div>
+<div>
+<label>COIN SELECTION</label>
+<select id="universe">
+<option value="100">Top 100</option>
+<option value="250" selected>Top 250</option>
+<option value="all">All Coins</option>
+</select>
+</div>
 
-  <div>
-   <label>Red Candle Movement</label>
-   <select id="movement">
-    <option value="3plus">3% or above</option>
-    <option value="1to3">Above 1% and below 3%</option>
-   </select>
-  </div>
- </div>
+<div>
+<label>LOOKBACK PERIOD</label>
+<select id="days">
+<option value="10">10 Days</option>
+<option value="45" selected>45 Days</option>
+<option value="90">90 Days</option>
+</select>
+</div>
 
- <div class="buttons">
-  <button class="scan" id="scanBtn" onclick="startScan()">🔍 Scan All Coins</button>
-  <button class="stop" id="stopBtn" onclick="stopScan()" disabled>Stop Scan</button>
-  <button class="csv" onclick="downloadCSV()" style="grid-column:1/-1">⬇ Export CSV</button>
- </div>
+<div>
+<label>BODY STRENGTH</label>
+<select id="strength">
+<option value="0.8">0.8 (80%)</option>
+<option value="0.9">0.9 (90%)</option>
+</select>
+</div>
 
- <div class="progress"><div class="bar" id="bar"></div></div>
- <div class="status" id="status">Ready. Select filters and start scanning.</div>
+<div>
+<label>TIMEFRAME</label>
+<select disabled>
+<option>4 Hours</option>
+</select>
+</div>
 
- <div class="stats">
-  <div class="stat"><strong id="scanned">0</strong><span>Scanned</span></div>
-  <div class="stat"><strong id="found">0</strong><span>Patterns Found</span></div>
-  <div class="stat"><strong id="errors">0</strong><span>Failed Symbols</span></div>
-  <div class="stat"><strong id="retries">0</strong><span>Retry Attempts</span></div>
- </div>
+</div>
+
+<div class="actions">
+<button id="scan" onclick="runScan()">SCAN / REFRESH</button>
+<button id="clear" onclick="clearResults()">CLEAR RESULTS</button>
+</div>
+
+<div id="status">Ready. Press Scan to start.</div>
+</div>
+
+<div class="panel stats">
+<div class="stat">Coins scanned<strong id="scanned">0</strong></div>
+<div class="stat">Signals found<strong id="found">0</strong></div>
+<div class="stat">Lookback<strong id="period">45 Days</strong></div>
 </div>
 
 <div class="panel">
- <h3 style="margin-top:0">Scan Results</h3>
- <div class="tablewrap">
- <table>
-  <thead>
-   <tr>
-    <th>Symbol</th>
-    <th>Red Close (IST)</th>
-    <th>Green Close (IST)</th>
-    <th>Red Fall %</th>
-    <th>Body Ratio</th>
-    <th>Red Open</th>
-    <th>10 EMA</th>
-    <th>Red Low</th>
-    <th>Green Low</th>
-    <th>Red High</th>
-    <th>Green High</th>
-   </tr>
-  </thead>
-  <tbody id="results">
-   <tr><td colspan="11" style="text-align:center;color:#9eacc0">No results yet</td></tr>
-  </tbody>
- </table>
- </div>
+<h3>SCREENER RESULTS</h3>
+<small>Latest signals first · Multiple signals per coin allowed</small>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>COIN</th>
+<th>DATE (IST)</th>
+<th>OPEN</th>
+<th>HIGH</th>
+<th>LOW</th>
+<th>CLOSE</th>
+<th>BODY SIZE %</th>
+<th>BODY STRENGTH</th>
+<th>PREVIOUS EMA CHECK</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td colspan="9">No scan performed.</td></tr>
+</tbody>
+</table>
 </div>
-
-<div class="panel note">
- <b>Common Scanner Conditions:</b><br>
- 1. Binance USDT Perpetual Futures.<br>
- 2. 4H timeframe and 30 days lookback.<br>
- 3. First candle must be Red Marubozu.<br>
- 4. Red candle movement according to selected option.<br>
- 5. Body/range ratio according to selected option.<br>
- 6. Immediately next candle must be Green.<br>
- 7. Green Low must be equal to or higher than Red Low.<br>
- 8. Green High must be strictly below Red High.<br>
- 9. Only fully closed candles are considered.<br>
- 10. No time/session restrictions.<br><br>
-
- <b>10 EMA Momentum Scan:</b><br>
- Red Marubozu candle's Open must be strictly above its 4H 10 EMA value at the candle's opening. The remaining common conditions still apply. Red candle's Close, Low or body may touch or cross the EMA.
 </div>
 
 </div>
 
 <script>
 const API="https://fapi.binance.com";
-const LOOKBACK_DAYS=30;
-const CONCURRENCY=2;
-const MAX_ATTEMPTS=3;
-const EMA_PERIOD=10;
+let busy=false;
 
-let results=[];
-let running=false;
-let stopRequested=false;
-let scannedCount=0;
-let errorCount=0;
-let retryCount=0;
-
-document.getElementById("scanMode").addEventListener("change",()=>{
- const mode=document.getElementById("scanMode").value;
- document.getElementById("modeInfo").textContent=
-  mode==="ema"
-  ? "10 EMA Momentum: Red candle Open must be above 4H 10 EMA. Green reversal conditions remain compulsory."
-  : "Normal scan: No EMA condition.";
-});
-
-function sleep(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
+async function getJSON(url){
+ const response=await fetch(url);
+ if(!response.ok)throw Error("API error "+response.status);
+ return response.json();
 }
 
-function istTime(timestamp){
- return new Date(timestamp).toLocaleString("en-IN",{
-  timeZone:"Asia/Kolkata",
-  day:"2-digit",
-  month:"2-digit",
-  year:"numeric",
-  hour:"2-digit",
-  minute:"2-digit",
-  hour12:true
- });
-}
+function calculateEMA(candles){
+ const alpha=2/11;
+ let ema=Number(candles[0][4]);
+ const values=[ema];
 
-async function fetchJSON(url){
- let lastError;
-
- for(let attempt=1;attempt<=MAX_ATTEMPTS;attempt++){
-  try{
-   const response=await fetch(url);
-
-   if(!response.ok){
-    const error=new Error("HTTP "+response.status);
-    error.status=response.status;
-    throw error;
-   }
-
-   return await response.json();
-
-  }catch(error){
-   lastError=error;
-
-   if(attempt===MAX_ATTEMPTS) break;
-
-   retryCount++;
-   updateStats();
-
-   let delay=1000*attempt;
-
-   if(error.status===429 || error.status===418){
-    delay=3000*attempt;
-   }
-
-   document.getElementById("status").textContent=
-    "API retry "+attempt+"/"+MAX_ATTEMPTS+
-    " · "+error.message;
-
-   await sleep(delay);
-  }
+ for(let i=1;i<candles.length;i++){
+  ema=Number(candles[i][4])*alpha+
+      ema*(1-alpha);
+  values.push(ema);
  }
-
- throw lastError || new Error("Request failed");
-}
-
-async function getSymbols(){
- const data=await fetchJSON(API+"/fapi/v1/exchangeInfo");
-
- return data.symbols
-  .filter(s=>
-   s.status==="TRADING" &&
-   s.contractType==="PERPETUAL" &&
-   s.quoteAsset==="USDT"
-  )
-  .map(s=>s.symbol);
-}
-
-// EMA available at the OPEN of each candle.
-// Uses only preceding candles' closing prices.
-function calculateEMAAtOpen(candles){
- const values=new Array(candles.length).fill(null);
- const alpha=2/(EMA_PERIOD+1);
-
- if(candles.length<=EMA_PERIOD) return values;
-
- let sum=0;
-
- for(let i=0;i<EMA_PERIOD;i++){
-  sum+=Number(candles[i][4]);
- }
-
- let ema=sum/EMA_PERIOD;
-
- values[EMA_PERIOD]=ema;
-
- for(let i=EMA_PERIOD+1;i<candles.length;i++){
-  const previousClose=Number(candles[i-1][4]);
-  ema=previousClose*alpha+ema*(1-alpha);
-  values[i]=ema;
- }
-
  return values;
 }
 
-function detect(symbol,candles,ratioLimit,movementMode,emaMode,lookbackStart){
- const matches=[];
- const now=Date.now();
- const emaAtOpen=emaMode?calculateEMAAtOpen(candles):[];
-
- for(let i=0;i<candles.length-1;i++){
-  const red=candles[i];
-  const green=candles[i+1];
-
-  const redOpenTime=Number(red[0]);
-  const redCloseTime=Number(red[6]);
-  const greenCloseTime=Number(green[6]);
-
-  // Only red candles starting within the selected 30-day period
-  if(redOpenTime<lookbackStart) continue;
-
-  // Only fully closed candles
-  if(redCloseTime>=now || greenCloseTime>=now) continue;
-
-  const ro=Number(red[1]);
-  const rh=Number(red[2]);
-  const rl=Number(red[3]);
-  const rc=Number(red[4]);
-
-  const go=Number(green[1]);
-  const gh=Number(green[2]);
-  const gl=Number(green[3]);
-  const gc=Number(green[4]);
-
-  // First candle must be RED
-  if(rc>=ro) continue;
-
-  // Red candle percentage fall
-  const redDropPct=((ro-rc)/ro)*100;
-
-  // Movement option 1: 3% or above
-  if(movementMode==="3plus" && redDropPct<3) continue;
-
-  // Movement option 2: strictly above 1% and below 3%
-  if(movementMode==="1to3" &&
-     !(redDropPct>1 && redDropPct<3)) continue;
-
-  // Marubozu body / full range ratio
-  const range=rh-rl;
-  if(range<=0) continue;
-
-  const bodyRatio=Math.abs(ro-rc)/range;
-  if(bodyRatio<ratioLimit) continue;
-
-  let emaValue=null;
-
-  // Additional EMA condition only in EMA Momentum mode
-  if(emaMode){
-   emaValue=emaAtOpen[i];
-
-   if(emaValue===null || !Number.isFinite(emaValue)) continue;
-
-   // Red candle OPEN must be strictly above EMA
-   if(ro<=emaValue) continue;
-  }
-
-  // Immediately next candle must be GREEN
-  if(gc<=go) continue;
-
-  // Green Low >= Red Low
-  if(gl<rl) continue;
-
-  // Green High < Red High
-  if(gh>=rh) continue;
-
-  matches.push({
-   symbol,
-   redTime:istTime(redCloseTime+1),
-   greenTime:istTime(greenCloseTime+1),
-   redDrop:redDropPct.toFixed(2),
-   ratio:bodyRatio.toFixed(3),
-   redOpen:ro,
-   ema:emaValue===null?"-":emaValue.toFixed(8),
-   redLow:rl,
-   greenLow:gl,
-   redHigh:rh,
-   greenHigh:gh,
-   sortTime:greenCloseTime
-  });
- }
-
- return matches;
+function price(n){
+ return Number(n).toPrecision(7);
 }
 
-function updateStats(total){
- document.getElementById("scanned").textContent=scannedCount;
- document.getElementById("found").textContent=results.length;
- document.getElementById("errors").textContent=errorCount;
- document.getElementById("retries").textContent=retryCount;
+function ist(t){
+ return new Date(t).toLocaleString("en-IN",{
+  timeZone:"Asia/Kolkata",
+  day:"2-digit",
+  month:"short",
+  year:"2-digit",
+  hour:"2-digit",
+  minute:"2-digit"
+ });
+}
 
- if(total){
+async function runScan(){
+
+ if(busy)return;
+ busy=true;
+
+ const button=document.getElementById("scan");
+ button.disabled=true;
+
+ const bodyMin=Number(document.getElementById("strength").value);
+ const days=Number(document.getElementById("days").value);
+ const universe=document.getElementById("universe").value;
+ const cutoff=Date.now()-days*86400000;
+
+ let results=[];
+ let scanned=0;
+
+ document.getElementById("results").innerHTML=
+ '<tr><td colspan="9">Scanning Binance market data...</td></tr>';
+
+ document.getElementById("found").textContent="0";
+ document.getElementById("scanned").textContent="0";
+ document.getElementById("period").textContent=days+" Days";
+
+ try{
+
+  document.getElementById("status").textContent=
+   "Loading Binance markets...";
+
+  const [info,tickers]=await Promise.all([
+   getJSON(API+"/fapi/v1/exchangeInfo"),
+   getJSON(API+"/fapi/v1/ticker/24hr")
+  ]);
+
+  const validSymbols=new Set(
+   info.symbols.filter(s=>
+    s.contractType==="PERPETUAL" &&
+    s.quoteAsset==="USDT" &&
+    s.status==="TRADING"
+   ).map(s=>s.symbol)
+  );
+
+  let markets=tickers.filter(t=>
+   validSymbols.has(t.symbol)
+  ).sort((a,b)=>
+   Number(b.quoteVolume)-Number(a.quoteVolume)
+  );
+
+  if(universe!=="all"){
+   markets=markets.slice(0,Number(universe));
+  }
+
+  let next=0;
+
+  async function worker(){
+
+   while(true){
+
+    const index=next++;
+    if(index>=markets.length)return;
+
+    const market=markets[index];
+
+    try{
+
+     const candles=await getJSON(
+      API+"/fapi/v1/klines?symbol="+
+      encodeURIComponent(market.symbol)+
+      "&interval=4h&limit=600"
+     );
+
+     // Only completed candles
+     const closed=candles.filter(c=>
+      Number(c[6])<Date.now()
+     );
+
+     if(closed.length<12)continue;
+
+     const emas=calculateEMA(closed);
+
+     for(let i=1;i<closed.length;i++){
+
+      const c=closed[i];
+      const p=closed[i-1];
+
+      const time=Number(c[0]);
+
+      if(time<cutoff)continue;
+
+      const o=Number(c[1]);
+      const h=Number(c[2]);
+      const l=Number(c[3]);
+      const cl=Number(c[4]);
+
+      // CONDITION 1: RED CANDLE
+      if(!(cl<o))continue;
+
+      const range=h-l;
+      if(range<=0 || o<=0)continue;
+
+      // CONDITION 2: OPEN TO CLOSE SIZE
+      const bodySize=((o-cl)/o)*100;
+
+      // Strictly greater than 1%, less than 3%
+      if(!(bodySize>1 && bodySize<3))continue;
+
+      // CONDITION 3: BODY STRENGTH
+      const bodyStrength=(o-cl)/range;
+
+      if(bodyStrength+1e-10<bodyMin)continue;
+
+      // CONDITION 4: PREVIOUS CANDLE
+      // ALL OHLC STRICTLY ABOVE 10 EMA
+
+      const previousOHLC=[
+       Number(p[1]),
+       Number(p[2]),
+       Number(p[3]),
+       Number(p[4])
+      ];
+
+      const previousEMA=emas[i-1];
+
+      if(!previousOHLC.every(v=>v>previousEMA)){
+       continue;
+      }
+
+      results.push({
+       symbol:market.symbol,
+       time,o,h,l,cl,
+       bodySize,
+       bodyStrength
+      });
+
+     }
+
+    }catch(error){
+     // Skip individual symbol errors
+    }
+
+    scanned++;
+
+    document.getElementById("scanned").textContent=scanned;
+
+    document.getElementById("status").textContent=
+     "Scanning "+scanned+" / "+markets.length+" coins...";
+   }
+  }
+
+  const workers=Array.from(
+   {length:Math.min(8,markets.length)},
+   ()=>worker()
+  );
+
+  await Promise.all(workers);
+
+  results.sort((a,b)=>b.time-a.time);
+
+  document.getElementById("found").textContent=results.length;
+
+  if(results.length===0){
+
+   document.getElementById("results").innerHTML=
+    '<tr><td colspan="9">No matching signals found.</td></tr>';
+
+  }else{
+
+   document.getElementById("results").innerHTML=
+    results.map(r=>`
+    <tr>
+     <td><b>${r.symbol}</b></td>
+     <td>${ist(r.time)}</td>
+     <td>${price(r.o)}</td>
+     <td>${price(r.h)}</td>
+     <td>${price(r.l)}</td>
+     <td class="red">${price(r.cl)}</td>
+     <td>${r.bodySize.toFixed(2)}%</td>
+     <td class="green">${(r.bodyStrength*100).toFixed(1)}%</td>
+     <td class="green">ALL ABOVE EMA</td>
+    </tr>
+    `).join("");
+
+  }
+
+  document.getElementById("status").textContent=
+   "Scan completed. "+results.length+" signals found.";
+
+ }catch(error){
+
+  document.getElementById("status").textContent=
+   "Error: "+error.message+
+   ". Check internet or Binance API availability.";
+
+  document.getElementById("results").innerHTML=
+   '<tr><td colspan="9">Scan failed. Please try again.</td></tr>';
+
+ }finally{
+
+  busy=false;
+  button.disabled=false;
+
+ }
+}
+
+function clearResults(){
+
+ document.getElementById("results").innerHTML=
+  '<tr><td colspan="9">Results cleared.</td></tr>';
+
+ document.getElementById("found").textContent="0";
+ document.getElementById("scanned").textContent="0";
+ document.getElementById("status").textContent=
+  "Ready for manual scan.";
+
+}
+
+document.getElementById("days").addEventListener("change",e=>{
+ document.getElementById("period").textContent=
+  e.target.value+" Days";
+});
+
+</script>
+</body>
+</html>
+tal){
   document.getElementById("bar").style.width=
    Math.min(100,scannedCount/total*100)+"%";
  }
