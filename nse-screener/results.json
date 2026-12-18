@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-17T17:00:19.145866+05:30",
+  "updated_at": "2026-12-18T17:00:21.750057+05:30",
   "lookback_days": 60,
-  "total_matches": 568,
+  "total_matches": 587,
   "conditions": {
     "minimum_movement_percent": 3.0,
     "minimum_opening_price": 250.0,
@@ -10,6 +10,177 @@
     "candle_high_equals_day_high": true
   },
   "results": [
+    {
+      "date": "2026-12-18",
+      "symbol": "CEMPRO",
+      "open": 1305.2,
+      "day_high": 1407.0,
+      "movement": 7.8,
+      "candle_high": 1407.0,
+      "current_volume": 1149602
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "POLYMED",
+      "open": 1733.6,
+      "day_high": 1849.0,
+      "movement": 6.66,
+      "candle_high": 1849.0,
+      "current_volume": 637283
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "SETL",
+      "open": 520.9,
+      "day_high": 551.95,
+      "movement": 5.96,
+      "candle_high": 551.95,
+      "current_volume": 2156998
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "AEGISLOG",
+      "open": 1396.0,
+      "day_high": 1478.0,
+      "movement": 5.87,
+      "candle_high": 1478.0,
+      "current_volume": 1200786
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "EMCURE",
+      "open": 2231.1,
+      "day_high": 2358.6,
+      "movement": 5.71,
+      "candle_high": 2358.6,
+      "current_volume": 779376
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "CELLO",
+      "open": 339.3,
+      "day_high": 356.0,
+      "movement": 4.92,
+      "candle_high": 356.0,
+      "current_volume": 512771
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BLACKBUCK",
+      "open": 514.25,
+      "day_high": 538.55,
+      "movement": 4.73,
+      "candle_high": 538.55,
+      "current_volume": 514296
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "WELCORP",
+      "open": 2240.9,
+      "day_high": 2344.6,
+      "movement": 4.63,
+      "candle_high": 2344.6,
+      "current_volume": 818226
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BLS",
+      "open": 281.95,
+      "day_high": 294.78,
+      "movement": 4.55,
+      "candle_high": 294.78,
+      "current_volume": 23894735
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "SOLARA",
+      "open": 765.5,
+      "day_high": 800.0,
+      "movement": 4.51,
+      "candle_high": 800.0,
+      "current_volume": 882282
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "ASTERDM",
+      "open": 864.7,
+      "day_high": 900.65,
+      "movement": 4.16,
+      "candle_high": 900.65,
+      "current_volume": 5267559
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "AVANTIFEED",
+      "open": 769.85,
+      "day_high": 798.75,
+      "movement": 3.75,
+      "candle_high": 798.75,
+      "current_volume": 1086480
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BLUEJET",
+      "open": 478.8,
+      "day_high": 496.4,
+      "movement": 3.68,
+      "candle_high": 496.4,
+      "current_volume": 507537
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BSE",
+      "open": 4174.9,
+      "day_high": 4325.5,
+      "movement": 3.61,
+      "candle_high": 4325.5,
+      "current_volume": 13045208
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BANKBARODA",
+      "open": 291.7,
+      "day_high": 302.2,
+      "movement": 3.6,
+      "candle_high": 302.2,
+      "current_volume": 14619427
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "MEESHO",
+      "open": 263.0,
+      "day_high": 272.0,
+      "movement": 3.42,
+      "candle_high": 272.0,
+      "current_volume": 24357597
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "SWANCORP",
+      "open": 266.0,
+      "day_high": 274.81,
+      "movement": 3.31,
+      "candle_high": 274.81,
+      "current_volume": 2757499
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "LUPIN",
+      "open": 2205.1,
+      "day_high": 2274.2,
+      "movement": 3.13,
+      "candle_high": 2274.2,
+      "current_volume": 1400223
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "HINDPETRO",
+      "open": 385.45,
+      "day_high": 397.15,
+      "movement": 3.04,
+      "candle_high": 397.15,
+      "current_volume": 4694821
+    },
     {
       "date": "2026-12-17",
       "symbol": "AWHCL",
