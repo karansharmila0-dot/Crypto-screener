@@ -4,406 +4,823 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DAILY TF Marubozu</title>
+<title>DAILY TF Marubozu Scanner</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;padding:16px;background:#10151f;
- color:#e8edf5;font-family:Arial,sans-serif
+* {
+  box-sizing: border-box;
 }
-.container{max-width:1100px;margin:auto}
-h2{margin:5px 0 8px;font-size:23px}
-.sub{color:#9ba9bc;font-size:13px;margin-bottom:20px}
-.panel{
- background:#1a2332;border:1px solid #303d50;
- border-radius:12px;padding:16px;margin-bottom:15px
+
+body {
+  margin: 0;
+  padding: 16px;
+  background: #10151f;
+  color: #e8edf5;
+  font-family: Arial, sans-serif;
 }
-label{display:block;font-size:13px;color:#b8c5d6;margin-bottom:8px}
-select,button{
- width:100%;padding:13px;border-radius:8px;
- border:1px solid #40516a;background:#101927;
- color:white;font-size:15px
+
+.container {
+  max-width: 1100px;
+  margin: auto;
 }
-button{
- background:#2563eb;border:0;font-weight:bold;
- cursor:pointer;margin-top:12px
+
+h2 {
+  margin: 5px 0 8px;
+  font-size: 23px;
 }
-button:disabled{opacity:.5}
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:10px;margin-bottom:15px
+
+.sub {
+  color: #9ba9bc;
+  font-size: 13px;
+  margin-bottom: 20px;
 }
-.stat{
- background:#1a2332;padding:13px;border-radius:10px;
- border:1px solid #303d50
+
+.panel {
+  background: #1a2332;
+  border: 1px solid #303d50;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 15px;
 }
-.stat small{color:#9ba9bc;font-size:11px}
-.stat strong{display:block;font-size:21px;margin-top:7px}
-#status{font-size:13px;color:#aab9cc;margin:12px 0}
-.progress{
- height:8px;background:#303d50;border-radius:10px;
- overflow:hidden;margin-top:10px
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
 }
-#bar{height:100%;width:0;background:#3b82f6}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:620px}
-th,td{
- padding:12px 9px;text-align:left;
- border-bottom:1px solid #303d50;font-size:13px
+
+.filter-item {
+  min-width: 0;
 }
-th{color:#9ba9bc;font-weight:normal}
-.green{color:#22c55e;font-weight:bold}
-.red{color:#ef6666;font-weight:bold}
-.muted{color:#9ba9bc}
-#results tr{cursor:pointer}
-#results tr:hover{background:#263247}
-.note{font-size:12px;color:#91a0b4;line-height:1.6}
-a{color:#60a5fa;text-decoration:none}
-@media(max-width:550px){
- body{padding:11px}
- .stats{gap:6px}
- .stat{padding:10px}
- .stat strong{font-size:17px}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #b8c5d6;
+  margin-bottom: 8px;
+}
+
+select,
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #40516a;
+  background: #101927;
+  color: white;
+  font-size: 14px;
+  min-width: 0;
+}
+
+select {
+  height: 44px;
+}
+
+button {
+  background: #2563eb;
+  border: 0;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 5px;
+  height: 46px;
+  font-size: 15px;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.stat {
+  background: #1a2332;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1px solid #303d50;
+}
+
+.stat small {
+  color: #9ba9bc;
+  font-size: 11px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 21px;
+  margin-top: 7px;
+}
+
+#status {
+  font-size: 13px;
+  color: #aab9cc;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+
+.progress {
+  height: 8px;
+  background: #303d50;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+
+#bar {
+  height: 100%;
+  width: 0;
+  background: #3b82f6;
+  transition: width .2s;
+}
+
+.tablewrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 620px;
+}
+
+th,
+td {
+  padding: 12px 9px;
+  text-align: left;
+  border-bottom: 1px solid #303d50;
+  font-size: 13px;
+}
+
+th {
+  color: #9ba9bc;
+  font-weight: normal;
+}
+
+.green {
+  color: #22c55e;
+  font-weight: bold;
+}
+
+.red {
+  color: #ef6666;
+  font-weight: bold;
+}
+
+.muted {
+  color: #9ba9bc;
+}
+
+#results tr {
+  cursor: pointer;
+}
+
+#results tr:hover {
+  background: #263247;
+}
+
+.note {
+  font-size: 12px;
+  color: #91a0b4;
+  line-height: 1.7;
+}
+
+a {
+  color: #60a5fa;
+  text-decoration: none;
+}
+
+@media(max-width:550px) {
+  body {
+    padding: 11px;
+  }
+
+  .filter-grid {
+    gap: 10px;
+  }
+
+  .panel {
+    padding: 13px;
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .stat {
+    padding: 10px;
+  }
+
+  .stat strong {
+    font-size: 17px;
+  }
+
+  select {
+    font-size: 13px;
+    padding: 9px;
+  }
+
+  label {
+    font-size: 12px;
+  }
 }
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <h2>DAILY TF Marubozu</h2>
-<div class="sub">Bearish Marubozu + Green Recovery | Selectable Lookback</div>
+
+<div class="sub">
+Bearish Marubozu + Green Recovery | Binance USDT Spot
+</div>
 
 <div class="panel">
 
- <label for="strength">Marubozu Body Strength</label>
- <select id="strength">
-  <option value="0.7">0.7 (70% Body)</option>
-  <option value="0.8">0.8 (80% Body)</option>
-  <option value="0.9">0.9 (90% Body)</option>
- </select>
+  <div class="filter-grid">
 
- <label for="lookback" style="margin-top:14px">Lookback Period</label>
- <select id="lookback">
-  <option value="10" selected>10 Days</option>
-  <option value="45">45 Days</option>
-  <option value="90">90 Days</option>
- </select>
+    <div class="filter-item">
+      <label for="strength">Marubozu Body Strength</label>
+      <select id="strength">
+        <option value="0.7" selected>0.7 (70%)</option>
+        <option value="0.8">0.8 (80%)</option>
+        <option value="0.9">0.9 (90%)</option>
+      </select>
+    </div>
 
- <button id="scanBtn" onclick="startScan()">START SCAN</button>
- <div id="status">Ready to scan all Binance USDT Spot pairs.</div>
- <div class="progress"><div id="bar"></div></div>
+    <div class="filter-item">
+      <label for="lookback">Lookback Period</label>
+      <select id="lookback">
+        <option value="3" selected>3 Days</option>
+        <option value="10">10 Days</option>
+        <option value="45">45 Days</option>
+        <option value="90">90 Days</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label for="candleType">Candle Type</label>
+      <select id="candleType">
+        <option value="normal" selected>Normal</option>
+        <option value="ema">EMA 10</option>
+      </select>
+    </div>
+
+    <div class="filter-item">
+      <label for="movement">Minimum Movement</label>
+      <select id="movement">
+        <option value="6" selected>6%</option>
+        <option value="3">3%</option>
+      </select>
+    </div>
+
+  </div>
+
+  <button id="scanBtn" onclick="startScan()">START SCAN</button>
+
+  <div id="status">
+    Ready to scan all Binance USDT Spot pairs.
+  </div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
 </div>
 
 <div class="stats">
- <div class="stat">
-  <small>Total USDT Pairs</small>
-  <strong id="total">0</strong>
- </div>
- <div class="stat">
-  <small>Scanned</small>
-  <strong id="scanned">0</strong>
- </div>
- <div class="stat">
-  <small>Matching Signals</small>
-  <strong id="matches">0</strong>
- </div>
+
+  <div class="stat">
+    <small>Total USDT Pairs</small>
+    <strong id="total">0</strong>
+  </div>
+
+  <div class="stat">
+    <small>Scanned</small>
+    <strong id="scanned">0</strong>
+  </div>
+
+  <div class="stat">
+    <small>Matching Signals</small>
+    <strong id="matches">0</strong>
+  </div>
+
 </div>
 
 <div class="panel">
- <div style="font-weight:bold;margin-bottom:12px">
-  Scanner Results <span class="muted" style="font-weight:normal">(Latest first)</span>
- </div>
 
- <div class="tablewrap">
- <table>
-  <thead>
-   <tr>
-    <th>Coin</th>
-    <th>Red Candle Date</th>
-    <th>Fall %</th>
-    <th>Body Ratio</th>
-    <th>Price</th>
-   </tr>
-  </thead>
-  <tbody id="results">
-   <tr><td colspan="5" class="muted">No scan performed yet.</td></tr>
-  </tbody>
- </table>
- </div>
+  <div style="font-weight:bold;margin-bottom:12px">
+    Scanner Results
+    <span class="muted" style="font-weight:normal">
+      (Latest first)
+    </span>
+  </div>
+
+  <div class="tablewrap">
+    <table>
+
+      <thead>
+        <tr>
+          <th>Coin</th>
+          <th>Red Candle Date</th>
+          <th>Fall %</th>
+          <th>Body Ratio</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+
+      <tbody id="results">
+        <tr>
+          <td colspan="5" class="muted">
+            No scan performed yet.
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+  </div>
+
 </div>
 
 <div class="panel note">
- <b>Scanner Conditions</b><br>
- 1. All active Binance USDT Spot trading pairs.<br>
- 2. Daily (1D) timeframe.<br>
- 3. Lookback period: selectable 10, 45 or 90 days.<br>
- 4. Red Marubozu candle: body/range ≥ selected 0.7, 0.8 or 0.9.<br>
- 5. Red candle Open to Close fall ≥ 6%.<br>
- 6. Immediately next candle must be Green.<br>
- 7. Green candle Low ≥ previous Red candle Low.<br>
- 8. Only the latest matching signal per coin is displayed.<br><br>
- <b>Note:</b> Current incomplete daily candle is ignored.
- All calculations use Binance UTC daily candles.
+
+  <b>Scanner Conditions</b><br>
+
+  1. All active Binance USDT Spot trading pairs.<br>
+  2. Daily (1D) timeframe.<br>
+  3. Selectable lookback: 3, 10, 45 or 90 days.<br>
+  4. Red Marubozu body/range must meet selected 70%, 80% or 90%.<br>
+  5. Red candle Open-to-Close fall must meet selected 3% or 6%.<br>
+  6. Immediately following candle must be Green.<br>
+  7. Green candle Low must be greater than or equal to Red candle Low.<br>
+  8. Only the latest matching signal per coin is displayed.<br>
+  9. EMA mode: candle immediately before the Red Marubozu must have its Open, High, Low and Close strictly above EMA 10.<br>
+  10. EMA is calculated using daily closing prices.<br><br>
+
+  <b>Note:</b> Current incomplete daily candle is ignored.
+  All calculations use Binance UTC daily candles.
+
 </div>
+
 </div>
 
 <script>
+
 const API = "https://api.binance.com";
 const CONCURRENCY = 6;
+const EMA_PERIOD = 10;
+const CANDLE_FETCH_LIMIT = 250;
 
 const $ = id => document.getElementById(id);
 
-function sleep(ms){
- return new Promise(resolve=>setTimeout(resolve,ms));
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function fetchJSON(url,attempt=0){
- try{
-  const response=await fetch(url);
+async function fetchJSON(url, attempt = 0) {
 
-  if(response.status===429 || response.status===418){
-   if(attempt>=4) throw new Error("Binance rate limit");
-   await sleep(3000*(attempt+1));
-   return fetchJSON(url,attempt+1);
-  }
+  try {
 
-  if(!response.ok){
-   if(attempt<2){
-    await sleep(1000);
-    return fetchJSON(url,attempt+1);
-   }
-   throw new Error("HTTP "+response.status);
-  }
+    const response = await fetch(url);
 
-  return await response.json();
+    if (response.status === 429 || response.status === 418) {
 
- }catch(error){
-  if(attempt<2){
-   await sleep(1000);
-   return fetchJSON(url,attempt+1);
-  }
-  throw error;
- }
-}
+      if (attempt >= 4) {
+        throw new Error("Binance rate limit");
+      }
 
-function formatDate(timestamp){
- return new Date(timestamp).toLocaleDateString(
-  "en-IN",
-  {day:"2-digit",month:"short",year:"numeric",timeZone:"UTC"}
- );
-}
+      await sleep(3000 * (attempt + 1));
 
-function checkPattern(candles,threshold,now,lookback){
-
- const cutoff=now-lookback*24*60*60*1000;
- let latest=null;
-
- for(let i=0;i<candles.length-1;i++){
-
-  const red=candles[i];
-  const green=candles[i+1];
-
-  const [time,o,h,l,c,volume,closeTime]=red;
-  const [gTime,gO,gH,gL,gC,gVolume,gCloseTime]=green;
-
-  const open=Number(o);
-  const high=Number(h);
-  const low=Number(l);
-  const close=Number(c);
-
-  const greenOpen=Number(gO);
-  const greenClose=Number(gC);
-  const greenLow=Number(gL);
-
-  const candleTime=Number(time);
-  const candleCloseTime=Number(closeTime);
-  const nextCloseTime=Number(gCloseTime);
-
-  // Only fully closed candles
-  if(candleCloseTime>=now || nextCloseTime>=now) continue;
-
-  // Red Marubozu
-  if(close>=open) continue;
-
-  const range=high-low;
-  if(range<=0) continue;
-
-  const bodyRatio=(open-close)/range;
-  if(bodyRatio<threshold) continue;
-
-  // Minimum 6% fall from Open to Close
-  const fall=((open-close)/open)*100;
-  if(fall<6) continue;
-
-  // Selected lookback period
-  if(candleTime<cutoff) continue;
-
-  // Next candle must be Green
-  if(greenClose<=greenOpen) continue;
-
-  // Green candle Low must not break Red candle Low
-  if(greenLow<low) continue;
-
-  const signal={
-   date:candleTime,
-   fall:fall,
-   ratio:bodyRatio,
-   price:greenClose
-  };
-
-  if(!latest || signal.date>latest.date){
-   latest=signal;
-  }
- }
-
- return latest;
-}
-
-async function startScan(){
-
- const btn=$("scanBtn");
- if(btn.disabled)return;
-
- btn.disabled=true;
-
- $("results").innerHTML=
-  '<tr><td colspan="5" class="muted">Scanning Binance pairs...</td></tr>';
-
- $("total").textContent="0";
- $("scanned").textContent="0";
- $("matches").textContent="0";
- $("bar").style.width="0%";
-
- const threshold=Number($("strength").value);
- const lookback=Number($("lookback").value);
- const candleLimit=lookback+3;
- const now=Date.now();
-
- try{
-
-  $("status").textContent=
-   "Loading Binance trading pairs...";
-
-  const info=await fetchJSON(API+"/api/v3/exchangeInfo");
-
-  const symbols=info.symbols.filter(s=>
-   s.status==="TRADING" &&
-   s.quoteAsset==="USDT" &&
-   s.isSpotTradingAllowed===true
-  ).map(s=>s.symbol);
-
-  const total=symbols.length;
-  $("total").textContent=total;
-
-  let scanned=0;
-  let errors=0;
-  const results=[];
-
-  $("status").textContent=
-   "Scanning "+total+" USDT pairs | Lookback: "+lookback+" Days...";
-
-  let nextIndex=0;
-
-  async function worker(){
-   while(true){
-
-    const index=nextIndex++;
-    if(index>=total)return;
-
-    const symbol=symbols[index];
-
-    try{
-
-     const candles=await fetchJSON(
-      API+"/api/v3/klines?symbol="+symbol+
-      "&interval=1d&limit="+candleLimit
-     );
-
-     const signal=checkPattern(
-      candles,threshold,now,lookback
-     );
-
-     if(signal){
-      results.push({
-       symbol,
-       ...signal
-      });
-     }
-
-    }catch(error){
-     errors++;
+      return fetchJSON(url, attempt + 1);
     }
 
-    scanned++;
+    if (!response.ok) {
 
-    $("scanned").textContent=scanned;
-    $("matches").textContent=results.length;
-    $("bar").style.width=(scanned/total*100)+"%";
+      if (attempt < 2) {
+        await sleep(1000);
+        return fetchJSON(url, attempt + 1);
+      }
 
-    if(scanned%10===0 || scanned===total){
-
-     $("status").textContent=
-      "Scanning: "+scanned+" / "+total+
-      " | Signals: "+results.length+
-      " | Lookback: "+lookback+" Days"+
-      " | Errors: "+errors;
-
-     renderResults(results);
+      throw new Error("HTTP " + response.status);
     }
-   }
+
+    return await response.json();
+
+  } catch (error) {
+
+    if (attempt < 2) {
+      await sleep(1000);
+      return fetchJSON(url, attempt + 1);
+    }
+
+    throw error;
+  }
+}
+
+function formatDate(timestamp) {
+
+  return new Date(timestamp).toLocaleDateString(
+    "en-IN",
+    {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC"
+    }
+  );
+}
+
+
+// Calculate EMA 10 using daily closing prices
+
+function calculateEMA(candles, period = 10) {
+
+  const closes = candles.map(c => Number(c[4]));
+
+  const multiplier = 2 / (period + 1);
+
+  const ema = [];
+
+  let previousEMA = closes[0];
+
+  ema.push(previousEMA);
+
+  for (let i = 1; i < closes.length; i++) {
+
+    const currentClose = closes[i];
+
+    const currentEMA =
+      (currentClose - previousEMA) * multiplier +
+      previousEMA;
+
+    ema.push(currentEMA);
+
+    previousEMA = currentEMA;
   }
 
-  await Promise.all(
-   Array.from({length:CONCURRENCY},()=>worker())
+  return ema;
+}
+
+
+// Check whether previous candle is entirely above EMA 10
+
+function isPreviousCandleAboveEMA(candle, emaValue) {
+
+  const open = Number(candle[1]);
+  const high = Number(candle[2]);
+  const low = Number(candle[3]);
+  const close = Number(candle[4]);
+
+  return (
+    open > emaValue &&
+    high > emaValue &&
+    low > emaValue &&
+    close > emaValue
+  );
+}
+
+
+// Main pattern checking function
+
+function checkPattern(
+  candles,
+  emaValues,
+  threshold,
+  movement,
+  candleType,
+  now,
+  lookback
+) {
+
+  const cutoff = now - lookback * 24 * 60 * 60 * 1000;
+
+  let latest = null;
+
+  for (let i = 1; i < candles.length - 1; i++) {
+
+    const red = candles[i];
+    const green = candles[i + 1];
+
+    const [
+      time,
+      o,
+      h,
+      l,
+      c,
+      volume,
+      closeTime
+    ] = red;
+
+    const [
+      gTime,
+      gO,
+      gH,
+      gL,
+      gC,
+      gVolume,
+      gCloseTime
+    ] = green;
+
+    const open = Number(o);
+    const high = Number(h);
+    const low = Number(l);
+    const close = Number(c);
+
+    const greenOpen = Number(gO);
+    const greenClose = Number(gC);
+    const greenLow = Number(gL);
+
+    const candleTime = Number(time);
+    const candleCloseTime = Number(closeTime);
+    const nextCloseTime = Number(gCloseTime);
+
+    // Ignore incomplete candles
+
+    if (candleCloseTime >= now || nextCloseTime >= now) {
+      continue;
+    }
+
+    // Selected lookback period
+
+    if (candleTime < cutoff) {
+      continue;
+    }
+
+    // Red candle condition
+
+    if (close >= open) {
+      continue;
+    }
+
+    const range = high - low;
+
+    if (range <= 0) {
+      continue;
+    }
+
+    // Marubozu body ratio
+
+    const bodyRatio = (open - close) / range;
+
+    if (bodyRatio < threshold) {
+      continue;
+    }
+
+    // Minimum Open-to-Close movement
+
+    const fall = ((open - close) / open) * 100;
+
+    if (fall < movement) {
+      continue;
+    }
+
+    // EMA mode condition:
+    // Candle immediately before Red Marubozu
+    // must have all OHLC values above EMA 10.
+
+    if (candleType === "ema") {
+
+      const previousCandle = candles[i - 1];
+      const previousEMA = emaValues[i - 1];
+
+      if (
+        !previousCandle ||
+        previousEMA === undefined ||
+        !isPreviousCandleAboveEMA(previousCandle, previousEMA)
+      ) {
+        continue;
+      }
+    }
+
+    // Next candle must be Green
+
+    if (greenClose <= greenOpen) {
+      continue;
+    }
+
+    // Green candle Low must not break Red candle Low
+
+    if (greenLow < low) {
+      continue;
+    }
+
+    const signal = {
+      date: candleTime,
+      fall: fall,
+      ratio: bodyRatio,
+      price: greenClose
+    };
+
+    if (!latest || signal.date > latest.date) {
+      latest = signal;
+    }
+  }
+
+  return latest;
+}
+
+
+// Start scanning
+
+async function startScan() {
+
+  const btn = $("scanBtn");
+
+  if (btn.disabled) return;
+
+  btn.disabled = true;
+
+  $("results").innerHTML =
+    '<tr><td colspan="5" class="muted">Scanning Binance pairs...</td></tr>';
+
+  $("total").textContent = "0";
+  $("scanned").textContent = "0";
+  $("matches").textContent = "0";
+  $("bar").style.width = "0%";
+
+  const threshold = Number($("strength").value);
+  const lookback = Number($("lookback").value);
+  const movement = Number($("movement").value);
+  const candleType = $("candleType").value;
+
+  const now = Date.now();
+
+  try {
+
+    $("status").textContent =
+      "Loading Binance trading pairs...";
+
+    const info = await fetchJSON(
+      API + "/api/v3/exchangeInfo"
+    );
+
+    const symbols = info.symbols.filter(s =>
+      s.status === "TRADING" &&
+      s.quoteAsset === "USDT" &&
+      s.isSpotTradingAllowed === true
+    ).map(s => s.symbol);
+
+    const total = symbols.length;
+
+    $("total").textContent = total;
+
+    let scanned = 0;
+    let errors = 0;
+
+    const results = [];
+
+    $("status").textContent =
+      "Scanning " + total +
+      " USDT pairs | Lookback: " + lookback +
+      " Days | Mode: " + candleType.toUpperCase() + "...";
+
+    let nextIndex = 0;
+
+    async function worker() {
+
+      while (true) {
+
+        const index = nextIndex++;
+
+        if (index >= total) return;
+
+        const symbol = symbols[index];
+
+        try {
+
+          // Fetch enough daily candles for EMA calculation
+          // and the selected lookback period.
+
+          const candles = await fetchJSON(
+            API + "/api/v3/klines?symbol=" +
+            symbol +
+            "&interval=1d&limit=" +
+            CANDLE_FETCH_LIMIT
+          );
+
+          const emaValues = calculateEMA(
+            candles,
+            EMA_PERIOD
+          );
+
+          const signal = checkPattern(
+            candles,
+            emaValues,
+            threshold,
+            movement,
+            candleType,
+            now,
+            lookback
+          );
+
+          if (signal) {
+
+            results.push({
+              symbol,
+              ...signal
+            });
+          }
+
+        } catch (error) {
+
+          errors++;
+        }
+
+        scanned++;
+
+        $("scanned").textContent = scanned;
+        $("matches").textContent = results.length;
+
+        $("bar").style.width =
+          (scanned / total * 100) + "%";
+
+        if (scanned % 10 === 0 || scanned === total) {
+
+          $("status").textContent =
+            "Scanning: " + scanned + " / " + total +
+            " | Signals: " + results.length +
+            " | Lookback: " + lookback + " Days" +
+            " | Mode: " + candleType.toUpperCase() +
+            " | Errors: " + errors;
+
+          renderResults(results);
+        }
+      }
+    }
+
+    await Promise.all(
+      Array.from(
+        { length: CONCURRENCY },
+        () => worker()
+      )
+    );
+
+    renderResults(results);
+
+    $("status").textContent =
+      "Scan completed! " +
+      scanned + " pairs scanned. " +
+      results.length + " matching signals. " +
+      "Lookback: " + lookback + " Days. " +
+      "Mode: " + candleType.toUpperCase() +
+      ". Errors: " + errors;
+
+  } catch (error) {
+
+    $("status").textContent =
+      "Scan failed: " + error.message +
+      ". Please try again later.";
+
+  } finally {
+
+    btn.disabled = false;
+  }
+}
+
+
+// Display results latest first
+
+function renderResults(results) {
+
+  const sorted = [...results].sort(
+    (a, b) => b.date - a.date
   );
 
-  renderResults(results);
+  if (!sorted.length) {
 
-  $("status").textContent=
-   "Scan completed! "+scanned+" pairs scanned. "+
-   results.length+" matching signals. "+
-   "Lookback: "+lookback+" Days. Errors: "+errors;
+    $("results").innerHTML =
+      '<tr><td colspan="5" class="muted">No matching coins found.</td></tr>';
 
- }catch(error){
+    return;
+  }
 
-  $("status").textContent="Scan failed: "+error.message+
-   ". Please try again later.";
+  $("results").innerHTML = sorted.map(r => {
 
- }finally{
+    const url =
+      "https://www.binance.com/en/trade/" +
+      r.symbol.replace("USDT", "_USDT");
 
-  btn.disabled=false;
- }
-}
+    return `
+      <tr onclick="window.open('${url}','_blank')">
+        <td><b>${r.symbol}</b></td>
+        <td>${formatDate(r.date)}</td>
+        <td class="red">-${r.fall.toFixed(2)}%</td>
+        <td>${r.ratio.toFixed(3)}</td>
+        <td>${Number(r.price).toPrecision(7)}</td>
+      </tr>
+    `;
 
-function renderResults(results){
-
- const sorted=[...results].sort((a,b)=>b.date-a.date);
-
- if(!sorted.length){
-
-  $("results").innerHTML=
-   '<tr><td colspan="5" class="muted">No matching coins found.</td></tr>';
-
-  return;
- }
-
- $("results").innerHTML=sorted.map(r=>{
-
-  const url="https://www.binance.com/en/trade/"+
-   r.symbol.replace("USDT","_USDT");
-
-  return `
-   <tr onclick="window.open('${url}','_blank')">
-    <td><b>${r.symbol}</b></td>
-    <td>${formatDate(r.date)}</td>
-    <td class="red">-${r.fall.toFixed(2)}%</td>
-    <td>${r.ratio.toFixed(3)}</td>
-    <td>${Number(r.price).toPrecision(7)}</td>
-   </tr>
-  `;
-
- }).join("");
+  }).join("");
 }
 
 </script>
+
 </body>
 </html>
