@@ -426,66 +426,7 @@ async function startScan(){
 </script>
 </body>
 </html>
- button.disabled=true;
- button.textContent="SCANNING...";
-
- document.getElementById("resultsBody").innerHTML=
- '<tr><td colspan="13" class="empty">Scanning Binance Futures...</td></tr>';
-
- ["scanned","signals","unique"].forEach(id=>{
-  document.getElementById(id).textContent="0";
- });
-
- const interval=document.getElementById("timeframe").value;
- const days=Number(document.getElementById("lookback").value);
- const strength=Number(document.getElementById("strength").value);
-
- const results=[];
- let completed=0;
-
- try{
-  setStatus("Loading Binance Futures coins...");
-
-  const symbols=await getUniverse();
-  const total=symbols.length;
-
-  setStatus("Scanning "+total+" coins...");
-
-  const concurrency=5;
-
-  for(let start=0;start<total;start+=concurrency){
-
-   if(stopRequested)break;
-
-   const batch=symbols.slice(start,start+concurrency);
-
-   const batchResults=await Promise.all(
-    batch.map(symbol=>
-     processSymbol(symbol,interval,days,strength)
-    )
-   );
-
-   batchResults.forEach(matches=>results.push(...matches));
-
-   completed+=batch.length;
-
-   document.getElementById("scanned").textContent=completed;
-   document.getElementById("signals").textContent=results.length;
-
-   document.getElementById("unique").textContent=
-    new Set(results.map(r=>r.symbol)).size;
-
-   results.sort((a,b)=>b.time-a.time);
-   renderResults(results);
-
-   setProgress((completed/total)*100);
-
-   setStatus("Scanning: "+completed+" / "+total+
-    " coins | Signals: "+results.length);
-
-   await sleep(120);
-  }
-
+ 
   if(stopRequested){
    setStatus("Scan stopped. Showing collected results.");
   }else{
