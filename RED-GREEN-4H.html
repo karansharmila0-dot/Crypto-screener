@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -43,7 +42,6 @@ td{color:#e2e8f0}
 <div class="container">
 <h1>RED MARUBOZU + GREEN INSIDE SCANNER</h1>
 <div class="sub">Binance USDT-M Futures | EMA 10 | Previous Candle Filter</div>
-
 <div class="controls">
 <div>
 <label>TIMEFRAME</label>
@@ -52,7 +50,6 @@ td{color:#e2e8f0}
 <option value="4h" selected>4 Hours</option>
 </select>
 </div>
-
 <div>
 <label>COIN UNIVERSE</label>
 <select id="universe">
@@ -61,16 +58,15 @@ td{color:#e2e8f0}
 <option value="all" selected>All Coins</option>
 </select>
 </div>
-
 <div>
 <label>LOOKBACK PERIOD</label>
 <select id="lookback">
+<option value="1" selected>24 Hours</option>
 <option value="10">10 Days</option>
 <option value="45">45 Days</option>
 <option value="90">90 Days</option>
 </select>
 </div>
-
 <div>
 <label>MARUBOZU STRENGTH</label>
 <select id="strength">
@@ -78,42 +74,29 @@ td{color:#e2e8f0}
 <option value="0.9">0.9</option>
 </select>
 </div>
-
 <div style="display:flex;align-items:end">
 <button id="scanBtn" onclick="startScan()">START SCAN</button>
 </div>
 </div>
-
 <div class="status">
 <div id="status">Ready to scan.</div>
 <div class="progress"><div id="progressBar"></div></div>
 </div>
-
 <div class="stats">
 <div class="stat"><small>COINS SCANNED</small><strong id="scanned">0</strong></div>
 <div class="stat"><small>TOTAL SIGNALS</small><strong id="signals">0</strong></div>
 <div class="stat"><small>UNIQUE COINS</small><strong id="unique">0</strong></div>
 </div>
-
 <div class="results">
 <div class="result-head"><h2>SCANNER RESULTS</h2></div>
 <div class="table-wrap">
 <table>
 <thead>
 <tr>
-<th>COIN</th>
-<th>TIMEFRAME</th>
-<th>RED CANDLE TIME</th>
-<th>RED OPEN</th>
-<th>RED HIGH</th>
-<th>RED LOW</th>
-<th>RED CLOSE</th>
-<th>MOVEMENT %</th>
-<th>MARUBOZU</th>
-<th>GREEN OPEN</th>
-<th>GREEN HIGH</th>
-<th>GREEN LOW</th>
-<th>GREEN CLOSE</th>
+<th>COIN</th><th>TIMEFRAME</th><th>RED CANDLE TIME</th>
+<th>RED OPEN</th><th>RED HIGH</th><th>RED LOW</th><th>RED CLOSE</th>
+<th>MOVEMENT %</th><th>MARUBOZU</th><th>GREEN OPEN</th>
+<th>GREEN HIGH</th><th>GREEN LOW</th><th>GREEN CLOSE</th>
 </tr>
 </thead>
 <tbody id="resultsBody">
@@ -130,7 +113,6 @@ td{color:#e2e8f0}
 </div>
 </div>
 </div>
-
 <script>
 const API="https://fapi.binance.com";
 let isScanning=false;
@@ -239,7 +221,6 @@ async function getCandles(symbol,interval,days){
   if(!data.length)break;
 
   all=all.concat(data);
-
   const next=Number(data[data.length-1][0])+intervalMs;
   if(next<=cursor)break;
 
@@ -256,7 +237,6 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
  const cutoff=Date.now()-days*86400000;
 
  for(let i=1;i<candles.length-1;i++){
-
   const previous=candles[i-1];
   const red=candles[i];
   const green=candles[i+1];
@@ -265,7 +245,6 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
 
   // PREVIOUS CANDLE: ALL OHLC STRICTLY ABOVE EMA 10
   // Previous candle colour does not matter
-
   const po=Number(previous[1]);
   const ph=Number(previous[2]);
   const pl=Number(previous[3]);
@@ -278,42 +257,34 @@ function findPatterns(symbol,candles,ema,interval,days,strength){
        pc>previousEMA))continue;
 
   // RED MARUBOZU CANDLE
-
   const ro=Number(red[1]);
   const rh=Number(red[2]);
   const rl=Number(red[3]);
   const rc=Number(red[4]);
-
   if(rc>=ro)continue;
 
   // ONLY RED OPEN MUST BE ABOVE EMA 10
-
   if(!(ro>ema[i]))continue;
 
   const range=rh-rl;
   if(range<=0||ro<=0)continue;
 
   // MARUBOZU BODY STRENGTH
-
   const bodyRatio=Math.abs(ro-rc)/range;
   if(bodyRatio+1e-10<strength)continue;
 
   // MAXIMUM MOVEMENT 5%
-
   const movement=(range/ro)*100;
   if(movement>5+1e-10)continue;
 
   // NEXT CANDLE MUST BE GREEN
-
   const go=Number(green[1]);
   const gh=Number(green[2]);
   const gl=Number(green[3]);
   const gc=Number(green[4]);
-
   if(gc<=go)continue;
 
   // GREEN CANDLE COMPLETELY INSIDE RED CANDLE
-
   if(gh>rh||gl<rl)continue;
 
   matches.push({
@@ -336,7 +307,6 @@ async function processSymbol(symbol,interval,days,strength){
   if(candles.length<12)return [];
 
   const ema=calculateEMA(candles,10);
-
   return findPatterns(symbol,candles,ema,interval,days,strength);
 
  }catch(error){
@@ -378,6 +348,84 @@ async function startScan(){
  stopRequested=false;
 
  const button=document.getElementById("scanBtn");
+ button.disabled=true;
+ button.textContent="SCANNING...";
+
+ document.getElementById("resultsBody").innerHTML=
+ '<tr><td colspan="13" class="empty">Scanning Binance Futures...</td></tr>';
+
+ ["scanned","signals","unique"].forEach(id=>{
+  document.getElementById(id).textContent="0";
+ });
+
+ const interval=document.getElementById("timeframe").value;
+ const days=Number(document.getElementById("lookback").value);
+ const strength=Number(document.getElementById("strength").value);
+
+ const results=[];
+ let completed=0;
+
+ try{
+  setStatus("Loading Binance Futures coins...");
+
+  const symbols=await getUniverse();
+  const total=symbols.length;
+
+  setStatus("Scanning "+total+" coins...");
+
+  const concurrency=5;
+
+  for(let start=0;start<total;start+=concurrency){
+   if(stopRequested)break;
+
+   const batch=symbols.slice(start,start+concurrency);
+
+   const batchResults=await Promise.all(
+    batch.map(symbol=>
+     processSymbol(symbol,interval,days,strength)
+    )
+   );
+
+   batchResults.forEach(matches=>results.push(...matches));
+
+   completed+=batch.length;
+
+   document.getElementById("scanned").textContent=completed;
+   document.getElementById("signals").textContent=results.length;
+
+   document.getElementById("unique").textContent=
+    new Set(results.map(r=>r.symbol)).size;
+
+   results.sort((a,b)=>b.time-a.time);
+   renderResults(results);
+
+   setProgress((completed/total)*100);
+
+   setStatus("Scanning: "+completed+" / "+total+
+    " coins | Signals: "+results.length);
+
+   await sleep(120);
+  }
+
+  if(stopRequested){
+   setStatus("Scan stopped. Showing collected results.");
+  }else{
+   setStatus("Scan completed! "+completed+
+    " coins checked | "+results.length+" signals found.");
+  }
+
+ }catch(error){
+  setStatus("Error: "+error.message);
+  console.error(error);
+ }finally{
+  isScanning=false;
+  button.disabled=false;
+  button.textContent="START SCAN";
+ }
+}
+</script>
+</body>
+</html>
  button.disabled=true;
  button.textContent="SCANNING...";
 
