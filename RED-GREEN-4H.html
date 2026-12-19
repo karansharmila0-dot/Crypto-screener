@@ -427,25 +427,4 @@ async function startScan(){
 </body>
 </html>
  
-  if(stopRequested){
-   setStatus("Scan stopped. Showing collected results.");
-  }else{
-   setStatus("Scan completed! "+completed+
-    " coins checked | "+results.length+" signals found.");
-  }
-
- }catch(error){
-  setStatus("Error: "+error.message);
-  console.error(error);
-
- }finally{
-  isScanning=false;
-  button.disabled=false;
-  button.textContent="START SCAN";
- }
-}
-</script>
-</body>
-</html>
-
-   
+  
