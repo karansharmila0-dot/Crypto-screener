@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-21T17:10:56.556577+05:30",
+  "updated_at": "2026-12-22T17:03:22.257352+05:30",
   "lookback_days": 60,
-  "total_matches": 587,
+  "total_matches": 579,
   "conditions": {
     "minimum_movement_percent": 3.0,
     "minimum_opening_price": 250.0,
@@ -11,6 +11,60 @@
   },
   "results": [
     {
+      "date": "2026-12-22",
+      "symbol": "AJAXENGG",
+      "open": 659.6,
+      "day_high": 717.25,
+      "movement": 8.74,
+      "candle_high": 717.25,
+      "current_volume": 641883
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "AMAGI",
+      "open": 559.95,
+      "day_high": 585.6,
+      "movement": 4.58,
+      "candle_high": 585.6,
+      "current_volume": 3226428
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "LAURUSLABS",
+      "open": 2740.0,
+      "day_high": 2857.5,
+      "movement": 4.29,
+      "candle_high": 2857.5,
+      "current_volume": 5282607
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "SBCL",
+      "open": 1094.4,
+      "day_high": 1139.2,
+      "movement": 4.09,
+      "candle_high": 1139.2,
+      "current_volume": 514370
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "CSBBANK",
+      "open": 263.5,
+      "day_high": 273.9,
+      "movement": 3.95,
+      "candle_high": 273.9,
+      "current_volume": 656155
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "SETL",
+      "open": 549.9,
+      "day_high": 567.0,
+      "movement": 3.11,
+      "candle_high": 567.0,
+      "current_volume": 1042997
+    },
+    {
       "date": "2026-12-21",
       "symbol": "ENGINERSIN",
       "open": 305.0,
@@ -18,15 +72,6 @@
       "movement": 8.82,
       "candle_high": 331.9,
       "current_volume": 9908220
-    },
-    {
-      "date": "2026-12-21",
-      "symbol": "TONBO",
-      "open": 1629.3,
-      "day_high": 1744.9,
-      "movement": 7.1,
-      "candle_high": 1744.9,
-      "current_volume": 2024169
     },
     {
       "date": "2026-12-21",
@@ -1587,15 +1632,6 @@
     },
     {
       "date": "2026-11-30",
-      "symbol": "TONBO",
-      "open": 1369.3,
-      "day_high": 1423.2,
-      "movement": 3.94,
-      "candle_high": 1423.2,
-      "current_volume": 798513
-    },
-    {
-      "date": "2026-11-30",
       "symbol": "OIL",
       "open": 432.15,
       "day_high": 449.1,
@@ -2414,15 +2450,6 @@
       "current_volume": 552596
     },
     {
-      "date": "2026-11-18",
-      "symbol": "BONFIG",
-      "open": 783.0,
-      "day_high": 807.0,
-      "movement": 3.07,
-      "candle_high": 807.0,
-      "current_volume": 938035
-    },
-    {
       "date": "2026-11-17",
       "symbol": "KDDL",
       "open": 3933.2,
@@ -2613,15 +2640,6 @@
     },
     {
       "date": "2026-11-16",
-      "symbol": "TONBO",
-      "open": 1560.0,
-      "day_high": 1618.7,
-      "movement": 3.76,
-      "candle_high": 1618.7,
-      "current_volume": 1418619
-    },
-    {
-      "date": "2026-11-16",
       "symbol": "TATACONSUM",
       "open": 1078.4,
       "day_high": 1117.5,
@@ -2664,15 +2682,6 @@
       "movement": 8.37,
       "candle_high": 1305.8,
       "current_volume": 1728157
-    },
-    {
-      "date": "2026-11-13",
-      "symbol": "BONFIG",
-      "open": 745.0,
-      "day_high": 794.55,
-      "movement": 6.65,
-      "candle_high": 794.55,
-      "current_volume": 2502960
     },
     {
       "date": "2026-11-13",
@@ -3447,15 +3456,6 @@
       "movement": 3.18,
       "candle_high": 5476.0,
       "current_volume": 1093165
-    },
-    {
-      "date": "2026-11-05",
-      "symbol": "TONBO",
-      "open": 1278.0,
-      "day_high": 1530.3,
-      "movement": 19.74,
-      "candle_high": 1530.3,
-      "current_volume": 10362021
     },
     {
       "date": "2026-11-05",
@@ -4629,15 +4629,6 @@
     },
     {
       "date": "2026-10-27",
-      "symbol": "SMT",
-      "open": 412.6,
-      "day_high": 492.7,
-      "movement": 19.41,
-      "candle_high": 492.7,
-      "current_volume": 4132031
-    },
-    {
-      "date": "2026-10-27",
       "symbol": "INDIAGLYCO",
       "open": 284.9,
       "day_high": 337.3,
@@ -4944,15 +4935,6 @@
     },
     {
       "date": "2026-10-26",
-      "symbol": "BONFIG",
-      "open": 564.0,
-      "day_high": 620.0,
-      "movement": 9.93,
-      "candle_high": 620.0,
-      "current_volume": 8920940
-    },
-    {
-      "date": "2026-10-26",
       "symbol": "GRAPHITE",
       "open": 677.45,
       "day_high": 741.7,
@@ -5238,60 +5220,6 @@
       "movement": 3.47,
       "candle_high": 317.4,
       "current_volume": 51677194
-    },
-    {
-      "date": "2026-10-22",
-      "symbol": "BETA",
-      "open": 1660.0,
-      "day_high": 1997.6,
-      "movement": 20.34,
-      "candle_high": 1997.6,
-      "current_volume": 566819
-    },
-    {
-      "date": "2026-10-22",
-      "symbol": "GANDHAR",
-      "open": 278.7,
-      "day_high": 296.85,
-      "movement": 6.51,
-      "candle_high": 296.85,
-      "current_volume": 691747
-    },
-    {
-      "date": "2026-10-22",
-      "symbol": "IGIL",
-      "open": 338.0,
-      "day_high": 353.2,
-      "movement": 4.5,
-      "candle_high": 353.2,
-      "current_volume": 7581248
-    },
-    {
-      "date": "2026-10-22",
-      "symbol": "BLUESTONE",
-      "open": 739.2,
-      "day_high": 769.9,
-      "movement": 4.15,
-      "candle_high": 769.9,
-      "current_volume": 793384
-    },
-    {
-      "date": "2026-10-22",
-      "symbol": "BAJFINANCE",
-      "open": 907.5,
-      "day_high": 942.1,
-      "movement": 3.81,
-      "candle_high": 942.1,
-      "current_volume": 9992876
-    },
-    {
-      "date": "2026-10-22",
-      "symbol": "PATANJALI",
-      "open": 352.0,
-      "day_high": 365.0,
-      "movement": 3.69,
-      "candle_high": 365.0,
-      "current_volume": 2193774
     }
   ]
 }
