@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-23T17:06:23.533036+05:30",
+  "updated_at": "2026-12-24T17:09:01.095571+05:30",
   "lookback_days": 60,
-  "total_matches": 577,
+  "total_matches": 584,
   "conditions": {
     "minimum_movement_percent": 3.0,
     "minimum_opening_price": 250.0,
@@ -11,13 +11,76 @@
   },
   "results": [
     {
+      "date": "2026-12-24",
+      "symbol": "TRUALT",
+      "open": 305.65,
+      "day_high": 347.4,
+      "movement": 13.66,
+      "candle_high": 347.4,
+      "current_volume": 4454547
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "ENCUBE",
+      "open": 1040.0,
+      "day_high": 1114.85,
+      "movement": 7.2,
+      "candle_high": 1114.85,
+      "current_volume": 3494628
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "JSFB",
+      "open": 358.0,
+      "day_high": 379.95,
+      "movement": 6.13,
+      "candle_high": 379.95,
+      "current_volume": 678611
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "HARSHA",
+      "open": 488.6,
+      "day_high": 518.0,
+      "movement": 6.02,
+      "candle_high": 518.0,
+      "current_volume": 1052246
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "LICHSGFIN",
+      "open": 541.2,
+      "day_high": 572.35,
+      "movement": 5.76,
+      "candle_high": 572.35,
+      "current_volume": 5410285
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "JAINREC",
+      "open": 279.7,
+      "day_high": 292.8,
+      "movement": 4.68,
+      "candle_high": 292.8,
+      "current_volume": 1189071
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "RENTOMOJO",
+      "open": 613.9,
+      "day_high": 637.8,
+      "movement": 3.89,
+      "candle_high": 637.8,
+      "current_volume": 1250436
+    },
+    {
       "date": "2026-12-23",
       "symbol": "JBMA",
       "open": 408.95,
       "day_high": 492.45,
       "movement": 20.42,
       "candle_high": 492.45,
-      "current_volume": 17962123
+      "current_volume": 17962078
     },
     {
       "date": "2026-12-23",
