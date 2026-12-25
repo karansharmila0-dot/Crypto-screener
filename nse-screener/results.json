@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-24T17:09:01.095571+05:30",
+  "updated_at": "2026-12-25T17:02:59.009468+05:30",
   "lookback_days": 60,
-  "total_matches": 584,
+  "total_matches": 586,
   "conditions": {
     "minimum_movement_percent": 3.0,
     "minimum_opening_price": 250.0,
@@ -233,7 +233,7 @@
       "day_high": 1407.0,
       "movement": 7.8,
       "candle_high": 1407.0,
-      "current_volume": 1149602
+      "current_volume": 1160925
     },
     {
       "date": "2026-12-18",
@@ -242,7 +242,7 @@
       "day_high": 1849.0,
       "movement": 6.66,
       "candle_high": 1849.0,
-      "current_volume": 637283
+      "current_volume": 650720
     },
     {
       "date": "2026-12-18",
@@ -260,7 +260,7 @@
       "day_high": 1478.0,
       "movement": 5.87,
       "candle_high": 1478.0,
-      "current_volume": 1200786
+      "current_volume": 1239199
     },
     {
       "date": "2026-12-18",
@@ -269,7 +269,7 @@
       "day_high": 2358.6,
       "movement": 5.71,
       "candle_high": 2358.6,
-      "current_volume": 779376
+      "current_volume": 801575
     },
     {
       "date": "2026-12-18",
@@ -278,7 +278,7 @@
       "day_high": 356.0,
       "movement": 4.92,
       "candle_high": 356.0,
-      "current_volume": 512771
+      "current_volume": 514911
     },
     {
       "date": "2026-12-18",
@@ -287,7 +287,7 @@
       "day_high": 538.55,
       "movement": 4.73,
       "candle_high": 538.55,
-      "current_volume": 514296
+      "current_volume": 536322
     },
     {
       "date": "2026-12-18",
@@ -296,7 +296,7 @@
       "day_high": 2344.6,
       "movement": 4.63,
       "candle_high": 2344.6,
-      "current_volume": 818226
+      "current_volume": 869516
     },
     {
       "date": "2026-12-18",
@@ -314,7 +314,7 @@
       "day_high": 800.0,
       "movement": 4.51,
       "candle_high": 800.0,
-      "current_volume": 882282
+      "current_volume": 951050
     },
     {
       "date": "2026-12-18",
@@ -332,7 +332,7 @@
       "day_high": 798.75,
       "movement": 3.75,
       "candle_high": 798.75,
-      "current_volume": 1086480
+      "current_volume": 1237751
     },
     {
       "date": "2026-12-18",
@@ -377,7 +377,7 @@
       "day_high": 274.81,
       "movement": 3.31,
       "candle_high": 274.81,
-      "current_volume": 2757499
+      "current_volume": 2790986
     },
     {
       "date": "2026-12-18",
@@ -422,7 +422,7 @@
       "day_high": 2720.0,
       "movement": 13.62,
       "candle_high": 2720.0,
-      "current_volume": 4495125
+      "current_volume": 4384065
     },
     {
       "date": "2026-12-17",
@@ -467,7 +467,7 @@
       "day_high": 1565.6,
       "movement": 7.16,
       "candle_high": 1565.6,
-      "current_volume": 1703215
+      "current_volume": 1644635
     },
     {
       "date": "2026-12-17",
@@ -476,7 +476,7 @@
       "day_high": 1971.8,
       "movement": 6.81,
       "candle_high": 1971.8,
-      "current_volume": 626040
+      "current_volume": 624121
     },
     {
       "date": "2026-12-17",
@@ -548,7 +548,7 @@
       "day_high": 1400.0,
       "movement": 4.09,
       "candle_high": 1400.0,
-      "current_volume": 620166
+      "current_volume": 605474
     },
     {
       "date": "2026-12-17",
@@ -557,7 +557,7 @@
       "day_high": 570.9,
       "movement": 3.89,
       "candle_high": 570.9,
-      "current_volume": 919816
+      "current_volume": 833731
     },
     {
       "date": "2026-12-17",
@@ -1016,7 +1016,7 @@
       "day_high": 680.15,
       "movement": 18.29,
       "candle_high": 680.15,
-      "current_volume": 11643777
+      "current_volume": 11770216
     },
     {
       "date": "2026-12-08",
@@ -1025,7 +1025,7 @@
       "day_high": 308.15,
       "movement": 16.52,
       "candle_high": 308.15,
-      "current_volume": 1540606
+      "current_volume": 1540718
     },
     {
       "date": "2026-12-08",
@@ -1034,7 +1034,7 @@
       "day_high": 689.9,
       "movement": 8.65,
       "candle_high": 689.9,
-      "current_volume": 5080001
+      "current_volume": 5589414
     },
     {
       "date": "2026-12-08",
@@ -1052,7 +1052,7 @@
       "day_high": 556.05,
       "movement": 6.3,
       "candle_high": 556.05,
-      "current_volume": 1471338
+      "current_volume": 1496616
     },
     {
       "date": "2026-12-08",
@@ -1061,7 +1061,7 @@
       "day_high": 478.35,
       "movement": 5.13,
       "candle_high": 478.35,
-      "current_volume": 670447
+      "current_volume": 735879
     },
     {
       "date": "2026-12-08",
@@ -1070,7 +1070,7 @@
       "day_high": 1525.9,
       "movement": 5.12,
       "candle_high": 1525.9,
-      "current_volume": 509108
+      "current_volume": 516010
     },
     {
       "date": "2026-12-08",
@@ -1079,7 +1079,7 @@
       "day_high": 589.0,
       "movement": 3.88,
       "candle_high": 589.0,
-      "current_volume": 920389
+      "current_volume": 951910
     },
     {
       "date": "2026-12-08",
@@ -1088,7 +1088,7 @@
       "day_high": 469.95,
       "movement": 3.74,
       "candle_high": 469.95,
-      "current_volume": 1924086
+      "current_volume": 2004075
     },
     {
       "date": "2026-12-08",
@@ -1097,7 +1097,7 @@
       "day_high": 899.0,
       "movement": 3.45,
       "candle_high": 899.0,
-      "current_volume": 575810
+      "current_volume": 586133
     },
     {
       "date": "2026-12-07",
@@ -1115,7 +1115,7 @@
       "day_high": 349.25,
       "movement": 7.23,
       "candle_high": 349.25,
-      "current_volume": 1482693
+      "current_volume": 1417434
     },
     {
       "date": "2026-12-07",
@@ -1124,7 +1124,7 @@
       "day_high": 1195.9,
       "movement": 6.12,
       "candle_high": 1195.9,
-      "current_volume": 1728682
+      "current_volume": 1642901
     },
     {
       "date": "2026-12-07",
@@ -1142,7 +1142,7 @@
       "day_high": 590.95,
       "movement": 5.15,
       "candle_high": 590.95,
-      "current_volume": 1553466
+      "current_volume": 1498454
     },
     {
       "date": "2026-12-07",
@@ -1196,7 +1196,7 @@
       "day_high": 419.25,
       "movement": 8.57,
       "candle_high": 419.25,
-      "current_volume": 2631464
+      "current_volume": 2626820
     },
     {
       "date": "2026-12-04",
@@ -1205,16 +1205,7 @@
       "day_high": 714.0,
       "movement": 8.17,
       "candle_high": 714.0,
-      "current_volume": 8207623
-    },
-    {
-      "date": "2026-12-04",
-      "symbol": "EMUDHRA",
-      "open": 410.0,
-      "day_high": 442.65,
-      "movement": 7.96,
-      "candle_high": 442.65,
-      "current_volume": 924044
+      "current_volume": 8510180
     },
     {
       "date": "2026-12-04",
@@ -1223,7 +1214,7 @@
       "day_high": 482.8,
       "movement": 5.7,
       "candle_high": 482.8,
-      "current_volume": 5487852
+      "current_volume": 5366894
     },
     {
       "date": "2026-12-04",
@@ -1241,7 +1232,7 @@
       "day_high": 436.35,
       "movement": 5.33,
       "candle_high": 436.35,
-      "current_volume": 8086004
+      "current_volume": 7997213
     },
     {
       "date": "2026-12-04",
@@ -1259,7 +1250,7 @@
       "day_high": 408.6,
       "movement": 4.64,
       "candle_high": 408.6,
-      "current_volume": 561919
+      "current_volume": 536146
     },
     {
       "date": "2026-12-04",
@@ -1268,7 +1259,7 @@
       "day_high": 595.0,
       "movement": 4.4,
       "candle_high": 595.0,
-      "current_volume": 818018
+      "current_volume": 830981
     },
     {
       "date": "2026-12-04",
@@ -1277,7 +1268,7 @@
       "day_high": 853.3,
       "movement": 4.04,
       "candle_high": 853.3,
-      "current_volume": 543783
+      "current_volume": 553743
     },
     {
       "date": "2026-12-04",
@@ -1286,7 +1277,7 @@
       "day_high": 300.3,
       "movement": 3.89,
       "candle_high": 300.3,
-      "current_volume": 627656
+      "current_volume": 651570
     },
     {
       "date": "2026-12-04",
@@ -1340,7 +1331,7 @@
       "day_high": 763.0,
       "movement": 6.17,
       "candle_high": 763.0,
-      "current_volume": 1320328
+      "current_volume": 1274466
     },
     {
       "date": "2026-12-03",
@@ -1349,7 +1340,7 @@
       "day_high": 1748.8,
       "movement": 5.99,
       "candle_high": 1748.8,
-      "current_volume": 524716
+      "current_volume": 504097
     },
     {
       "date": "2026-12-03",
@@ -1358,7 +1349,7 @@
       "day_high": 469.25,
       "movement": 5.89,
       "candle_high": 469.25,
-      "current_volume": 682560
+      "current_volume": 671019
     },
     {
       "date": "2026-12-03",
@@ -1376,7 +1367,7 @@
       "day_high": 775.0,
       "movement": 4.59,
       "candle_high": 775.0,
-      "current_volume": 1114140
+      "current_volume": 1087143
     },
     {
       "date": "2026-12-03",
@@ -1385,7 +1376,7 @@
       "day_high": 1520.0,
       "movement": 3.87,
       "candle_high": 1520.0,
-      "current_volume": 863023
+      "current_volume": 847016
     },
     {
       "date": "2026-12-03",
@@ -1403,7 +1394,7 @@
       "day_high": 403.05,
       "movement": 3.65,
       "candle_high": 403.05,
-      "current_volume": 1157192
+      "current_volume": 1117126
     },
     {
       "date": "2026-12-03",
@@ -1412,7 +1403,7 @@
       "day_high": 1402.0,
       "movement": 3.39,
       "candle_high": 1402.0,
-      "current_volume": 865261
+      "current_volume": 838990
     },
     {
       "date": "2026-12-03",
@@ -1421,7 +1412,7 @@
       "day_high": 681.05,
       "movement": 3.31,
       "candle_high": 681.05,
-      "current_volume": 595152
+      "current_volume": 594765
     },
     {
       "date": "2026-12-02",
@@ -1439,7 +1430,7 @@
       "day_high": 1525.5,
       "movement": 7.43,
       "candle_high": 1525.5,
-      "current_volume": 1435626
+      "current_volume": 1524004
     },
     {
       "date": "2026-12-02",
@@ -1448,7 +1439,7 @@
       "day_high": 455.75,
       "movement": 7.01,
       "candle_high": 455.75,
-      "current_volume": 1941166
+      "current_volume": 1844835
     },
     {
       "date": "2026-12-02",
@@ -1475,7 +1466,7 @@
       "day_high": 554.4,
       "movement": 4.21,
       "candle_high": 554.4,
-      "current_volume": 1981232
+      "current_volume": 4013515
     },
     {
       "date": "2026-12-02",
@@ -1484,7 +1475,7 @@
       "day_high": 674.85,
       "movement": 3.83,
       "candle_high": 674.85,
-      "current_volume": 2030625
+      "current_volume": 2064321
     },
     {
       "date": "2026-12-01",
@@ -1493,7 +1484,7 @@
       "day_high": 332.85,
       "movement": 17.04,
       "candle_high": 332.85,
-      "current_volume": 44228209
+      "current_volume": 43864423
     },
     {
       "date": "2026-12-01",
@@ -1520,7 +1511,7 @@
       "day_high": 304.3,
       "movement": 7.0,
       "candle_high": 304.3,
-      "current_volume": 1927270
+      "current_volume": 1878670
     },
     {
       "date": "2026-12-01",
@@ -1547,7 +1538,7 @@
       "day_high": 940.0,
       "movement": 4.91,
       "candle_high": 940.0,
-      "current_volume": 1198899
+      "current_volume": 1131008
     },
     {
       "date": "2026-12-01",
@@ -1556,7 +1547,7 @@
       "day_high": 1329.0,
       "movement": 3.84,
       "candle_high": 1329.0,
-      "current_volume": 815209
+      "current_volume": 786835
     },
     {
       "date": "2026-12-01",
@@ -1583,7 +1574,7 @@
       "day_high": 668.75,
       "movement": 3.52,
       "candle_high": 668.75,
-      "current_volume": 1294658
+      "current_volume": 1203525
     },
     {
       "date": "2026-12-01",
@@ -1592,7 +1583,7 @@
       "day_high": 615.0,
       "movement": 3.36,
       "candle_high": 615.0,
-      "current_volume": 816893
+      "current_volume": 777578
     },
     {
       "date": "2026-11-30",
@@ -1646,7 +1637,7 @@
       "day_high": 618.3,
       "movement": 5.82,
       "candle_high": 618.3,
-      "current_volume": 806173
+      "current_volume": 835590
     },
     {
       "date": "2026-11-30",
@@ -1907,7 +1898,7 @@
       "day_high": 1365.0,
       "movement": 3.17,
       "candle_high": 1365.0,
-      "current_volume": 542480
+      "current_volume": 590612
     },
     {
       "date": "2026-11-30",
@@ -1970,7 +1961,7 @@
       "day_high": 825.7,
       "movement": 18.04,
       "candle_high": 825.7,
-      "current_volume": 22013580
+      "current_volume": 21936789
     },
     {
       "date": "2026-11-27",
@@ -2006,7 +1997,7 @@
       "day_high": 1313.3,
       "movement": 7.21,
       "candle_high": 1313.3,
-      "current_volume": 1500028
+      "current_volume": 1591601
     },
     {
       "date": "2026-11-27",
@@ -2015,7 +2006,7 @@
       "day_high": 368.7,
       "movement": 7.1,
       "candle_high": 368.7,
-      "current_volume": 775948
+      "current_volume": 763239
     },
     {
       "date": "2026-11-27",
@@ -2024,7 +2015,7 @@
       "day_high": 1294.1,
       "movement": 7.1,
       "candle_high": 1294.1,
-      "current_volume": 1475290
+      "current_volume": 1365851
     },
     {
       "date": "2026-11-27",
@@ -2042,7 +2033,7 @@
       "day_high": 618.85,
       "movement": 4.91,
       "candle_high": 618.85,
-      "current_volume": 2928479
+      "current_volume": 2758060
     },
     {
       "date": "2026-11-27",
@@ -2051,7 +2042,7 @@
       "day_high": 679.2,
       "movement": 4.71,
       "candle_high": 679.2,
-      "current_volume": 1739431
+      "current_volume": 1764580
     },
     {
       "date": "2026-11-27",
@@ -2060,7 +2051,7 @@
       "day_high": 301.9,
       "movement": 4.1,
       "candle_high": 301.9,
-      "current_volume": 1822118
+      "current_volume": 1765506
     },
     {
       "date": "2026-11-27",
@@ -2069,7 +2060,7 @@
       "day_high": 402.5,
       "movement": 3.84,
       "candle_high": 402.5,
-      "current_volume": 1292865
+      "current_volume": 1222707
     },
     {
       "date": "2026-11-27",
@@ -2105,7 +2096,7 @@
       "day_high": 1530.0,
       "movement": 6.49,
       "candle_high": 1530.0,
-      "current_volume": 595224
+      "current_volume": 612324
     },
     {
       "date": "2026-11-26",
@@ -2267,7 +2258,7 @@
       "day_high": 516.7,
       "movement": 19.32,
       "candle_high": 516.7,
-      "current_volume": 5265943
+      "current_volume": 5265869
     },
     {
       "date": "2026-11-20",
@@ -2294,7 +2285,7 @@
       "day_high": 1105.9,
       "movement": 8.57,
       "candle_high": 1105.9,
-      "current_volume": 1824878
+      "current_volume": 1834428
     },
     {
       "date": "2026-11-20",
@@ -2303,7 +2294,7 @@
       "day_high": 781.8,
       "movement": 6.25,
       "candle_high": 781.8,
-      "current_volume": 2570292
+      "current_volume": 2640014
     },
     {
       "date": "2026-11-20",
@@ -2321,7 +2312,7 @@
       "day_high": 295.16,
       "movement": 4.44,
       "candle_high": 295.16,
-      "current_volume": 626513
+      "current_volume": 598390
     },
     {
       "date": "2026-11-20",
@@ -2330,7 +2321,7 @@
       "day_high": 1435.1,
       "movement": 3.3,
       "candle_high": 1435.1,
-      "current_volume": 2008668
+      "current_volume": 2008715
     },
     {
       "date": "2026-11-20",
@@ -2339,7 +2330,7 @@
       "day_high": 458.5,
       "movement": 3.03,
       "candle_high": 458.5,
-      "current_volume": 5017825
+      "current_volume": 4795851
     },
     {
       "date": "2026-11-20",
@@ -2357,7 +2348,7 @@
       "day_high": 993.3,
       "movement": 19.22,
       "candle_high": 993.3,
-      "current_volume": 5090595
+      "current_volume": 5088920
     },
     {
       "date": "2026-11-19",
@@ -2366,7 +2357,7 @@
       "day_high": 826.3,
       "movement": 16.97,
       "candle_high": 826.3,
-      "current_volume": 5689629
+      "current_volume": 5687642
     },
     {
       "date": "2026-11-19",
@@ -2375,7 +2366,7 @@
       "day_high": 366.75,
       "movement": 6.92,
       "candle_high": 366.75,
-      "current_volume": 1585109
+      "current_volume": 1575804
     },
     {
       "date": "2026-11-19",
@@ -2384,7 +2375,7 @@
       "day_high": 318.85,
       "movement": 5.58,
       "candle_high": 318.85,
-      "current_volume": 1252993
+      "current_volume": 1215474
     },
     {
       "date": "2026-11-19",
@@ -2393,7 +2384,7 @@
       "day_high": 315.0,
       "movement": 5.35,
       "candle_high": 315.0,
-      "current_volume": 8212171
+      "current_volume": 8082115
     },
     {
       "date": "2026-11-19",
@@ -2447,7 +2438,7 @@
       "day_high": 809.2,
       "movement": 4.02,
       "candle_high": 809.2,
-      "current_volume": 1023467
+      "current_volume": 1065596
     },
     {
       "date": "2026-11-19",
@@ -2456,7 +2447,7 @@
       "day_high": 635.0,
       "movement": 3.87,
       "candle_high": 635.0,
-      "current_volume": 744987
+      "current_volume": 721334
     },
     {
       "date": "2026-11-19",
@@ -2483,7 +2474,16 @@
       "day_high": 425.5,
       "movement": 3.28,
       "candle_high": 425.5,
-      "current_volume": 904117
+      "current_volume": 930251
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "NAZARA",
+      "open": 414.4,
+      "day_high": 428.0,
+      "movement": 3.28,
+      "candle_high": 428.0,
+      "current_volume": 554871
     },
     {
       "date": "2026-11-18",
@@ -2510,7 +2510,7 @@
       "day_high": 382.65,
       "movement": 12.35,
       "candle_high": 382.65,
-      "current_volume": 19722102
+      "current_volume": 19899052
     },
     {
       "date": "2026-11-18",
@@ -2798,7 +2798,7 @@
       "day_high": 994.7,
       "movement": 17.02,
       "candle_high": 994.7,
-      "current_volume": 3309942
+      "current_volume": 3363505
     },
     {
       "date": "2026-11-13",
@@ -2816,7 +2816,7 @@
       "day_high": 1305.8,
       "movement": 8.37,
       "candle_high": 1305.8,
-      "current_volume": 1695221
+      "current_volume": 1728157
     },
     {
       "date": "2026-11-13",
@@ -2834,7 +2834,7 @@
       "day_high": 424.0,
       "movement": 4.11,
       "candle_high": 424.0,
-      "current_volume": 595236
+      "current_volume": 630540
     },
     {
       "date": "2026-11-13",
@@ -2852,7 +2852,7 @@
       "day_high": 414.0,
       "movement": 19.31,
       "candle_high": 414.0,
-      "current_volume": 9194974
+      "current_volume": 9194478
     },
     {
       "date": "2026-11-12",
@@ -2870,7 +2870,7 @@
       "day_high": 1098.75,
       "movement": 12.69,
       "candle_high": 1098.75,
-      "current_volume": 4543310
+      "current_volume": 4506922
     },
     {
       "date": "2026-11-12",
@@ -2879,7 +2879,7 @@
       "day_high": 471.3,
       "movement": 10.08,
       "candle_high": 471.3,
-      "current_volume": 1841065
+      "current_volume": 1801453
     },
     {
       "date": "2026-11-12",
@@ -2888,7 +2888,7 @@
       "day_high": 1019.0,
       "movement": 9.87,
       "candle_high": 1019.0,
-      "current_volume": 1779915
+      "current_volume": 1764684
     },
     {
       "date": "2026-11-12",
@@ -2942,7 +2942,7 @@
       "day_high": 1005.0,
       "movement": 6.62,
       "candle_high": 1005.0,
-      "current_volume": 915313
+      "current_volume": 898088
     },
     {
       "date": "2026-11-12",
@@ -2960,7 +2960,7 @@
       "day_high": 277.0,
       "movement": 5.52,
       "candle_high": 277.0,
-      "current_volume": 3874877
+      "current_volume": 3801180
     },
     {
       "date": "2026-11-12",
@@ -2969,7 +2969,7 @@
       "day_high": 575.0,
       "movement": 5.5,
       "candle_high": 575.0,
-      "current_volume": 1029362
+      "current_volume": 984526
     },
     {
       "date": "2026-11-12",
@@ -2996,7 +2996,7 @@
       "day_high": 767.0,
       "movement": 5.02,
       "candle_high": 767.0,
-      "current_volume": 736498
+      "current_volume": 720187
     },
     {
       "date": "2026-11-12",
@@ -3023,7 +3023,7 @@
       "day_high": 1658.7,
       "movement": 4.4,
       "candle_high": 1658.7,
-      "current_volume": 929704
+      "current_volume": 916375
     },
     {
       "date": "2026-11-12",
@@ -3032,7 +3032,7 @@
       "day_high": 460.0,
       "movement": 4.39,
       "candle_high": 460.0,
-      "current_volume": 1041864
+      "current_volume": 1022148
     },
     {
       "date": "2026-11-12",
@@ -3050,7 +3050,7 @@
       "day_high": 340.0,
       "movement": 4.29,
       "candle_high": 340.0,
-      "current_volume": 667492
+      "current_volume": 663782
     },
     {
       "date": "2026-11-12",
@@ -3068,7 +3068,7 @@
       "day_high": 672.0,
       "movement": 4.11,
       "candle_high": 672.0,
-      "current_volume": 720803
+      "current_volume": 620093
     },
     {
       "date": "2026-11-12",
@@ -3158,7 +3158,7 @@
       "day_high": 769.9,
       "movement": 6.28,
       "candle_high": 769.9,
-      "current_volume": 2160986
+      "current_volume": 2269592
     },
     {
       "date": "2026-11-11",
@@ -3167,7 +3167,7 @@
       "day_high": 431.5,
       "movement": 5.85,
       "candle_high": 431.5,
-      "current_volume": 981268
+      "current_volume": 1000372
     },
     {
       "date": "2026-11-11",
@@ -3626,7 +3626,7 @@
       "day_high": 2132.0,
       "movement": 7.24,
       "candle_high": 2132.0,
-      "current_volume": 723475
+      "current_volume": 754697
     },
     {
       "date": "2026-11-05",
@@ -3662,7 +3662,7 @@
       "day_high": 495.0,
       "movement": 17.63,
       "candle_high": 495.0,
-      "current_volume": 5766150
+      "current_volume": 5588414
     },
     {
       "date": "2026-11-04",
@@ -3698,7 +3698,7 @@
       "day_high": 541.8,
       "movement": 14.06,
       "candle_high": 541.8,
-      "current_volume": 1750286
+      "current_volume": 1749935
     },
     {
       "date": "2026-11-04",
@@ -3851,7 +3851,7 @@
       "day_high": 1122.0,
       "movement": 6.93,
       "candle_high": 1122.0,
-      "current_volume": 2373910
+      "current_volume": 2271357
     },
     {
       "date": "2026-11-04",
@@ -3869,7 +3869,7 @@
       "day_high": 519.35,
       "movement": 6.84,
       "candle_high": 519.35,
-      "current_volume": 2027111
+      "current_volume": 2025356
     },
     {
       "date": "2026-11-04",
@@ -3941,7 +3941,7 @@
       "day_high": 2963.0,
       "movement": 5.65,
       "candle_high": 2963.0,
-      "current_volume": 615636
+      "current_volume": 575311
     },
     {
       "date": "2026-11-04",
@@ -3968,7 +3968,7 @@
       "day_high": 4265.0,
       "movement": 5.28,
       "candle_high": 4265.0,
-      "current_volume": 808698
+      "current_volume": 768788
     },
     {
       "date": "2026-11-04",
@@ -3986,7 +3986,7 @@
       "day_high": 4754.4,
       "movement": 5.18,
       "candle_high": 4754.4,
-      "current_volume": 1275958
+      "current_volume": 1194308
     },
     {
       "date": "2026-11-04",
@@ -4004,7 +4004,7 @@
       "day_high": 2427.0,
       "movement": 4.95,
       "candle_high": 2427.0,
-      "current_volume": 908004
+      "current_volume": 860298
     },
     {
       "date": "2026-11-04",
@@ -4013,7 +4013,7 @@
       "day_high": 263.7,
       "movement": 4.91,
       "candle_high": 263.7,
-      "current_volume": 5058333
+      "current_volume": 5001694
     },
     {
       "date": "2026-11-04",
@@ -4058,7 +4058,7 @@
       "day_high": 2408.0,
       "movement": 4.31,
       "candle_high": 2408.0,
-      "current_volume": 667212
+      "current_volume": 639107
     },
     {
       "date": "2026-11-04",
@@ -4112,7 +4112,7 @@
       "day_high": 777.0,
       "movement": 3.6,
       "candle_high": 777.0,
-      "current_volume": 570536
+      "current_volume": 566711
     },
     {
       "date": "2026-11-04",
@@ -4121,15 +4121,15 @@
       "day_high": 4396.5,
       "movement": 3.59,
       "candle_high": 4396.5,
-      "current_volume": 637045
+      "current_volume": 606382
     },
     {
       "date": "2026-11-04",
       "symbol": "INTELLECT",
       "open": 514.05,
-      "day_high": 531.9,
-      "movement": 3.47,
-      "candle_high": 531.9,
+      "day_high": 531.8,
+      "movement": 3.45,
+      "candle_high": 531.8,
       "current_volume": 1123772
     },
     {
@@ -4139,7 +4139,7 @@
       "day_high": 935.8,
       "movement": 3.42,
       "candle_high": 935.8,
-      "current_volume": 5449517
+      "current_volume": 5108600
     },
     {
       "date": "2026-11-04",
@@ -4148,7 +4148,7 @@
       "day_high": 409.8,
       "movement": 3.42,
       "candle_high": 409.8,
-      "current_volume": 6147166
+      "current_volume": 5649962
     },
     {
       "date": "2026-11-04",
@@ -4166,7 +4166,7 @@
       "day_high": 927.15,
       "movement": 3.21,
       "candle_high": 927.15,
-      "current_volume": 3827536
+      "current_volume": 3746817
     },
     {
       "date": "2026-11-04",
@@ -4184,7 +4184,7 @@
       "day_high": 366.35,
       "movement": 3.1,
       "candle_high": 366.35,
-      "current_volume": 3992516
+      "current_volume": 3723211
     },
     {
       "date": "2026-11-04",
@@ -4319,7 +4319,7 @@
       "day_high": 333.95,
       "movement": 13.67,
       "candle_high": 333.95,
-      "current_volume": 8352875
+      "current_volume": 8703814
     },
     {
       "date": "2026-11-02",
@@ -4337,7 +4337,7 @@
       "day_high": 324.8,
       "movement": 6.58,
       "candle_high": 324.8,
-      "current_volume": 802203
+      "current_volume": 826638
     },
     {
       "date": "2026-11-02",
@@ -4352,10 +4352,10 @@
       "date": "2026-11-02",
       "symbol": "KPIGREEN",
       "open": 273.1,
-      "day_high": 288.3,
-      "movement": 5.57,
-      "candle_high": 288.3,
-      "current_volume": 698591
+      "day_high": 288.9,
+      "movement": 5.79,
+      "candle_high": 288.9,
+      "current_volume": 710052
     },
     {
       "date": "2026-11-02",
@@ -4409,7 +4409,7 @@
       "day_high": 427.1,
       "movement": 3.75,
       "candle_high": 427.1,
-      "current_volume": 1594635
+      "current_volume": 1658245
     },
     {
       "date": "2026-11-02",
@@ -4421,13 +4421,22 @@
       "current_volume": 11357066
     },
     {
+      "date": "2026-11-02",
+      "symbol": "HINDCOPPER",
+      "open": 399.85,
+      "day_high": 411.9,
+      "movement": 3.01,
+      "candle_high": 411.9,
+      "current_volume": 4068516
+    },
+    {
       "date": "2026-10-30",
       "symbol": "BOROLTD",
       "open": 251.65,
       "day_high": 286.4,
       "movement": 13.81,
       "candle_high": 286.4,
-      "current_volume": 15837662
+      "current_volume": 15706975
     },
     {
       "date": "2026-10-30",
@@ -4445,7 +4454,7 @@
       "day_high": 1568.0,
       "movement": 4.57,
       "candle_high": 1568.0,
-      "current_volume": 1261900
+      "current_volume": 1238031
     },
     {
       "date": "2026-10-30",
@@ -4463,7 +4472,7 @@
       "day_high": 543.05,
       "movement": 4.11,
       "candle_high": 543.05,
-      "current_volume": 805813
+      "current_volume": 748285
     },
     {
       "date": "2026-10-30",
@@ -4490,7 +4499,7 @@
       "day_high": 744.0,
       "movement": 13.89,
       "candle_high": 744.0,
-      "current_volume": 2156519
+      "current_volume": 2147773
     },
     {
       "date": "2026-10-29",
@@ -4508,7 +4517,7 @@
       "day_high": 328.4,
       "movement": 6.66,
       "candle_high": 328.4,
-      "current_volume": 14500271
+      "current_volume": 14442623
     },
     {
       "date": "2026-10-29",
@@ -4517,7 +4526,7 @@
       "day_high": 524.0,
       "movement": 6.04,
       "candle_high": 524.0,
-      "current_volume": 954268
+      "current_volume": 909192
     },
     {
       "date": "2026-10-29",
@@ -4535,7 +4544,7 @@
       "day_high": 1298.6,
       "movement": 5.44,
       "candle_high": 1298.6,
-      "current_volume": 755231
+      "current_volume": 749539
     },
     {
       "date": "2026-10-29",
@@ -4562,7 +4571,7 @@
       "day_high": 1110.0,
       "movement": 4.83,
       "candle_high": 1110.0,
-      "current_volume": 1124325
+      "current_volume": 1041089
     },
     {
       "date": "2026-10-29",
@@ -4589,7 +4598,7 @@
       "day_high": 675.95,
       "movement": 4.04,
       "candle_high": 675.95,
-      "current_volume": 1322574
+      "current_volume": 1298596
     },
     {
       "date": "2026-10-29",
@@ -4599,6 +4608,15 @@
       "movement": 3.72,
       "candle_high": 1045.8,
       "current_volume": 1333758
+    },
+    {
+      "date": "2026-10-29",
+      "symbol": "BAJAJCON",
+      "open": 379.3,
+      "day_high": 392.5,
+      "movement": 3.48,
+      "candle_high": 392.5,
+      "current_volume": 500448
     },
     {
       "date": "2026-10-29",
@@ -4634,7 +4652,7 @@
       "day_high": 306.9,
       "movement": 20.35,
       "candle_high": 306.9,
-      "current_volume": 6992586
+      "current_volume": 6994240
     },
     {
       "date": "2026-10-28",
@@ -4670,7 +4688,7 @@
       "day_high": 798.95,
       "movement": 7.97,
       "candle_high": 798.95,
-      "current_volume": 1581815
+      "current_volume": 1624850
     },
     {
       "date": "2026-10-28",
