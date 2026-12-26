@@ -4,179 +4,53 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSE Green Marubozu Breakout Screener</title>
-
+<title>NSE Green Marubozu Breakout</title>
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- padding:12px;
- background:#0b1220;
- color:#e8eef7;
- font-family:Arial,sans-serif;
- font-size:14px;
-}
-
+body{margin:0;padding:12px;background:#0b1220;color:#e8eef7;font-family:Arial,sans-serif;font-size:14px}
 .wrap{max-width:1050px;margin:auto}
-
 h2{font-size:21px;margin:4px 0 5px}
 .sub{color:#91a2b9;font-size:12px;margin-bottom:16px}
-
-.panel{
- background:#121d2e;
- border:1px solid #26364d;
- border-radius:10px;
- padding:13px;
- margin-bottom:12px;
-}
-
-.controls{
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
- gap:10px;
- align-items:end;
-}
-
-label{
- display:block;
- color:#aab8ca;
- font-size:12px;
- margin-bottom:6px;
-}
-
-select,button{
- width:100%;
- padding:11px 9px;
- border:1px solid #34465e;
- border-radius:6px;
- background:#0b1728;
- color:white;
- font-size:14px;
-}
-
-button{
- background:#20bd83;
- color:#06251a;
- border:0;
- font-weight:bold;
- cursor:pointer;
-}
-
+.panel{background:#121d2e;border:1px solid #26364d;border-radius:9px;padding:13px;margin-bottom:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+label{display:block;color:#aab8ca;font-size:12px;margin-bottom:6px}
+select,button{width:100%;padding:11px 9px;border:1px solid #34465e;border-radius:6px;background:#0b1728;color:white;font-size:14px}
+button{background:#20bd83;color:#06251a;border:0;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.55}
-
-.status{
- margin-top:12px;
- color:#aab8ca;
- font-size:12px;
- line-height:1.6;
-}
-
-.progress{
- height:5px;
- background:#26364d;
- margin-top:10px;
- border-radius:5px;
- overflow:hidden;
-}
-
-#bar{
- height:100%;
- width:0%;
- background:#20bd83;
-}
-
-.stats{
- display:flex;
- gap:22px;
- flex-wrap:wrap;
- margin-top:12px;
- font-size:12px;
- color:#9aabc0;
-}
-
-.stats strong{
- color:white;
- margin-left:4px;
-}
-
-.results-title{
- font-size:15px;
- font-weight:bold;
- margin-bottom:10px;
-}
-
+.status{margin-top:12px;color:#aab8ca;font-size:12px;line-height:1.6}
+.progress{height:5px;background:#26364d;margin-top:10px;border-radius:5px;overflow:hidden}
+#bar{height:100%;width:0%;background:#20bd83}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#9aabc0}
+.stats strong{color:white;margin-left:4px}
+.results-title{font-size:15px;font-weight:bold;margin-bottom:10px}
 .tablewrap{width:100%;overflow-x:auto}
-
-table{
- width:100%;
- border-collapse:collapse;
- table-layout:fixed;
-}
-
-th,td{
- padding:12px 5px;
- border-bottom:1px solid #26364d;
- text-align:left;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
-}
-
-th{
- color:#9aabc0;
- font-size:11px;
- font-weight:600;
- background:#182840;
-}
-
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th,td{padding:12px 5px;border-bottom:1px solid #26364d;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+th{color:#9aabc0;font-size:11px;font-weight:600;background:#182840}
 th:nth-child(1),td:nth-child(1){width:34%}
 th:nth-child(2),td:nth-child(2){width:24%}
 th:nth-child(3),td:nth-child(3){width:26%}
 th:nth-child(4),td:nth-child(4){width:16%}
-
-td:first-child{
- color:#20d89a;
- font-weight:bold;
-}
-
-td:nth-child(2){
- font-weight:600;
-}
-
-td:nth-child(4){
- text-align:center;
-}
-
-.empty{
- text-align:center;
- color:#9aabc0;
- padding:25px 5px;
- font-weight:normal;
-}
-
-.note{
- color:#899bb2;
- font-size:11px;
- line-height:1.6;
-}
-
+td:first-child{color:#20d89a;font-weight:bold}
+td:nth-child(2){font-weight:600}
+td:nth-child(4){text-align:center}
+.empty{text-align:center;color:#9aabc0;padding:25px 5px}
+.note{color:#899bb2;font-size:11px;line-height:1.6}
 @media(max-width:480px){
- body{padding:9px}
- .panel{padding:10px}
- h2{font-size:19px}
- .controls{gap:8px}
- select,button{font-size:12px;padding:10px 5px}
- th,td{padding:12px 4px;font-size:12px}
- th{font-size:10px}
- th:nth-child(1),td:nth-child(1){width:30%}
- th:nth-child(2),td:nth-child(2){width:25%}
- th:nth-child(3),td:nth-child(3){width:29%}
- th:nth-child(4),td:nth-child(4){width:16%}
+body{padding:9px}
+.panel{padding:10px}
+h2{font-size:19px}
+.controls{gap:8px}
+select,button{font-size:12px;padding:10px 5px}
+th,td{padding:12px 4px;font-size:12px}
+th{font-size:10px}
+th:nth-child(1),td:nth-child(1){width:30%}
+th:nth-child(2),td:nth-child(2){width:25%}
+th:nth-child(3),td:nth-child(3){width:29%}
+th:nth-child(4),td:nth-child(4){width:16%}
 }
 </style>
 </head>
-
 <body>
 <div class="wrap">
 
@@ -184,133 +58,115 @@ td:nth-child(4){
 <div class="sub">NSE EQUITY · MANUAL SCAN · COMPLETED CANDLES</div>
 
 <div class="panel">
+<div class="controls">
+<div>
+<label>TIMEFRAME</label>
+<select id="timeframe">
+<option value="60" selected>1 Hour</option>
+<option value="1d">1 Day</option>
+</select>
+</div>
+<div>
+<label>MARUBOZU STRENGTH</label>
+<select id="strength">
+<option value="0.8" selected>0.8 (80%)</option>
+<option value="0.9">0.9 (90%)</option>
+</select>
+</div>
+<div>
+<label>LOOKBACK</label>
+<select id="lookback">
+<option value="3" selected>3 Days</option>
+<option value="10">10 Days</option>
+<option value="45">45 Days</option>
+<option value="90">90 Days</option>
+<option value="180">180 Days</option>
+</select>
+</div>
+</div>
 
- <div class="controls">
+<div style="margin-top:12px">
+<button id="scanBtn" onclick="toggleScan()">SCAN NOW</button>
+</div>
 
-  <div>
-   <label>TIMEFRAME</label>
-   <select id="timeframe">
-    <option value="60" selected>1 Hour</option>
-    <option value="1d">1 Day</option>
-   </select>
-  </div>
+<div class="status" id="status">Ready. Press SCAN NOW to scan NSE stocks.</div>
+<div class="progress"><div id="bar"></div></div>
 
-  <div>
-   <label>MARUBOZU STRENGTH</label>
-   <select id="strength">
-    <option value="0.8" selected>0.8 (80%)</option>
-    <option value="0.9">0.9 (90%)</option>
-   </select>
-  </div>
-
-  <div>
-   <label>LOOKBACK</label>
-   <select id="lookback">
-    <option value="3" selected>3 Days</option>
-    <option value="10">10 Days</option>
-    <option value="45">45 Days</option>
-    <option value="90">90 Days</option>
-    <option value="180">180 Days</option>
-   </select>
-  </div>
-
- </div>
-
- <div style="margin-top:12px">
-  <button id="scanBtn" onclick="toggleScan()">SCAN NOW</button>
- </div>
-
- <div class="status" id="status">
-  Ready. Press SCAN NOW to scan NSE stocks.
- </div>
-
- <div class="progress">
-  <div id="bar"></div>
- </div>
-
- <div class="stats">
-  <span>STOCKS: <strong id="total">—</strong></span>
-  <span>SCANNED: <strong id="scanned">0</strong></span>
-  <span>FOUND: <strong id="found">0</strong></span>
- </div>
-
+<div class="stats">
+<span>STOCKS: <strong id="total">—</strong></span>
+<span>SCANNED: <strong id="scanned">0</strong></span>
+<span>FOUND: <strong id="found">0</strong></span>
+</div>
 </div>
 
 <div class="panel">
-
- <div class="results-title">BREAKOUT STOCKS</div>
-
- <div class="tablewrap">
-  <table>
-   <thead>
-    <tr>
-     <th>STOCK</th>
-     <th>PRICE</th>
-     <th>DATE</th>
-     <th>INSIDE</th>
-    </tr>
-   </thead>
-
-   <tbody id="results">
-    <tr>
-     <td colspan="4" class="empty">
-      No scan performed.
-     </td>
-    </tr>
-   </tbody>
-  </table>
- </div>
-
+<div class="results-title">BREAKOUT STOCKS</div>
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th>STOCK</th>
+<th>PRICE</th>
+<th>DATE</th>
+<th>INSIDE</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td colspan="4" class="empty">No scan performed.</td></tr>
+</tbody>
+</table>
+</div>
 </div>
 
 <div class="panel note">
- <b>STRATEGY RULES</b><br><br>
-
- 1. First candle must be Green Marubozu.<br>
- 2. Marubozu strength must meet selected 0.8 or 0.9 ratio.<br>
- 3. First Marubozu volume: minimum 10,000 (1H) or 100,000 (1D).<br>
- 4. Minimum 2 consecutive inside candles are required.<br>
- 5. Every inside candle's complete High-Low range must remain inside the first Marubozu candle.<br>
- 6. Breakout candle must be Green Marubozu.<br>
- 7. Breakout candle HIGH must be above first Marubozu HIGH. Close above that level is not compulsory.<br>
- 8. Stock price must be above ₹200.<br>
- 9. Only completed candles are considered.
+<b>STRATEGY RULES</b><br><br>
+1. First candle must be Green Marubozu.<br>
+2. Marubozu strength must meet selected 0.8 or 0.9 ratio.<br>
+3. First Marubozu volume: minimum 10,000 (1H) or 100,000 (1D).<br>
+4. Minimum 2 consecutive inside candles are required.<br>
+5. Every inside candle's complete High-Low range must remain inside the first Marubozu candle.<br>
+6. Breakout candle must be Green Marubozu.<br>
+7. Breakout candle HIGH must be above first Marubozu HIGH.<br>
+8. Stock price must be above ₹200.<br>
+9. Only completed candles are considered.
 </div>
-
 </div>
 
 <script>
 "use strict";
 
-const CSV_URL =
- "https://archives.nseindia.com/content/equities/EQUITY_L.csv";
+// PUBLIC CORS PROXY - NO API KEY REQUIRED
+const PROXY = "https://proxy.cors.dev/";
 
-const PROXY =
- "https://corsproxy.io/?url=";
+const CSV_URL =
+"https://archives.nseindia.com/content/equities/EQUITY_L.csv";
 
 const YAHOO =
- "https://query1.finance.yahoo.com/v8/finance/chart/";
+"https://query1.finance.yahoo.com/v8/finance/chart/";
 
 let running=false;
 let stopRequested=false;
 
 const $=id=>document.getElementById(id);
-
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 
+// CORRECT PROXY URL FORMAT
 function proxyURL(url){
- return PROXY+encodeURIComponent(url);
+ return PROXY+url;
 }
 
 async function fetchText(url){
- const r=await fetch(proxyURL(url));
- if(!r.ok)throw new Error("Data server error "+r.status);
+ const r=await fetch(proxyURL(url),{credentials:"omit"});
+ if(!r.ok)throw new Error("NSE stock list error: HTTP "+r.status);
  return r.text();
 }
 
 async function fetchJSON(url){
- const r=await fetch(proxyURL(url));
- if(!r.ok)throw new Error("Market data error "+r.status);
+ const r=await fetch(proxyURL(url),{credentials:"omit"});
+ if(!r.ok){
+  const detail=r.headers.get("X-Cors-Error")||"Market data unavailable";
+  throw new Error("HTTP "+r.status+": "+detail);
+ }
  return r.json();
 }
 
@@ -333,24 +189,24 @@ function formatDate(t,interval){
  });
 }
 
+// CSV PARSER
 function parseCSV(text){
  const lines=text.trim().split(/\r?\n/);
- const header=lines.shift().split(",").map(x=>x.trim());
+ const header=lines.shift().split(",").map(x=>x.trim().replace(/"/g,""));
 
  const symbolIndex=header.indexOf("SYMBOL");
- const seriesIndex=header.indexOf(" SERIES");
+ const seriesIndex=header.indexOf("SERIES");
 
  if(symbolIndex<0)throw new Error("NSE stock list format changed.");
 
  return lines.map(line=>{
   const cols=line.split(",");
   return {
-   symbol:(cols[symbolIndex]||"").trim(),
-   series:seriesIndex>=0?(cols[seriesIndex]||"").trim():"EQ"
+   symbol:(cols[symbolIndex]||"").trim().replace(/"/g,""),
+   series:seriesIndex>=0?(cols[seriesIndex]||"").trim().replace(/"/g,""):"EQ"
   };
  }).filter(x=>
-  x.symbol &&
-  (x.series==="EQ" || x.series==="")
+  x.symbol && x.series==="EQ"
  );
 }
 
@@ -375,33 +231,23 @@ function isGreenMarubozu(c,strength){
  candleStrength(c)+1e-10>=strength;
 }
 
+// PATTERN DETECTION
 function detectPattern(candles,strength,interval,minimumVolume,cutoff){
-
  const results=[];
 
  for(let i=0;i<candles.length-3;i++){
-
   const first=candles[i];
 
   if(first.time<cutoff)continue;
-
-  // FIRST GREEN MARUBOZU
-
   if(!isGreenMarubozu(first,strength))continue;
-
-  // FIRST CANDLE VOLUME FILTER
-
   if(first.volume<minimumVolume)continue;
 
   let insideCount=0;
 
-  // FIND CONSECUTIVE INSIDE CANDLES
-
   for(let j=i+1;j<candles.length;j++){
-
    const current=candles[j];
 
-   const inside =
+   const inside=
     current.high<=first.high &&
     current.low>=first.low;
 
@@ -410,11 +256,7 @@ function detectPattern(candles,strength,interval,minimumVolume,cutoff){
     continue;
    }
 
-   // MINIMUM TWO INSIDE CANDLES
-
    if(insideCount<2)break;
-
-   // NEXT CANDLE MUST BE GREEN MARUBOZU
 
    if(
     isGreenMarubozu(current,strength) &&
@@ -425,20 +267,16 @@ function detectPattern(candles,strength,interval,minimumVolume,cutoff){
      inside:insideCount
     });
    }
-
    break;
   }
  }
-
  return results;
 }
 
+// YAHOO MARKET DATA
 async function getCandles(symbol,interval,lookback){
-
  const rangeDays=Number(lookback);
-
  const now=Math.floor(Date.now()/1000);
-
  const start=now-rangeDays*86400-5*86400;
 
  const yahooSymbol=symbol+".NS";
@@ -451,22 +289,19 @@ async function getCandles(symbol,interval,lookback){
   "&events=history";
 
  const data=await fetchJSON(url);
-
  const result=data.chart?.result?.[0];
 
- if(!result || !result.timestamp)return [];
+ if(!result||!result.timestamp)return [];
 
  const timestamps=result.timestamp;
  const q=result.indicators.quote[0];
-
  const candles=[];
 
  for(let i=0;i<timestamps.length;i++){
-
   if(
-   q.open[i]==null ||
-   q.high[i]==null ||
-   q.low[i]==null ||
+   q.open[i]==null||
+   q.high[i]==null||
+   q.low[i]==null||
    q.close[i]==null
   )continue;
 
@@ -483,45 +318,30 @@ async function getCandles(symbol,interval,lookback){
    candles.push(candle);
   }
  }
-
  return candles;
 }
 
+// SCAN ONE STOCK
 async function scanStock(stock,interval,lookback,strength){
-
  try{
-
   const candles=await getCandles(
-   stock.symbol,
-   interval,
-   lookback
+   stock.symbol,interval,lookback
   );
 
   if(candles.length<4)return [];
 
   const latest=candles[candles.length-1];
 
-  // STOCK PRICE FILTER
-
   if(latest.close<=200)return [];
 
-  const intervalMs=interval==="60"?3600000:86400000;
-
   const cutoff=Date.now()-Number(lookback)*86400000;
-
   const minimumVolume=interval==="60"?10000:100000;
 
   const patterns=detectPattern(
-   candles,
-   strength,
-   interval,
-   minimumVolume,
-   cutoff
+   candles,strength,interval,minimumVolume,cutoff
   );
 
   if(!patterns.length)return [];
-
-  // SHOW LATEST BREAKOUT FOR EACH STOCK
 
   const latestPattern=patterns.sort(
    (a,b)=>b.time-a.time
@@ -535,32 +355,33 @@ async function scanStock(stock,interval,lookback,strength){
   }];
 
  }catch(e){
+  console.warn(stock.symbol,e.message);
   return [];
  }
 }
 
+// RENDER COMPACT LIST
 function renderResults(results){
-
  results.sort((a,b)=>b.date-a.date);
 
  if(!results.length){
   $("results").innerHTML=
-   '<tr><td colspan="4" class="empty">No matching stocks found.</td></tr>';
+  '<tr><td colspan="4" class="empty">No matching stocks found.</td></tr>';
   return;
  }
 
  $("results").innerHTML=results.map(r=>`
-  <tr>
-   <td>${r.symbol}</td>
-   <td>${formatPrice(r.price)}</td>
-   <td>${formatDate(r.date,$("timeframe").value)}</td>
-   <td>${r.inside}</td>
-  </tr>
+ <tr>
+  <td>${r.symbol}</td>
+  <td>${formatPrice(r.price)}</td>
+  <td>${formatDate(r.date,$("timeframe").value)}</td>
+  <td>${r.inside}</td>
+ </tr>
  `).join("");
 }
 
+// START / STOP SCAN
 async function toggleScan(){
-
  if(running){
   stopRequested=true;
   $("status").textContent="Stopping scan...";
@@ -571,7 +392,6 @@ async function toggleScan(){
  stopRequested=false;
 
  const btn=$("scanBtn");
-
  btn.textContent="STOP SCAN";
 
  const interval=$("timeframe").value;
@@ -581,41 +401,32 @@ async function toggleScan(){
  const results=[];
 
  $("results").innerHTML=
-  '<tr><td colspan="4" class="empty">Loading NSE stocks...</td></tr>';
+ '<tr><td colspan="4" class="empty">Loading NSE stocks...</td></tr>';
 
  $("scanned").textContent="0";
  $("found").textContent="0";
  $("bar").style.width="0%";
 
  let scanned=0;
- let errors=0;
 
  try{
-
   const stocks=await getStocks();
 
-  $("total").textContent=stocks.length;
+  if(!stocks.length)throw new Error("No NSE EQ stocks received.");
 
-  $("status").textContent=
-   "Loaded "+stocks.length+" NSE stocks. Starting scan...";
+  $("total").textContent=stocks.length;
+  $("status").textContent="Loaded "+stocks.length+" stocks. Starting scan...";
 
   let index=0;
 
   const workers=Array.from({length:5},async()=>{
-
    while(!stopRequested){
-
     const current=index++;
 
     if(current>=stocks.length)return;
 
-    const stock=stocks[current];
-
     const match=await scanStock(
-     stock,
-     interval,
-     lookback,
-     strength
+     stocks[current],interval,lookback,strength
     );
 
     if(match.length){
@@ -626,51 +437,39 @@ async function toggleScan(){
 
     scanned++;
 
-    if(scanned%5===0 || scanned===stocks.length){
+    $("scanned").textContent=scanned;
+    $("bar").style.width=
+     (scanned/stocks.length*100)+"%";
 
-     $("scanned").textContent=scanned;
-
-     $("bar").style.width=
-      (scanned/stocks.length*100)+"%";
-
-     $("status").textContent=
-      (stopRequested?"Stopping · ":"Scanning · ")+
-      scanned+" / "+stocks.length+
-      " stocks · Found "+results.length;
-    }
+    $("status").textContent=
+     (stopRequested?"Stopping · ":"Scanning · ")+
+     scanned+" / "+stocks.length+
+     " stocks · Found "+results.length;
 
     await sleep(180);
    }
   });
 
   await Promise.all(workers);
-
   renderResults(results);
 
   $("status").textContent=
    (stopRequested?"Scan stopped. ":"Scan completed. ")+
-   scanned+" stocks checked · "+
-   results.length+" matching stocks.";
+   scanned+" stocks checked · "+results.length+" matching stocks.";
 
  }catch(e){
-
-  $("status").textContent="Scan error: "+e.message;
+  $("status").textContent="ERROR: "+e.message;
 
   if(!results.length){
    $("results").innerHTML=
-    '<tr><td colspan="4" class="empty">Unable to load market data. Please try again.</td></tr>';
+   '<tr><td colspan="4" class="empty">Unable to load data. Please try again.</td></tr>';
   }
-
  }finally{
-
   running=false;
   stopRequested=false;
-
   btn.textContent="SCAN NOW";
-  btn.disabled=false;
  }
 }
 </script>
-
 </body>
 </html>
