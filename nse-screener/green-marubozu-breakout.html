@@ -3,570 +3,567 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NSE Green Marubozu Breakout Screener</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSE Green Marubozu Breakout</title>
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- padding:12px;
- background:#0b1220;
- color:#e8eef7;
- font-family:Arial,sans-serif;
- font-size:14px;
-}
-
-.wrap{max-width:1050px;margin:auto}
-
-h2{font-size:21px;margin:4px 0 5px}
-.sub{color:#91a2b9;font-size:12px;margin-bottom:16px}
-
-.panel{
- background:#121d2e;
- border:1px solid #26364d;
- border-radius:10px;
- padding:13px;
- margin-bottom:12px;
-}
-
-.controls{
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
- gap:10px;
- align-items:end;
-}
-
-label{
- display:block;
- color:#aab8ca;
- font-size:12px;
- margin-bottom:6px;
-}
-
-select,button{
- width:100%;
- padding:11px 9px;
- border:1px solid #34465e;
- border-radius:6px;
- background:#0b1728;
- color:white;
- font-size:14px;
-}
-
-button{
- background:#20bd83;
- color:#06251a;
- border:0;
- font-weight:bold;
- cursor:pointer;
-}
-
-button:disabled{opacity:.55}
-
-.status{
- margin-top:12px;
- color:#aab8ca;
- font-size:12px;
- line-height:1.6;
-}
-
-.progress{
- height:5px;
- background:#26364d;
- margin-top:10px;
- border-radius:5px;
- overflow:hidden;
-}
-
-#bar{
- height:100%;
- width:0%;
- background:#20bd83;
- transition:width .2s;
-}
-
-.stats{
- display:flex;
- gap:18px;
- flex-wrap:wrap;
- margin-top:12px;
- font-size:12px;
- color:#9aabc0;
-}
-
-.stats strong{
- color:white;
- margin-left:4px;
-}
-
-.results-title{
- font-size:15px;
- font-weight:bold;
- margin-bottom:10px;
-}
-
-.tablewrap{width:100%;overflow-x:auto}
-
-table{
- width:100%;
- border-collapse:collapse;
- table-layout:fixed;
-}
-
-th,td{
- padding:12px 5px;
- border-bottom:1px solid #26364d;
- text-align:left;
- white-space:nowrap;
- overflow:hidden;
- text-overflow:ellipsis;
-}
-
-th{
- color:#9aabc0;
- font-size:11px;
- font-weight:600;
- background:#182840;
-}
-
-th:nth-child(1),td:nth-child(1){width:34%}
-th:nth-child(2),td:nth-child(2){width:24%}
-th:nth-child(3),td:nth-child(3){width:26%}
-th:nth-child(4),td:nth-child(4){width:16%}
-
-td:first-child{
- color:#20d89a;
- font-weight:bold;
-}
-
-td:nth-child(2){font-weight:600}
-td:nth-child(4){text-align:center}
-
-.empty{
- text-align:center;
- color:#9aabc0;
- padding:25px 5px;
- font-weight:normal;
-}
-
-.note{
- color:#899bb2;
- font-size:11px;
- line-height:1.6;
-}
-
-.errorText{
- color:#ff9a9a;
-}
-
-#errorInfo{
- margin-top:9px;
- color:#d6a6a6;
- font-size:11px;
- line-height:1.5;
- word-break:break-word;
-}
-
-#retryInfo{
- margin-top:5px;
- color:#e7c78c;
- font-size:11px;
-}
-
-@media(max-width:480px){
- body{padding:9px}
- .panel{padding:10px}
- h2{font-size:19px}
+body{margin:0;background:#071321;color:#e8f0f8;font-family:Arial,sans-serif}
+header{padding:14px 15px 8px}
+h2{font-size:23px;margin:0 0 8px}
+.sub{color:#9eafc1;font-size:14px}
+.wrap{padding:12px 15px}
+.panel{background:#111f30;border:1px solid #293d52;border-radius:14px;padding:16px;margin-bottom:16px}
+.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+label{display:block;color:#aab9c9;font-size:14px;line-height:1.35;margin-bottom:8px}
+select{width:100%;height:48px;background:#0b1929;color:#f2f6fa;border:1px solid #38516a;border-radius:9px;padding:0 10px;font-size:15px;min-width:0}
+button{width:100%;height:49px;border:0;border-radius:9px;background:#00c58a;color:#04251d;font-size:17px;font-weight:bold;margin-top:18px}
+button.stop{background:#e34c61;color:white}
+.status{color:#b4c3d2;font-size:15px;margin-top:22px;line-height:1.5}
+.progress{height:8px;background:#263b51;border-radius:10px;margin-top:17px;overflow:hidden}
+.bar{height:100%;width:0;background:#00c58a;transition:width .2s}
+.stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:17px;color:#aab9c9;font-size:14px}
+.stats b{color:#f3f7fb;font-size:16px;margin-left:5px}
+.wait{color:#e7c68a;font-size:14px;margin-top:16px}
+.errors{color:#ffabb8;font-size:13px;line-height:1.55;margin-top:16px;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.section-title{font-size:19px;font-weight:bold;margin:2px 0 16px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:430px}
+th{background:#18304a;color:#aabbd0;font-size:12px;font-weight:normal;text-align:left;padding:13px 8px}
+td{padding:14px 8px;border-bottom:1px solid #26384b;font-size:14px}
+td:first-child{font-weight:bold;color:#f3f7fb}
+tr:last-child td{border-bottom:0}
+.empty{text-align:center;color:#91a4b8;padding:25px 8px}
+.note{color:#879bad;font-size:12px;line-height:1.5;margin-top:14px}
+@media(max-width:420px){
  .controls{gap:8px}
- select,button{font-size:12px;padding:10px 5px}
- th,td{padding:12px 4px;font-size:12px}
- th{font-size:10px}
- th:nth-child(1),td:nth-child(1){width:30%}
- th:nth-child(2),td:nth-child(2){width:25%}
- th:nth-child(3),td:nth-child(3){width:29%}
- th:nth-child(4),td:nth-child(4){width:16%}
+ .panel{padding:13px}
+ select{font-size:13px;padding:0 6px}
+ label{font-size:12px}
+ .stats{gap:10px}
 }
 </style>
 </head>
-
 <body>
-<div class="wrap">
 
+<header>
 <h2>NSE GREEN MARUBOZU BREAKOUT</h2>
 <div class="sub">NSE EQUITY · MANUAL SCAN · COMPLETED CANDLES</div>
+</header>
 
+<div class="wrap">
 <div class="panel">
 
- <div class="controls">
+<div class="controls">
+<div>
+<label for="timeframe">TIMEFRAME</label>
+<select id="timeframe">
+<option value="60">1 Hour</option>
+<option value="1d">1 Day</option>
+</select>
+</div>
 
-  <div>
-   <label>TIMEFRAME</label>
-   <select id="timeframe">
-    <option value="60" selected>1 Hour</option>
-    <option value="1d">1 Day</option>
-   </select>
-  </div>
+<div>
+<label for="strength">MARUBOZU STRENGTH</label>
+<select id="strength">
+<option value="0.8">0.8 (80%)</option>
+<option value="0.9">0.9 (90%)</option>
+</select>
+</div>
 
-  <div>
-   <label>MARUBOZU STRENGTH</label>
-   <select id="strength">
-    <option value="0.8" selected>0.8 (80%)</option>
-    <option value="0.9">0.9 (90%)</option>
-   </select>
-  </div>
+<div>
+<label for="lookback">LOOKBACK</label>
+<select id="lookback">
+<option value="3" selected>3 Days</option>
+<option value="10">10 Days</option>
+<option value="45">45 Days</option>
+<option value="90">90 Days</option>
+<option value="180">180 Days</option>
+</select>
+</div>
+</div>
 
-  <div>
-   <label>LOOKBACK</label>
-   <select id="lookback">
-    <option value="3" selected>3 Days</option>
-    <option value="10">10 Days</option>
-    <option value="45">45 Days</option>
-    <option value="90">90 Days</option>
-    <option value="180">180 Days</option>
-   </select>
-  </div>
+<button id="scanBtn">SCAN NOW</button>
 
- </div>
+<div class="status" id="status">Ready to scan NSE stocks.</div>
+<div class="progress"><div class="bar" id="bar"></div></div>
 
- <div style="margin-top:12px">
-  <button id="scanBtn" onclick="toggleScan()">SCAN NOW</button>
- </div>
+<div class="stats">
+<span>STOCKS: <b id="total">0</b></span>
+<span>SCANNED: <b id="scanned">0</b></span>
+<span>FOUND: <b id="found">0</b></span>
+<span>ERRORS: <b id="errorCount">0</b></span>
+<span>RETRIES: <b id="retries">0</b></span>
+</div>
 
- <div class="status" id="status">
-  Ready. Press SCAN NOW to scan NSE stocks.
- </div>
-
- <div class="progress">
-  <div id="bar"></div>
- </div>
-
- <div class="stats">
-  <span>STOCKS: <strong id="total">—</strong></span>
-  <span>SCANNED: <strong id="scanned">0</strong></span>
-  <span>FOUND: <strong id="found">0</strong></span>
-  <span>ERRORS: <strong id="errors">0</strong></span>
-  <span>RETRIES: <strong id="retries">0</strong></span>
- </div>
-
- <div id="retryInfo"></div>
- <div id="errorInfo"></div>
-
+<div class="wait" id="wait"></div>
+<div class="errors" id="errors"></div>
 </div>
 
 <div class="panel">
-
- <div class="results-title">BREAKOUT STOCKS</div>
-
- <div class="tablewrap">
-  <table>
-   <thead>
-    <tr>
-     <th>STOCK</th>
-     <th>PRICE</th>
-     <th>DATE</th>
-     <th>INSIDE</th>
-    </tr>
-   </thead>
-
-   <tbody id="results">
-    <tr>
-     <td colspan="4" class="empty">
-      No scan performed.
-     </td>
-    </tr>
-   </tbody>
-  </table>
- </div>
-
+<div class="section-title">BREAKOUT STOCKS</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>STOCK</th>
+<th>PRICE</th>
+<th>DATE</th>
+<th>INSIDE</th>
+</tr>
+</thead>
+<tbody id="results">
+<tr><td colspan="4" class="empty">Scan to find breakout stocks</td></tr>
+</tbody>
+</table>
 </div>
-
-<div class="panel note">
- <b>STRATEGY RULES</b><br><br>
-
- 1. First candle must be Green Marubozu.<br>
- 2. Marubozu strength must meet selected 0.8 or 0.9 ratio.<br>
- 3. First Marubozu volume: minimum 10,000 (1H) or 100,000 (1D).<br>
- 4. Minimum 2 consecutive inside candles are required.<br>
- 5. Every inside candle's complete High-Low range must remain inside the first Marubozu candle.<br>
- 6. Breakout candle must be Green Marubozu.<br>
- 7. Breakout candle HIGH must be above first Marubozu HIGH. Close above that level is not compulsory.<br>
- 8. Stock price must be above ₹200.<br>
- 9. Only completed candles are considered.
+<div class="note">
+Only completed candles are checked. Breakout candle high must be above the first green Marubozu high. Latest stock price must be above ₹200.
 </div>
-
+</div>
 </div>
 
 <script>
-"use strict";
+const PROXY = "https://proxy.cors.dev/";
+const NSE_URL = "https://archives.nseindia.com/content/equities/EQUITY_L.csv";
+const YAHOO_URL = "https://query1.finance.yahoo.com/v8/finance/chart/";
 
-/* =========================================
-   DATA SOURCES
-========================================= */
-
-const CSV_URL =
- "https://archives.nseindia.com/content/equities/EQUITY_L.csv";
-
-const YAHOO =
- "https://query1.finance.yahoo.com/v8/finance/chart/";
-
-/*
-  Two public CORS routes are used as alternatives.
-  A second route may help if one proxy is unavailable.
-*/
-
-const PROXIES = [
- url => "https://corsproxy.io/?url="+encodeURIComponent(url),
- url => "https://proxy.cors.dev/"+url
-];
-
-
-/* =========================================
-   SCANNER SETTINGS
-========================================= */
-
-/*
-  Controlled request speed:
-  - 2 workers
-  - minimum 750ms between requests
-  - automatic cooldown after HTTP 429
-  - retry failed requests
-*/
-
-const WORKER_COUNT = 2;
-const REQUEST_GAP_MS = 750;
-const MAX_RETRIES = 5;
-
-let running = false;
-let stopRequested = false;
-
-let nextRequestAt = 0;
-let pauseUntil = 0;
-
-let totalRetries = 0;
-let totalErrors = 0;
-let errorExamples = [];
+let scanning = false;
+let scanned = 0;
+let errors = 0;
+let retries = 0;
+let stocks = [];
+let found = [];
+let errorMessages = [];
+let workers = [];
+let requestQueue = Promise.resolve();
+let lastRequestTime = 0;
 
 const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(resolve => setTimeout(resolve,ms));
 
-const sleep = ms =>
- new Promise(resolve=>setTimeout(resolve,ms));
-
-
-/* =========================================
-   DISPLAY HELPERS
-========================================= */
-
-function formatPrice(n){
-
- return "₹"+Number(n).toLocaleString("en-IN",{
-  maximumFractionDigits:2
- });
-
+function proxyURL(url){
+ return PROXY + url;
 }
 
-function formatDate(t,interval){
+async function fetchWithRetry(url){
+ let lastError;
 
- return new Date(t).toLocaleString("en-IN",{
-  timeZone:"Asia/Kolkata",
-  day:"2-digit",
-  month:"short",
-  ...(interval==="60"?{
-   hour:"2-digit",
-   minute:"2-digit",
-   hour12:true
-  }:{})
- });
-
-}
-
-function updateCounter(id,value){
- $(id).textContent=String(value);
-}
-
-function setStatus(message){
- $("status").textContent=message;
-}
-
-function setProgress(done,total){
-
- const percentage=total>0?
-  Math.min(100,(done/total)*100):0;
-
- $("bar").style.width=percentage+"%";
-
-}
-
-function showErrorExamples(){
-
- if(!errorExamples.length){
-  $("errorInfo").textContent="";
-  return;
- }
-
- $("errorInfo").textContent=
-  "Failed requests: "+errorExamples.slice(0,6).join(" | ");
-
-}
-
-
-/* =========================================
-   GLOBAL REQUEST CONTROL
-========================================= */
-
-async function waitForRequestSlot(){
-
- while(!stopRequested){
-
-  const now=Date.now();
-
-  const allowedAt=Math.max(
-   nextRequestAt,
-   pauseUntil
-  );
-
-  if(now>=allowedAt)break;
-
-  const remaining=allowedAt-now;
-
-  $("retryInfo").textContent=
-   "Request pause: "+Math.ceil(remaining/1000)+" sec";
-
-  await sleep(Math.min(remaining,1000));
- }
-
- if(stopRequested){
-  throw new Error("Scan stopped");
- }
-
- nextRequestAt=Date.now()+REQUEST_GAP_MS;
-
-}
-
-function applyRateLimitCooldown(attempt){
-
- /*
-  Exponential cooldown:
-  15s, 30s, 60s, 90s, then 120s maximum.
- */
-
- const seconds=Math.min(
-  120,
-  15*Math.pow(2,Math.max(0,attempt-1))
- );
-
- const cooldown=seconds*1000;
-
- pauseUntil=Math.max(
-  pauseUntil,
-  Date.now()+cooldown
- );
-
- $("retryInfo").textContent=
-  "Yahoo rate limit detected. Pausing requests for "+
-  seconds+" seconds before retry.";
-
-}
-
-function getProxyURL(url,attempt){
-
- const proxyIndex=attempt%PROXIES.length;
-
- return PROXIES[proxyIndex](url);
-
-}
-
-
-/* =========================================
-   NETWORK REQUEST WITH RETRIES
-========================================= */
-
-async function fetchWithRetry(url,type){
-
- let lastError=null;
-
- for(let attempt=0;attempt<=MAX_RETRIES;attempt++){
-
-  if(stopRequested){
-   throw new Error("Scan stopped");
-  }
-
+ for(let attempt=0;attempt<4;attempt++){
   try{
-
-   await waitForRequestSlot();
-
-   const requestURL=getProxyURL(url,attempt);
-
-   const response=await fetch(requestURL,{
+   const response = await fetch(proxyURL(url),{
     method:"GET",
-    credentials:"omit",
-    cache:"no-store"
+    cache:"no-store",
+    credentials:"omit"
    });
 
    if(!response.ok){
-
-    const error=new Error(
-     "HTTP "+response.status
+    const body = await response.text().catch(()=>"");
+    const corsError = response.headers.get("X-Cors-Error");
+    throw new Error(
+     "HTTP " + response.status +
+     (corsError ? " [cors.dev: "+corsError+"]" : "") +
+     (body ? " — "+body.slice(0,250) : "")
     );
+   }
 
-    error.status=response.status;
+   return await response.text();
 
+  }catch(error){
+   lastError = error;
+   const message = String(error.message || error);
+
+   if(message.includes("HTTP 400") ||
+      message.includes("HTTP 401") ||
+      message.includes("HTTP 403") ||
+      message.includes("Invalid input")){
     throw error;
    }
 
-   const text=await response.text();
-
-   if(type==="json"){
-
-    try{
-     return JSON.parse(text);
-    }catch(e){
-     throw new Error("Invalid market data response");
-    }
-
+   if(attempt<3){
+    retries++;
+    $("retries").textContent = retries;
+    await sleep(1000 * Math.pow(2,attempt));
    }
+  }
+ }
 
-   return text;
+ throw lastError || new Error("Request failed");
+}
 
-  }catch(error){
+function queuedFetch(url){
+ const task = requestQueue.then(async()=>{
+  const wait = Math.max(0,1200-(Date.now()-lastRequestTime));
+  if(wait) await sleep(wait);
+  lastRequestTime = Date.now();
+  return fetchWithRetry(url);
+ });
+ requestQueue = task.catch(()=>{});
+ return task;
+}
 
-   if(stopRequested){
-    throw new Error("Scan stopped");
-   }
+function parseCSV(text){
+ const lines = text.trim().split(/\r?\n/);
+ if(lines.length<2) throw new Error("NSE stock list is empty");
 
-   lastError=error;
+ const headers = parseCSVLine(lines[0]).map(x=>x.trim().toUpperCase());
+ const symbolIndex = headers.indexOf("SYMBOL");
+ const seriesIndex = headers.indexOf(" SERIES")>=0
+  ? headers.indexOf(" SERIES")
+  : headers.indexOf("SERIES");
 
-   const status=error.status||0;
+ if(symbolIndex<0) throw new Error("NSE CSV SYMBOL column not found");
 
-   const retryable =
-    status===429 ||
-    status===408 ||
-    status>=500 ||
-    status===0 ||
-    error.message==="Failed to fetch";
+ const list = [];
 
-   if(!retryable || attempt>=MAX_RETRIES){
-    break;
-   }
+ for(let i=1;i<lines.length;i++){
+  const row = parseCSVLine(lines[i]);
+  const symbol = (row[symbolIndex]||"").trim();
+  const series = seriesIndex>=0 ? (row[seriesIndex]||"").trim() : "EQ";
 
-   totalRetries++;
-   updateCounter("retries",totalRetries);
+  if(symbol && (!series || series==="EQ")){
+   list.push(symbol);
+  }
+ }
 
-   if(status===429){
+ return [...new Set(list)];
+}
 
-    applyRateLimitCooldown(attempt+1);
+function parseCSVLine(line){
+ const result=[];
+ let value="";
+ let quoted=false;
 
+ for(let i=0;i<line.length;i++){
+  const ch=line[i];
+
+  if(ch==='"'){
+   if(quoted && line[i+1]==='"'){
+    value+='"';
+    i++;
    }else{
+    quoted=!quoted;
+   }
+  }else if(ch==="," && !quoted){
+   result.push(value);
+   value="";
+  }else{
+   value+=ch;
+  }
+ }
+ result.push(value);
+ return result;
+}
 
-    const wait=Math.min(
-     30000,
-     3000*Math.pow(2,attempt)
-    );
+async function getStocks(){
+ const csv = await queuedFetch(NSE_URL);
+ return parseCSV(csv);
+}
 
-    pauseUntil=Math.max(
-     pauseUntil,
-     Date.now()+wait
+function getYahooInterval(uiTimeframe){
+ return uiTimeframe==="60" ? "1h" : "1d";
+}
+
+async function getCandles(symbol,uiTimeframe,days){
+ const yahooInterval = getYahooInterval(uiTimeframe);
+ const now = Math.floor(Date.now()/1000);
+ const period1 = now - (days+5)*86400;
+ const period2 = now;
+
+ const url = YAHOO_URL +
+  encodeURIComponent(symbol+".NS") +
+  "?period1="+period1+
+  "&period2="+period2+
+  "&interval="+yahooInterval+
+  "&events=history";
+
+ const raw = await queuedFetch(url);
+ const json = JSON.parse(raw);
+
+ if(json.chart && json.chart.error){
+  throw new Error(json.chart.error.description || "Yahoo chart error");
+ }
+
+ const result = json.chart && json.chart.result && json.chart.result[0];
+ if(!result || !result.timestamp) throw new Error("No candle data");
+
+ const q = result.indicators.quote[0];
+ const candles = [];
+
+ for(let i=0;i<result.timestamp.length;i++){
+  const time = result.timestamp[i];
+  const open = q.open[i];
+  const high = q.high[i];
+  const low = q.low[i];
+  const close = q.close[i];
+  const volume = q.volume[i];
+
+  if(open==null || high==null || low==null || close==null) continue;
+
+  candles.push({
+   time,
+   open:Number(open),
+   high:Number(high),
+   low:Number(low),
+   close:Number(close),
+   volume:Number(volume||0)
+  });
+ }
+
+ // Exclude the currently forming candle.
+ const candleSeconds = uiTimeframe==="60" ? 3600 : 86400;
+ const currentTime = Math.floor(Date.now()/1000);
+
+ return candles.filter(c=>c.time+candleSeconds<=currentTime);
+}
+
+function isGreenMarubozu(candle,minStrength){
+ if(!candle || candle.close<=candle.open) return false;
+
+ const range = candle.high-candle.low;
+ if(range<=0) return false;
+
+ const body = candle.close-candle.open;
+ return body/range >= minStrength;
+}
+
+function detectPattern(candles,minStrength,minVolume){
+ const patterns=[];
+
+ for(let i=0;i<candles.length-3;i++){
+  const base=candles[i];
+
+  if(!isGreenMarubozu(base,minStrength)) continue;
+  if(base.volume<minVolume) continue;
+
+  let insideCount=0;
+  let j=i+1;
+
+  while(j<candles.length &&
+        candles[j].high<=base.high &&
+        candles[j].low>=base.low){
+   insideCount++;
+   j++;
+  }
+
+  if(insideCount<2) continue;
+
+  const breakout=candles[j];
+
+  if(!breakout) continue;
+
+  if(isGreenMarubozu(breakout,minStrength) &&
+     breakout.high>base.high){
+
+   patterns.push({
+    baseTime:base.time,
+    breakoutTime:breakout.time,
+    inside:insideCount,
+    breakoutHigh:breakout.high
+   });
+  }
+ }
+
+ return patterns;
+}
+
+async function scanStock(symbol,uiTimeframe,days,minStrength){
+ try{
+  const candles=await getCandles(symbol,uiTimeframe,days);
+
+  if(candles.length<5) return null;
+
+  const latest=candles[candles.length-1];
+
+  if(latest.close<=200) return null;
+
+  const minVolume=uiTimeframe==="60" ? 10000 : 100000;
+
+  const patterns=detectPattern(candles,minStrength,minVolume);
+
+  if(!patterns.length) return null;
+
+  const latestPattern=patterns[patterns.length-1];
+
+  return {
+   symbol,
+   price:latest.close,
+   date:formatDate(latestPattern.breakoutTime,uiTimeframe),
+   inside:latestPattern.inside,
+   breakoutTime:latestPattern.breakoutTime
+  };
+
+ }catch(error){
+  throw new Error(symbol+": "+(error.message||error));
+ }
+}
+
+function formatDate(timestamp,uiTimeframe){
+ const date=new Date(timestamp*1000);
+
+ if(uiTimeframe==="60"){
+  return date.toLocaleString("en-IN",{
+   timeZone:"Asia/Kolkata",
+   day:"2-digit",
+   month:"short",
+   hour:"2-digit",
+   minute:"2-digit",
+   hour12:false
+  });
+ }
+
+ return date.toLocaleDateString("en-IN",{
+  timeZone:"Asia/Kolkata",
+  day:"2-digit",
+  month:"short",
+  year:"2-digit"
+ });
+}
+
+function renderResults(){
+ found.sort((a,b)=>b.breakoutTime-a.breakoutTime);
+
+ if(!found.length){
+  $("results").innerHTML=
+   '<tr><td colspan="4" class="empty">No breakout stocks found yet</td></tr>';
+  return;
+ }
+
+ $("results").innerHTML=found.map(item=>`
+  <tr>
+   <td>${escapeHTML(item.symbol)}</td>
+   <td>₹${Number(item.price).toFixed(2)}</td>
+   <td>${escapeHTML(item.date)}</td>
+   <td>${item.inside}</td>
+  </tr>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,ch=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[ch]));
+}
+
+function updateStats(){
+ $("total").textContent=stocks.length;
+ $("scanned").textContent=scanned;
+ $("found").textContent=found.length;
+ $("errorCount").textContent=errors;
+
+ const percent=stocks.length ? (scanned/stocks.length)*100 : 0;
+ $("bar").style.width=percent+"%";
+
+ $("status").textContent=scanning
+  ? "Scanning · "+scanned+" / "+stocks.length+" stocks · Found "+found.length+" · Errors "+errors
+  : "Scan complete · "+scanned+" stocks scanned · Found "+found.length+" · Errors "+errors;
+}
+
+function showErrors(){
+ $("errors").textContent=errorMessages.length
+  ? "Error details: "+errorMessages.slice(-15).join(" | ")
+  : "";
+}
+
+async function runWorker(uiTimeframe,days,minStrength){
+ while(scanning){
+  const symbol=stocks.shift();
+  if(!symbol) break;
+
+  try{
+   const result=await scanStock(symbol,uiTimeframe,days,minStrength);
+   if(result){
+    found.push(result);
+    renderResults();
+   }
+  }catch(error){
+   errors++;
+   errorMessages.push(error.message||String(error));
+   showErrors();
+  }
+
+  scanned++;
+  updateStats();
+  await sleep(180);
+ }
+}
+
+async function startScan(){
+ scanning=true;
+ scanned=0;
+ errors=0;
+ retries=0;
+ found=[];
+ errorMessages=[];
+ workers=[];
+
+ $("scanned").textContent="0";
+ $("found").textContent="0";
+ $("errorCount").textContent="0";
+ $("retries").textContent="0";
+ $("errors").textContent="";
+ $("wait").textContent="Loading NSE stock list...";
+ $("results").innerHTML='<tr><td colspan="4" class="empty">Scanning stocks...</td></tr>';
+
+ $("scanBtn").textContent="STOP SCAN";
+ $("scanBtn").classList.add("stop");
+
+ const uiTimeframe=$("timeframe").value;
+ const days=Number($("lookback").value);
+ const minStrength=Number($("strength").value);
+
+ try{
+  stocks=await getStocks();
+
+  if(!scanning) return;
+
+  $("total").textContent=stocks.length;
+  $("wait").textContent="Waiting before next data request: 1 sec";
+
+  if(!stocks.length) throw new Error("No NSE stocks found in CSV");
+
+  // Two workers to reduce request-rate pressure.
+  const workerCount=2;
+
+  for(let i=0;i<workerCount;i++){
+   workers.push(runWorker(uiTimeframe,days,minStrength));
+  }
+
+  await Promise.all(workers);
+
+ }catch(error){
+  errorMessages.push("Scan error: "+(error.message||error));
+  showErrors();
+ }finally{
+  scanning=false;
+  $("scanBtn").textContent="SCAN NOW";
+  $("scanBtn").classList.remove("stop");
+  $("wait").textContent="";
+  updateStats();
+ }
+}
+
+function stopScan(){
+ scanning=false;
+ $("scanBtn").textContent="SCAN NOW";
+ $("scanBtn").classList.remove("stop");
+ $("wait").textContent="Stopping scan...";
+}
+
+$("scanBtn").addEventListener("click",()=>{
+ if(scanning){
+  stopScan();
+ }else{
+  startScan();
+ }
+});
+</script>
+</body>
+</html>
+te.now()+wait
     );
 
     $("retryInfo").textContent=
