@@ -62,9 +62,7 @@ th{color:#93a4ba;font-weight:500}
 <div style="overflow-x:auto;margin-top:12px">
 <table>
 <thead><tr><th>STOCK</th><th>PRICE</th><th>DATE</th></tr></thead>
-<tbody id="results">
-<tr><td colspan="3" class="empty">Press SCAN to load results</td></tr>
-</tbody>
+<tbody id="results"><tr><td colspan="3" class="empty">Press SCAN to load results</td></tr></tbody>
 </table>
 </div>
 </div>
@@ -76,51 +74,37 @@ First 15-minute candle: Green<br>
 Open, High, Low and Close strictly above previous day's High.
 </div>
 </div>
-
 <script>
-const RESULTS_URL = './results.json';
+const RESULTS_URL='./results.json';
 async function loadResults(){
  const btn=document.getElementById('scan');
  const status=document.getElementById('status');
  const period=Number(document.getElementById('lookback').value);
  const tbody=document.getElementById('results');
-
  btn.disabled=true;
  status.textContent='Fetching latest saved scan results...';
  tbody.innerHTML='<tr><td colspan="3" class="empty">Loading results...</td></tr>';
  try{
   const response=await fetch(RESULTS_URL+'?t='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('Scan results not found. Run GitHub Actions first.');
-
   const data=await response.json();
   const rows=(data.results||[]).filter(x=>Number(x.lookback_day)<period);
-
   document.getElementById('found').textContent=rows.length;
   document.getElementById('scanned').textContent=data.scanned??'—';
   document.getElementById('failed').textContent=data.failed??'—';
-  if(rows.length===0){
+  if(!rows.length){
    tbody.innerHTML='<tr><td colspan="3" class="empty">No matching stocks found.</td></tr>';
   }else{
-   tbody.innerHTML=rows.map(x=>`
-    <tr>
-     <td class="green"><b>${escapeHtml(x.symbol)}</b></td>
-     <td>₹${Number(x.price).toFixed(2)}</td>
-     <td>${escapeHtml(x.date)}</td>
-    </tr>`).join('');
+   tbody.innerHTML=rows.map(x=>`<tr><td class="green"><b>${escapeHtml(x.symbol)}</b></td><td>₹${Number(x.price).toFixed(2)}</td><td>${escapeHtml(x.date)}</td></tr>`).join('');
   }
   status.textContent='Last updated: '+(data.updated?new Date(data.updated).toLocaleString():'Unknown');
  }catch(e){
   tbody.innerHTML='<tr><td colspan="3" class="empty">'+escapeHtml(e.message)+'</td></tr>';
   status.textContent='Unable to load results';
- }finally{
-  btn.disabled=false;
- }
+ }finally{btn.disabled=false;}
 }
-
 function escapeHtml(s){
- return String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
- }[c]));
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
 </body>
