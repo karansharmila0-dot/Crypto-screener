@@ -492,7 +492,6 @@ function addFailed(symbol,error){
   reason:String(error&&error.message?error.message:error)
  });
 
- document.getElementById("failed").textContent=failedCoins.length;
  document.querySelector("#errorDetails summary").textContent=
   "Failed coin details — "+failedCoins.length;
 
@@ -536,7 +535,6 @@ async function runScan(){
  document.getElementById("resultFilter").value="ALL";
  document.getElementById("scannedFailed").textContent="0 / 0";
  document.getElementById("matches").textContent="0";
- document.getElementById("failed").textContent="0";
  document.getElementById("countA").textContent="0";
  document.getElementById("countB").textContent="0";
  document.getElementById("countAB").textContent="0";
@@ -579,7 +577,6 @@ async function runScan(){
 
     completed++;
     updateScannedFailed(completed);
-    document.getElementById("matches").textContent=allResults.length;
 
     if(completed%3===0 || completed===symbols.length){
      setStatus(
