@@ -18,15 +18,24 @@ select{width:100%;padding:11px;border-radius:7px;border:1px solid #39475a;backgr
 button{width:100%;padding:13px;border:0;border-radius:7px;background:#3478f6;color:white;font-weight:bold;font-size:15px;cursor:pointer;margin-top:12px}
 button:disabled{opacity:.5}
 #status{font-size:12px;color:#65b5ff;line-height:1.6;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:12px}
-.stat{background:#1b2432;border:1px solid #303c4d;border-radius:8px;padding:9px;min-width:0}
-.stat small{color:#9ba8ba;font-size:10px}
-.stat strong{display:block;font-size:17px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.info{color:#aab6c7;font-size:11px;line-height:1.7;margin-top:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:#1b2432;border:1px solid #303c4d;border-radius:8px;padding:11px;min-width:0}
+.stat small{color:#9ba8ba;font-size:11px}
+.stat strong{display:block;font-size:20px;margin-top:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pattern-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.pattern-stat{background:#1b2432;border:1px solid #303c4d;border-radius:8px;padding:11px}
+.pattern-stat small{font-size:11px;color:#9ba8ba;display:block}
+.pattern-stat strong{display:block;font-size:22px;margin-top:7px}
+.pattern-stat.normal strong{color:#48df9a}
+.pattern-stat.aplus strong{color:#f5c66b}
+.pattern-stat.both strong{color:#75aaff}
+.info{color:#aab6c7;font-size:11px;line-height:1.8;margin-top:12px}
 .results-panel{padding:0;overflow:hidden}
 .results-heading{padding:12px 13px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #303c4d}
 .results-heading h3{font-size:14px;margin:0}
 #resultCount{color:#9ba8ba;font-size:11px}
+.filter-area{padding:10px 13px;border-bottom:1px solid #303c4d;background:#182333}
+.filter-area label{margin-bottom:6px}
 .result-scroll{height:56vh;min-height:220px;max-height:560px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#53647a #172130}
 table{width:100%;border-collapse:collapse;min-width:570px}
 th,td{padding:11px 9px;text-align:left;border-bottom:1px solid #293343;font-size:12px;white-space:nowrap}
@@ -37,17 +46,22 @@ tr:hover{background:#202d40}
 .pattern-tag{color:#f5c66b;font-weight:bold}
 .date{color:#c5d1e0}
 .empty{text-align:center;color:#9ba8ba;padding:25px 10px}
-details{margin-top:12px;border:1px solid #39475a;border-radius:7px;padding:10px}
+details{margin-top:12px;border:1px solid #39475a;border-radius:7px;padding:10px;background:#1b2432}
 summary{font-size:12px;color:#f0ad4e;cursor:pointer}
 .error-list{max-height:220px;overflow:auto;margin-top:9px}
 .error-item{padding:7px 2px;border-bottom:1px solid #303c4d;font-size:11px;color:#c5d1e0;overflow-wrap:anywhere}
 .error-item b{color:#ff9b9b}
+.rules-panel{margin-top:12px}
+.rules-title{font-size:13px;font-weight:bold;margin:0 0 9px}
 @media(max-width:600px){
  body{padding:9px}
  h1{font-size:20px}
  .panel{padding:10px}
- .stats{grid-template-columns:repeat(2,1fr)}
- .stat strong{font-size:16px}
+ .stat strong{font-size:19px}
+ .pattern-stats{gap:6px}
+ .pattern-stat{padding:8px}
+ .pattern-stat small{font-size:10px}
+ .pattern-stat strong{font-size:20px}
  th,td{padding:10px 7px;font-size:11px}
  .result-scroll{height:58vh}
 }
@@ -81,24 +95,32 @@ summary{font-size:12px;color:#f0ad4e;cursor:pointer}
 
  <button id="scanBtn" onclick="runScan()">START SCAN</button>
  <div id="status">Ready. Press START SCAN to begin.</div>
-
- <div class="info">
-  • Custom daily session: 5:30 AM to next day 5:30 AM IST.<br>
-  • Pattern A: Daily High-Low movement meets selected threshold; final 1H candle makes the day's High.<br>
-  • Pattern B: 4 or more consecutive green days, each next day's High and Low strictly higher.<br>
-  • Pattern B movement: fixed 20% or above. Pattern A dropdown does not affect it.<br>
-  • Pattern B final green day's 4:30–5:30 AM candle must make its daily High.<br>
-  • Pattern B checks every possible ending day inside selected lookback. Older daily candles verify the sequence.<br>
-  • Same coin on different dates/patterns gets separate rows. Same coin + same date qualifying for A and B gets (A+A).<br>
-  • Manual scan only. No auto-refresh.
- </div>
 </div>
 
 <div class="stats">
- <div class="stat"><small>Pairs Scanned</small><strong id="scanned">0</strong></div>
- <div class="stat"><small>Matching Results</small><strong id="matches">0</strong></div>
- <div class="stat"><small>Failed Pairs</small><strong id="failed">0</strong></div>
- <div class="stat"><small>Last Scan</small><strong id="updated">--</strong></div>
+ <div class="stat">
+  <small>PAIRS SCANNED / FAILED</small>
+  <strong id="scannedFailed">0 / 0</strong>
+ </div>
+ <div class="stat">
+  <small>MATCHING RESULTS</small>
+  <strong id="matches">0</strong>
+ </div>
+</div>
+
+<div class="pattern-stats">
+ <div class="pattern-stat normal">
+  <small>NORMAL — PATTERN A</small>
+  <strong id="countA">0</strong>
+ </div>
+ <div class="pattern-stat aplus">
+  <small>A+ — PATTERN B</small>
+  <strong id="countB">0</strong>
+ </div>
+ <div class="pattern-stat both">
+  <small>A+A — BOTH SAME DAY</small>
+  <strong id="countAB">0</strong>
+ </div>
 </div>
 
 <div class="panel results-panel">
@@ -106,6 +128,16 @@ summary{font-size:12px;color:#f0ad4e;cursor:pointer}
   <h3>SCREENER RESULTS</h3>
   <span id="resultCount">0 results</span>
  </div>
+
+ <div class="filter-area">
+  <label>SHOW RESULTS</label>
+  <select id="resultFilter" onchange="renderResults()">
+   <option value="ALL" selected>ALL — Show All Results</option>
+   <option value="APLUS">A+ — Show A+ and A+A</option>
+   <option value="NORMAL">NORMAL — Pattern A Only</option>
+  </select>
+ </div>
+
  <div class="result-scroll" id="resultScroll">
   <table>
    <thead>
@@ -131,6 +163,21 @@ summary{font-size:12px;color:#f0ad4e;cursor:pointer}
  </div>
 </details>
 
+<div class="panel rules-panel">
+ <div class="rules-title">SCANNER CONDITIONS</div>
+ <div class="info">
+  • Binance USDT perpetual futures pairs.<br>
+  • Custom daily session: 5:30 AM to next day 5:30 AM IST.<br>
+  • Pattern A: Daily High-Low movement meets selected threshold; final 1H candle makes the day's High.<br>
+  • Pattern B: 4 or more consecutive green days, each next day's High and Low strictly higher.<br>
+  • Pattern B movement: fixed 20% or above. Pattern A dropdown does not affect it.<br>
+  • Pattern B final green day's 4:30–5:30 AM candle must make its daily High.<br>
+  • Pattern B checks every possible ending day inside selected lookback. Older daily candles verify the sequence.<br>
+  • Same coin on different dates/patterns gets separate rows. Same coin + same date qualifying for A and B gets (A+A).<br>
+  • Manual scan only. No auto-refresh.
+ </div>
+</div>
+
 </div>
 
 <script>
@@ -138,7 +185,6 @@ const API="https://fapi.binance.com";
 const WORKERS=3;
 const REQUEST_DELAY=180;
 const HOUR=3600000;
-const DAY=86400000;
 
 let scanning=false;
 let allResults=[];
@@ -157,8 +203,11 @@ function formatDate(key){
 function setStatus(s){
  document.getElementById("status").textContent=s;
 }
+function updateScannedFailed(scanned){
+ document.getElementById("scannedFailed").textContent=
+  scanned+" / "+failedCoins.length;
+}
 
-// Retry failed requests, including Binance rate limits.
 async function fetchJSON(url){
  let lastError;
 
@@ -180,21 +229,16 @@ async function fetchJSON(url){
       "; retry after "+retry+" seconds");
    }
 
-   if(!response.ok){
-    throw new Error("HTTP "+response.status);
-   }
-
+   if(!response.ok)throw new Error("HTTP "+response.status);
    return await response.json();
 
   }catch(e){
    lastError=e;
    if(attempt<4){
-    const delay=Math.min(12000,1000*Math.pow(2,attempt));
-    await sleep(delay);
+    await sleep(Math.min(12000,1000*Math.pow(2,attempt)));
    }
   }
  }
-
  throw lastError||new Error("Request failed");
 }
 
@@ -210,13 +254,10 @@ async function getSymbols(){
   .map(s=>s.symbol);
 }
 
-// Fetch daily candles, including older history for Pattern B.
-// UTC 00:00 is 05:30 AM IST.
 async function getDailyCandles(symbol){
  const url=API+"/fapi/v1/klines?symbol="+
   encodeURIComponent(symbol)+
-  "&interval=1d&endTime="+scanNow+
-  "&limit=1500";
+  "&interval=1d&endTime="+scanNow+"&limit=1500";
 
  const data=await fetchJSON(url);
 
@@ -235,8 +276,6 @@ async function getDailyCandles(symbol){
   .sort((a,b)=>a.openTime-b.openTime);
 }
 
-// Fetch 1H bars for the selected lookback.
-// The last hourly candle of each custom day starts at 23:00 UTC.
 async function getHourlyVerification(symbol,firstDay){
  const startTime=firstDay.openTime+23*HOUR;
  let cursor=startTime;
@@ -257,7 +296,6 @@ async function getHourlyVerification(symbol,firstDay){
 
   const next=Number(batch[batch.length-1][0])+HOUR;
   if(next<=cursor)break;
-
   cursor=next;
   if(batch.length<1500)break;
  }
@@ -272,67 +310,50 @@ async function getHourlyVerification(symbol,firstDay){
 function lastHourMadeDailyHigh(day,hourMap){
  const expectedOpen=day.openTime+23*HOUR;
  const hourHigh=hourMap.get(expectedOpen);
-
  if(hourHigh===undefined)return false;
 
  const tolerance=Math.max(day.high*1e-10,1e-12);
  return Math.abs(hourHigh-day.high)<=tolerance;
 }
 
-// Pattern A: check every eligible date.
 function getPatternA(daily,lookback,minMovement,hourMap){
  const recent=daily.slice(-lookback);
  const results=[];
 
  for(const day of recent){
   if(day.low<=0)continue;
-
   const movement=((day.high-day.low)/day.low)*100;
 
-  if(
-   movement>=minMovement &&
-   lastHourMadeDailyHigh(day,hourMap)
-  ){
+  if(movement>=minMovement &&
+     lastHourMadeDailyHigh(day,hourMap)){
    results.push({
-    symbol:"",
-    pattern:"A",
-    date:day.date,
-    timestamp:day.openTime,
-    movement,
-    high:day.high,
-    low:day.low
+    pattern:"A",date:day.date,timestamp:day.openTime,
+    movement,high:day.high,low:day.low
    });
   }
  }
  return results;
 }
 
-// Pattern B: test EVERY possible ending date inside lookback.
-// Historical days before lookback are used to verify the run.
 function getPatternB(daily,lookback,hourMap){
  const firstEligible=Math.max(0,daily.length-lookback);
  const results=[];
 
  for(let end=firstEligible;end<daily.length;end++){
   const last=daily[end];
-
   if(!last.green)continue;
-
   if(!lastHourMadeDailyHigh(last,hourMap))continue;
 
   let start=end;
 
-  // Expand backwards through consecutive green HH/HL candles.
   while(start>0){
    const current=daily[start];
    const previous=daily[start-1];
 
    if(!current.green || !previous.green)break;
 
-   if(
-    current.high>previous.high &&
-    current.low>previous.low
-   ){
+   if(current.high>previous.high &&
+      current.low>previous.low){
     start--;
    }else{
     break;
@@ -349,13 +370,8 @@ function getPatternB(daily,lookback,hourMap){
   if(movement<20)continue;
 
   results.push({
-   symbol:"",
-   pattern:"B",
-   date:last.date,
-   timestamp:last.openTime,
-   movement,
-   high:last.high,
-   low:first.low,
+   pattern:"B",date:last.date,timestamp:last.openTime,
+   movement,high:last.high,low:first.low,
    sequenceLength:length
   });
  }
@@ -363,8 +379,6 @@ function getPatternB(daily,lookback,hourMap){
  return results;
 }
 
-// Merge results only when symbol AND date are identical.
-// Different dates always remain separate entries.
 function mergeSameDay(results){
  const map=new Map();
 
@@ -377,11 +391,7 @@ function mergeSameDay(results){
   }
 
   const old=map.get(key);
-
-  if(old.pattern===item.pattern){
-   // Same pattern and same day: do not duplicate the row.
-   continue;
-  }
+  if(old.pattern===item.pattern)continue;
 
   const a=old.pattern==="A"?old:item;
   const b=old.pattern==="B"?old:item;
@@ -405,53 +415,74 @@ function mergeSameDay(results){
  );
 }
 
-function renderResults(){
- const tbody=document.getElementById("results");
+function updatePatternCounts(){
+ let countA=0,countB=0,countAB=0;
 
- if(!allResults.length){
-  tbody.innerHTML=
-   '<tr><td colspan="5" class="empty">No matching results found.</td></tr>';
- }else{
-  tbody.innerHTML=allResults.map(x=>{
-   let tag="";
-   let movement="";
-   let high=formatNumber(x.high);
-   let low="";
-
-   if(x.pattern==="A"){
-    movement=x.movement.toFixed(2)+"%";
-    low=formatNumber(x.low);
-   }else if(x.pattern==="B"){
-    tag='<span class="pattern-tag"> (A+)</span>';
-    movement=x.movement.toFixed(2)+"%";
-    low=formatNumber(x.low);
-   }else{
-    tag='<span class="pattern-tag"> (A+A)</span>';
-    movement="A: "+x.movementA.toFixed(2)+
-     "% / B: "+x.movementB.toFixed(2)+"%";
-    low="A: "+formatNumber(x.lowA)+
-     " / B: "+formatNumber(x.lowB);
-   }
-
-   return `<tr>
-    <td class="coin">${x.symbol}${tag}</td>
-    <td class="date">${formatDate(x.date)}</td>
-    <td class="green">${movement}</td>
-    <td>${high}</td>
-    <td>${low}</td>
-   </tr>`;
-  }).join("");
+ for(const item of allResults){
+  if(item.pattern==="A")countA++;
+  else if(item.pattern==="B")countB++;
+  else if(item.pattern==="AB")countAB++;
  }
 
+ document.getElementById("countA").textContent=countA;
+ document.getElementById("countB").textContent=countB;
+ document.getElementById("countAB").textContent=countAB;
  document.getElementById("matches").textContent=allResults.length;
- document.getElementById("resultCount").textContent=allResults.length+" results";
+}
+
+function renderResults(){
+ const tbody=document.getElementById("results");
+ const filter=document.getElementById("resultFilter").value;
+
+ let shown=allResults.filter(x=>{
+  if(filter==="APLUS")return x.pattern==="B"||x.pattern==="AB";
+  if(filter==="NORMAL")return x.pattern==="A";
+  return true;
+ });
+
+ document.getElementById("resultCount").textContent=
+  shown.length+" results";
+
+ if(!shown.length){
+  tbody.innerHTML=
+   '<tr><td colspan="5" class="empty">No results in this filter.</td></tr>';
+  return;
+ }
+
+ tbody.innerHTML=shown.map(x=>{
+  let tag="";
+  let movement="";
+  let low="";
+
+  if(x.pattern==="A"){
+   movement=x.movement.toFixed(2)+"%";
+   low=formatNumber(x.low);
+  }else if(x.pattern==="B"){
+   tag='<span class="pattern-tag"> (A+)</span>';
+   movement=x.movement.toFixed(2)+"%";
+   low=formatNumber(x.low);
+  }else{
+   tag='<span class="pattern-tag"> (A+A)</span>';
+   movement="A: "+x.movementA.toFixed(2)+
+    "% / B: "+x.movementB.toFixed(2)+"%";
+   low="A: "+formatNumber(x.lowA)+
+    " / B: "+formatNumber(x.lowB);
+  }
+
+  return `<tr>
+   <td class="coin">${x.symbol}${tag}</td>
+   <td class="date">${formatDate(x.date)}</td>
+   <td class="green">${movement}</td>
+   <td>${formatNumber(x.high)}</td>
+   <td>${low}</td>
+  </tr>`;
+ }).join("");
 }
 
 function addCoinResults(symbol,results){
  const tagged=results.map(x=>({...x,symbol}));
- const combined=mergeSameDay([...allResults,...tagged]);
-
- allResults=combined;
+ allResults=mergeSameDay([...allResults,...tagged]);
+ updatePatternCounts();
  renderResults();
 }
 
@@ -475,12 +506,9 @@ async function scanCoin(symbol,lookback,minMovement){
  const daily=await getDailyCandles(symbol);
  if(!daily.length)return [];
 
- // Only completed daily dates are used.
  const recent=daily.slice(-lookback);
  if(!recent.length)return [];
 
- // The 1H verification data starts at the final hour of
- // the earliest date being checked.
  const hourMap=await getHourlyVerification(symbol,recent[0]);
 
  const a=getPatternA(daily,lookback,minMovement,hourMap);
@@ -505,10 +533,13 @@ async function runScan(){
  const lookback=Number(document.getElementById("lookback").value);
  const minMovement=Number(document.getElementById("movement").value);
 
- document.getElementById("scanned").textContent="0";
+ document.getElementById("resultFilter").value="ALL";
+ document.getElementById("scannedFailed").textContent="0 / 0";
  document.getElementById("matches").textContent="0";
  document.getElementById("failed").textContent="0";
- document.getElementById("updated").textContent="--";
+ document.getElementById("countA").textContent="0";
+ document.getElementById("countB").textContent="0";
+ document.getElementById("countAB").textContent="0";
  document.getElementById("resultCount").textContent="0 results";
  document.getElementById("resultScroll").scrollTop=0;
  document.querySelector("#errorDetails summary").textContent=
@@ -521,8 +552,8 @@ async function runScan(){
 
  try{
   setStatus("Loading Binance USDT perpetual pairs...");
-
   const symbols=await getSymbols();
+
   let cursor=0;
   let completed=0;
 
@@ -540,19 +571,14 @@ async function runScan(){
 
     try{
      await sleep(REQUEST_DELAY);
-
      const results=await scanCoin(symbol,lookback,minMovement);
-
-     if(results.length){
-      addCoinResults(symbol,results);
-     }
+     if(results.length)addCoinResults(symbol,results);
     }catch(error){
      addFailed(symbol,error);
     }
 
     completed++;
-
-    document.getElementById("scanned").textContent=completed;
+    updateScannedFailed(completed);
     document.getElementById("matches").textContent=allResults.length;
 
     if(completed%3===0 || completed===symbols.length){
@@ -573,10 +599,9 @@ async function runScan(){
    b.timestamp-a.timestamp ||
    a.symbol.localeCompare(b.symbol)
   );
-  renderResults();
 
-  document.getElementById("updated").textContent=
-   new Date().toLocaleTimeString();
+  updatePatternCounts();
+  renderResults();
 
   setStatus(
    "Scan completed. "+allResults.length+
@@ -593,8 +618,6 @@ async function runScan(){
   button.textContent="START SCAN";
  }
 }
-
-// Manual scanning only. No auto-refresh or page-load scan.
 </script>
 </body>
 </html>
