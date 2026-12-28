@@ -1,0 +1,38 @@
+
+name: NSE 15M Breakout Scanner
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10 4 * * 1-5'
+
+permissions:
+  contents: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install packages
+        run: pip install -r nse-screener/requirements-nse.txt
+
+      - name: Run NSE scanner
+        run: python nse-screener/nse_15min_scanner.py
+
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add nse-screener/results.json
+          git commit -m "Update NSE scanner results" || echo "No changes"
+          git push
