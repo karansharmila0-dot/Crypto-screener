@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -37,7 +36,6 @@ th{color:#93a4ba;font-weight:500}
 <div class="container">
 <h2>NSE 15M BREAKOUT</h2>
 <div class="sub">Indian Equity Market · Historical Scanner</div>
-
 <div class="panel">
 <div class="controls">
 <div style="flex:1">
@@ -45,15 +43,13 @@ th{color:#93a4ba;font-weight:500}
 <select id="lookback">
 <option value="3" selected>3 Days</option>
 <option value="10">10 Days</option>
-<option value="45">45 Days</option>
-<option value="90">90 Days</option>
+<option value="60">60 Days</option>
 </select>
 </div>
 <button id="scan" onclick="loadResults()">SCAN</button>
 </div>
 <div id="status">Ready to scan</div>
 </div>
-
 <div class="panel">
 <div class="stats">
 <div class="stat"><small>Stocks Found</small><strong id="found">0</strong></div>
@@ -61,7 +57,6 @@ th{color:#93a4ba;font-weight:500}
 <div class="stat"><small>Failed</small><strong id="failed">—</strong></div>
 </div>
 </div>
-
 <div class="panel">
 <strong>SCAN RESULTS</strong>
 <div style="overflow-x:auto;margin-top:12px">
@@ -73,7 +68,6 @@ th{color:#93a4ba;font-weight:500}
 </table>
 </div>
 </div>
-
 <div class="panel footer">
 <strong>SCANNER CONDITIONS</strong><br>
 Previous day volume &gt; 100,000<br>
@@ -85,7 +79,6 @@ Open, High, Low and Close strictly above previous day's High.
 
 <script>
 const RESULTS_URL = './results.json';
-
 async function loadResults(){
  const btn=document.getElementById('scan');
  const status=document.getElementById('status');
@@ -95,18 +88,16 @@ async function loadResults(){
  btn.disabled=true;
  status.textContent='Fetching latest saved scan results...';
  tbody.innerHTML='<tr><td colspan="3" class="empty">Loading results...</td></tr>';
-
  try{
   const response=await fetch(RESULTS_URL+'?t='+Date.now(),{cache:'no-store'});
   if(!response.ok)throw new Error('Scan results not found. Run GitHub Actions first.');
 
   const data=await response.json();
-  const rows=(data.results||[]).filter(x=>Number(x.lookback_day)<=period);
+  const rows=(data.results||[]).filter(x=>Number(x.lookback_day)<period);
 
   document.getElementById('found').textContent=rows.length;
   document.getElementById('scanned').textContent=data.scanned??'—';
   document.getElementById('failed').textContent=data.failed??'—';
-
   if(rows.length===0){
    tbody.innerHTML='<tr><td colspan="3" class="empty">No matching stocks found.</td></tr>';
   }else{
@@ -117,7 +108,6 @@ async function loadResults(){
      <td>${escapeHtml(x.date)}</td>
     </tr>`).join('');
   }
-
   status.textContent='Last updated: '+(data.updated?new Date(data.updated).toLocaleString():'Unknown');
  }catch(e){
   tbody.innerHTML='<tr><td colspan="3" class="empty">'+escapeHtml(e.message)+'</td></tr>';
