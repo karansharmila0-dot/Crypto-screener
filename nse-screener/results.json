@@ -1,4252 +1,4928 @@
 {
-  "updated": "2027-01-01T05:04:55.244455+00:00",
-  "scanned": 2636,
-  "failed": 33,
-  "total": 2669,
+  "updated_at": "2027-01-01T17:09:32.483108+05:30",
+  "lookback_days": 60,
+  "total_matches": 546,
+  "conditions": {
+    "minimum_movement_percent": 3.0,
+    "minimum_opening_price": 250.0,
+    "minimum_current_day_volume": 500000,
+    "required_candle": "15:15-15:30",
+    "candle_high_equals_day_high": true
+  },
   "results": [
     {
-      "symbol": "TORNTPOWER",
-      "price": 1212.0,
       "date": "2027-01-01",
-      "lookback_day": 0
+      "symbol": "ASIANENE",
+      "open": 250.95,
+      "day_high": 303.0,
+      "movement": 20.74,
+      "candle_high": 303.0,
+      "current_volume": 852720
     },
     {
-      "symbol": "MILKYMIST",
-      "price": 311.95,
       "date": "2027-01-01",
-      "lookback_day": 0
+      "symbol": "GNA",
+      "open": 485.0,
+      "day_high": 551.9,
+      "movement": 13.79,
+      "candle_high": 551.9,
+      "current_volume": 3107985
     },
     {
-      "symbol": "KEI",
-      "price": 3454.3,
       "date": "2027-01-01",
-      "lookback_day": 0
+      "symbol": "KARAMTARA",
+      "open": 349.0,
+      "day_high": 386.25,
+      "movement": 10.67,
+      "candle_high": 386.25,
+      "current_volume": 1451428
     },
     {
-      "symbol": "CHEMPLASTS",
-      "price": 328.75,
       "date": "2027-01-01",
-      "lookback_day": 0
+      "symbol": "SHREEJISPG",
+      "open": 651.7,
+      "day_high": 715.0,
+      "movement": 9.71,
+      "candle_high": 715.0,
+      "current_volume": 3887842
     },
     {
-      "symbol": "ARVINDFASN",
-      "price": 314.55,
       "date": "2027-01-01",
-      "lookback_day": 0
+      "symbol": "ANJALILAB",
+      "open": 820.0,
+      "day_high": 876.95,
+      "movement": 6.95,
+      "candle_high": 876.95,
+      "current_volume": 5490584
     },
     {
-      "symbol": "AAVAS",
-      "price": 1098.2,
       "date": "2027-01-01",
-      "lookback_day": 0
-    },
-    {
-      "symbol": "POLYCAB",
-      "price": 6749.5,
-      "date": "2026-12-31",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "HINDZINC",
-      "price": 522.0,
-      "date": "2026-12-31",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "TRENT",
-      "price": 3264.0,
-      "date": "2026-12-30",
-      "lookback_day": 2
-    },
-    {
-      "symbol": "TIMEX",
-      "price": 757.95,
-      "date": "2026-12-30",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "PHOENIXLTD",
-      "price": 2362.9,
-      "date": "2026-12-30",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "KISSHT",
-      "price": 316.7,
-      "date": "2026-12-30",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "JNPR",
-      "price": 244.71,
-      "date": "2026-12-30",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "HCLTECH",
-      "price": 1399.9,
-      "date": "2026-12-30",
-      "lookback_day": 1
-    },
-    {
-      "symbol": "EMUDHRA",
-      "price": 619.75,
-      "date": "2026-12-30",
-      "lookback_day": 2
-    },
-    {
-      "symbol": "TIMEX",
-      "price": 721.7,
-      "date": "2026-12-29",
-      "lookback_day": 2
-    },
-    {
-      "symbol": "SKMEGGPROD",
-      "price": 222.96,
-      "date": "2026-12-29",
-      "lookback_day": 2
-    },
-    {
-      "symbol": "IKS",
-      "price": 1427.9,
-      "date": "2026-12-29",
-      "lookback_day": 2
-    },
-    {
-      "symbol": "HDFIRE",
-      "price": 319.15,
-      "date": "2026-12-29",
-      "lookback_day": 2
-    },
-    {
-      "symbol": "EICHERMOT",
-      "price": 8439.5,
-      "date": "2026-12-29",
-      "lookback_day": 3
-    },
-    {
-      "symbol": "DIVISLAB",
-      "price": 12954.0,
-      "date": "2026-12-29",
-      "lookback_day": 3
-    },
-    {
-      "symbol": "CMSINFO",
-      "price": 210.89,
-      "date": "2026-12-29",
-      "lookback_day": 3
-    },
-    {
-      "symbol": "STLTECH",
-      "price": 577.2,
-      "date": "2026-12-28",
-      "lookback_day": 4
-    },
-    {
-      "symbol": "LTF",
-      "price": 262.05,
-      "date": "2026-12-28",
-      "lookback_day": 3
-    },
-    {
-      "symbol": "TITAN",
-      "price": 4845.0,
-      "date": "2026-12-24",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "MUTHOOTFIN",
-      "price": 2449.7,
-      "date": "2026-12-24",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "JUBLINGREA",
-      "price": 576.55,
-      "date": "2026-12-24",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "INDUSINDBK",
-      "price": 993.35,
-      "date": "2026-12-24",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "COROMANDEL",
-      "price": 2076.9,
-      "date": "2026-12-24",
-      "lookback_day": 4
-    },
-    {
-      "symbol": "TIPSMUSIC",
-      "price": 739.4,
-      "date": "2026-12-23",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "NATCOPHARM",
-      "price": 841.25,
-      "date": "2026-12-23",
-      "lookback_day": 6
-    },
-    {
-      "symbol": "ANTHEM",
-      "price": 1041.4,
-      "date": "2026-12-23",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "ACI",
-      "price": 565.25,
-      "date": "2026-12-23",
-      "lookback_day": 5
-    },
-    {
-      "symbol": "SBCL",
-      "price": 378.0,
-      "date": "2026-12-22",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "NELCAST",
-      "price": 214.36,
-      "date": "2026-12-22",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "JSWHL",
-      "price": 12622.0,
-      "date": "2026-12-22",
-      "lookback_day": 6
-    },
-    {
-      "symbol": "ZENTEC",
-      "price": 1860.1,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "VENUSPIPES",
-      "price": 1741.6,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "TRITURBINE",
-      "price": 485.4,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "SKIPPER",
-      "price": 481.0,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "MARINE",
-      "price": 423.9,
-      "date": "2026-12-21",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "LOTUSDEV",
-      "price": 229.46,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "HAL",
-      "price": 5561.5,
-      "date": "2026-12-21",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "BLISSGVS",
-      "price": 750.95,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "AZAD",
-      "price": 2719.9,
-      "date": "2026-12-21",
-      "lookback_day": 7
-    },
-    {
-      "symbol": "AFFLE",
-      "price": 1444.9,
-      "date": "2026-12-21",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "AEROFLEX",
-      "price": 501.15,
-      "date": "2026-12-21",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "VIMTALABS",
-      "price": 448.05,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "UNICHEMLAB",
-      "price": 558.15,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "TEMPSENS",
-      "price": 568.65,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "TECHNOCRAF",
-      "price": 574.5,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "SYRMA",
-      "price": 1680.0,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "SURAKSHA",
-      "price": 308.0,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "STLTECH",
-      "price": 535.95,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "SETL",
-      "price": 501.8,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "SBCL",
-      "price": 396.1,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "RPTECH",
-      "price": 637.95,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "PGIL",
-      "price": 1643.8,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "MTARTECH",
-      "price": 7114.5,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "KRN",
-      "price": 1079.0,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "HINDOILEXP",
-      "price": 214.5,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "HAPPYFORGE",
-      "price": 1802.6,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "ESDS",
-      "price": 967.3,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "EMCURE",
-      "price": 2207.5,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "BIRLACABLE",
-      "price": 268.3,
-      "date": "2026-12-18",
-      "lookback_day": 8
-    },
-    {
-      "symbol": "AEROFLEX",
-      "price": 475.45,
-      "date": "2026-12-18",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "TONBO",
-      "price": 1561.0,
-      "date": "2026-12-17",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "SBCL",
-      "price": 390.43,
-      "date": "2026-12-17",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "GVT&D",
-      "price": 4173.0,
-      "date": "2026-12-17",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "EMUDHRA",
-      "price": 645.1,
-      "date": "2026-12-17",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "BIRLACABLE",
-      "price": 255.55,
-      "date": "2026-12-17",
-      "lookback_day": 9
-    },
-    {
-      "symbol": "XPROINDIA",
-      "price": 1159.1,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "VAML",
-      "price": 387.05,
-      "date": "2026-12-16",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "SOLARA",
-      "price": 693.05,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "SBCL",
-      "price": 390.2,
-      "date": "2026-12-16",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "RUBICON",
-      "price": 2051.2,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "LANDMARK",
-      "price": 412.85,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "JUNIPER",
-      "price": 207.52,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "CENTUM",
-      "price": 4561.3,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2900.0,
-      "date": "2026-12-16",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "AONESTEELS",
-      "price": 560.15,
-      "date": "2026-12-16",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "AJAXENGG",
-      "price": 665.6,
-      "date": "2026-12-16",
-      "lookback_day": 10
-    },
-    {
-      "symbol": "STYLEBAAZA",
-      "price": 649.5,
-      "date": "2026-12-15",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "SHRINGARMS",
-      "price": 266.15,
-      "date": "2026-12-15",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "RATNAVEER",
-      "price": 513.6,
-      "date": "2026-12-15",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "QUICKHEAL",
-      "price": 255.43,
-      "date": "2026-12-15",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "NRL",
-      "price": 215.08,
-      "date": "2026-12-15",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "MIIL",
-      "price": 758.75,
-      "date": "2026-12-15",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "MFSL",
-      "price": 1412.4,
-      "date": "2026-12-15",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "INDUSTOWER",
-      "price": 377.4,
-      "date": "2026-12-15",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "HLEGLAS",
-      "price": 431.8,
-      "date": "2026-12-15",
-      "lookback_day": 11
-    },
-    {
-      "symbol": "EMUDHRA",
-      "price": 585.8,
-      "date": "2026-12-15",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2885.0,
-      "date": "2026-12-15",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "WHIRLPOOL",
-      "price": 816.9,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "TIPSMUSIC",
-      "price": 765.5,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "SUNPHARMA",
-      "price": 1927.0,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "STYLEBAAZA",
-      "price": 619.05,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "STUDDS",
-      "price": 470.0,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "SONACOMS",
-      "price": 982.6,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "SIEMENS",
-      "price": 3630.7,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "SETL",
-      "price": 408.5,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "PRESTIGE",
-      "price": 1759.0,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "PDSL",
-      "price": 460.25,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "NRBBEARING",
-      "price": 502.8,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "NETWEB",
-      "price": 4372.1,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "NATCOPHARM",
-      "price": 808.9,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "MINDACORP",
-      "price": 723.8,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "LTF",
-      "price": 268.2,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "KEI",
-      "price": 3765.0,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "INDUSINDBK",
-      "price": 974.75,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "GREAVESCOT",
-      "price": 342.35,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "GOKEX",
-      "price": 887.65,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "GMMPFAUDLR",
-      "price": 1513.0,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "EXIDEIND",
-      "price": 388.35,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "ENDURANCE",
-      "price": 2757.8,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "EMUDHRA",
-      "price": 557.95,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "EIHOTEL",
-      "price": 363.15,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "CIPLA",
-      "price": 1496.0,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "CAMS",
-      "price": 728.2,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "BONFIG",
-      "price": 773.25,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "BEL",
-      "price": 421.0,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "BATAINDIA",
-      "price": 606.6,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "AUROPHARMA",
-      "price": 1901.2,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "ASTERDM",
-      "price": 793.55,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "ASKAUTOLTD",
-      "price": 629.2,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "ARVIND",
-      "price": 521.85,
-      "date": "2026-12-14",
-      "lookback_day": 12
-    },
-    {
-      "symbol": "ARTEMISMED",
-      "price": 341.0,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "ARE&M",
-      "price": 716.2,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "ACE",
-      "price": 1329.2,
-      "date": "2026-12-14",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "HPL",
-      "price": 288.4,
-      "date": "2026-12-11",
-      "lookback_day": 14
-    },
-    {
-      "symbol": "FUSIONCX",
-      "price": 282.2,
-      "date": "2026-12-11",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "CARBORUNIV",
-      "price": 1035.2,
-      "date": "2026-12-11",
-      "lookback_day": 13
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2841.0,
-      "date": "2026-12-11",
-      "lookback_day": 14
-    },
-    {
-      "symbol": "SOLARA",
-      "price": 626.95,
-      "date": "2026-12-10",
-      "lookback_day": 14
-    },
-    {
-      "symbol": "SHANTIGEAR",
-      "price": 547.6,
-      "date": "2026-12-10",
-      "lookback_day": 14
-    },
-    {
-      "symbol": "GVT&D",
-      "price": 4339.0,
-      "date": "2026-12-10",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "GRASIM",
-      "price": 3139.2,
-      "date": "2026-12-10",
-      "lookback_day": 14
-    },
-    {
-      "symbol": "ENRIN",
-      "price": 3375.0,
-      "date": "2026-12-10",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "ELECON",
-      "price": 446.1,
-      "date": "2026-12-10",
-      "lookback_day": 14
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2845.0,
-      "date": "2026-12-10",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "ANANTRAJ",
-      "price": 447.9,
-      "date": "2026-12-10",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "SUDEEPPHRM",
-      "price": 1513.4,
-      "date": "2026-12-09",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "SUDARSCHEM",
-      "price": 1151.7,
-      "date": "2026-12-09",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "SENORES",
-      "price": 1205.4,
-      "date": "2026-12-09",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "ORKLAINDIA",
-      "price": 540.95,
-      "date": "2026-12-09",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "INDHOTEL",
-      "price": 904.5,
-      "date": "2026-12-09",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "DHOOTTRANS",
-      "price": 1697.5,
-      "date": "2026-12-09",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2823.75,
-      "date": "2026-12-09",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "APLAPOLLO",
-      "price": 1568.2,
-      "date": "2026-12-09",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "AEROPLANE",
-      "price": 263.06,
-      "date": "2026-12-09",
-      "lookback_day": 15
-    },
-    {
-      "symbol": "ULTRACEMCO",
-      "price": 12070.0,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "TMPV",
-      "price": 260.65,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "THERMAX",
-      "price": 2745.7,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "SIGNATURE",
-      "price": 859.8,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "NRBBEARING",
-      "price": 490.65,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "LCL",
-      "price": 467.9,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "INDIGO",
-      "price": 5580.0,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "INDIANB",
-      "price": 927.3,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "HINDZINC",
-      "price": 552.8,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "HINDUNILVR",
-      "price": 2227.9,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "HINDPETRO",
-      "price": 381.5,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "HBLENGINE",
-      "price": 735.55,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "GRASIM",
-      "price": 3075.0,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "GODREJPROP",
-      "price": 1791.0,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "GHCL",
-      "price": 437.45,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "FORTIS",
-      "price": 871.0,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "DELHIVERY",
-      "price": 463.9,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "DATAPATTNS",
-      "price": 4390.0,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "CYIENT",
-      "price": 1384.8,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "CUPID",
-      "price": 453.75,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "BPCL",
-      "price": 293.6,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2815.0,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "BANKBARODA",
-      "price": 292.35,
-      "date": "2026-12-08",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "AFCONS",
-      "price": 217.81,
-      "date": "2026-12-08",
-      "lookback_day": 16
-    },
-    {
-      "symbol": "ZENSARTECH",
-      "price": 558.45,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "UTTAMSUGAR",
-      "price": 405.1,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "TENNIND",
-      "price": 452.25,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "TCS",
-      "price": 2546.0,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "PDSL",
-      "price": 465.35,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "PATELRMART",
-      "price": 240.02,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "LTM",
-      "price": 4260.8,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "INFY",
-      "price": 1171.3,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "HINDZINC",
-      "price": 538.1,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "HCLTECH",
-      "price": 1438.8,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "GCSL",
-      "price": 871.4,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "FLUOROCHEM",
-      "price": 5180.3,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "DALMIASUG",
-      "price": 524.15,
-      "date": "2026-12-07",
-      "lookback_day": 17
-    },
-    {
-      "symbol": "COFORGE",
-      "price": 2122.0,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2699.75,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "AEGISLOG",
-      "price": 1399.5,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "ACE",
-      "price": 1320.7,
-      "date": "2026-12-07",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "SETL",
-      "price": 403.05,
-      "date": "2026-12-04",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "NESTLEIND",
-      "price": 1290.0,
-      "date": "2026-12-04",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "EMUDHRA",
-      "price": 402.45,
-      "date": "2026-12-04",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2670.75,
-      "date": "2026-12-04",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "ASIANPAINT",
-      "price": 2586.8,
-      "date": "2026-12-04",
-      "lookback_day": 18
-    },
-    {
-      "symbol": "VOLTAS",
-      "price": 1187.4,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "UNOMINDA",
-      "price": 1380.0,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "THERMAX",
-      "price": 2681.2,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "SUNFLAG",
-      "price": 376.05,
-      "date": "2026-12-03",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "SHAKTIPUMP",
-      "price": 352.0,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "SENORES",
-      "price": 1197.6,
-      "date": "2026-12-03",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "MEDANTA",
-      "price": 1445.5,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "M&M",
-      "price": 3428.2,
-      "date": "2026-12-03",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "KRN",
-      "price": 1008.9,
-      "date": "2026-12-03",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "HINDZINC",
-      "price": 544.6,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "HDFCBANK",
-      "price": 858.15,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "HAPPSTMNDS",
-      "price": 280.55,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "FINCABLES",
-      "price": 1222.0,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "ENRIN",
-      "price": 3320.0,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "CYIENT",
-      "price": 1225.8,
-      "date": "2026-12-03",
-      "lookback_day": 19
-    },
-    {
-      "symbol": "CMSINFO",
-      "price": 207.52,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "BLSPOLY",
-      "price": 278.3,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "BEL",
-      "price": 417.5,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "ACUTAAS",
-      "price": 4135.0,
-      "date": "2026-12-03",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "UTLSOLAR",
-      "price": 311.65,
-      "date": "2026-12-02",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "SIGMAADV",
-      "price": 1023.6,
-      "date": "2026-12-02",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "MANINDS",
-      "price": 716.25,
-      "date": "2026-12-02",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "LOTUSDEV",
-      "price": 229.94,
-      "date": "2026-12-02",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "KANOHAR",
-      "price": 1019.6,
-      "date": "2026-12-02",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "GESHIP",
-      "price": 1627.3,
-      "date": "2026-12-02",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "DCBBANK",
-      "price": 223.73,
-      "date": "2026-12-02",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "CUPID",
-      "price": 431.55,
-      "date": "2026-12-02",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2690.0,
-      "date": "2026-12-02",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "APARINDS",
-      "price": 14570.0,
-      "date": "2026-12-02",
-      "lookback_day": 20
-    },
-    {
-      "symbol": "WOCKPHARMA",
-      "price": 2304.1,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "UTLSOLAR",
-      "price": 296.85,
-      "date": "2026-12-01",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "TMPV",
-      "price": 260.85,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "TATAPOWER",
-      "price": 323.05,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "TATAINVEST",
-      "price": 594.35,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "SWANCORP",
-      "price": 229.29,
-      "date": "2026-12-01",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "SIGMAADV",
-      "price": 974.9,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "SBILIFE",
-      "price": 1887.0,
-      "date": "2026-12-01",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "SBCL",
-      "price": 1035.8,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "POLYCAB",
-      "price": 7591.0,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "MTARTECH",
-      "price": 5873.0,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "KROSS",
-      "price": 279.15,
-      "date": "2026-12-01",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "JSWSTEEL",
-      "price": 1332.4,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
       "symbol": "INDOMIM",
-      "price": 1400.2,
-      "date": "2026-12-01",
-      "lookback_day": 22
+      "open": 1498.0,
+      "day_high": 1599.4,
+      "movement": 6.77,
+      "candle_high": 1599.4,
+      "current_volume": 751945
     },
     {
-      "symbol": "INDIGO",
-      "price": 5644.1,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "INDHOTEL",
-      "price": 894.3,
-      "date": "2026-12-01",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "GRAPHITE",
-      "price": 807.6,
-      "date": "2026-12-01",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "DEEDEV",
-      "price": 458.55,
-      "date": "2026-12-01",
-      "lookback_day": 21
-    },
-    {
-      "symbol": "WELSPUNLIV",
-      "price": 285.52,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "VIYASH",
-      "price": 228.37,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "UTLSOLAR",
-      "price": 282.75,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "TIMEX",
-      "price": 737.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "TIL",
-      "price": 212.47,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "TATAINVEST",
-      "price": 579.75,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "TATACHEM",
-      "price": 662.05,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "SUPREMEIND",
-      "price": 3200.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "STLTECH",
-      "price": 618.8,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "SIGMAADV",
-      "price": 928.5,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "SETL",
-      "price": 359.15,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "SBILIFE",
-      "price": 1856.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "RUBICON",
-      "price": 1869.3,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "NRBBEARING",
-      "price": 436.7,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "NETWEB",
-      "price": 4131.6,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "MTARTECH",
-      "price": 5800.5,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "MCX",
-      "price": 3900.0,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "LENSKART",
-      "price": 718.35,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "LALITHAA",
-      "price": 296.25,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "KRISHNADEF",
-      "price": 1284.6,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "ICIL",
-      "price": 591.6,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "HINDPETRO",
-      "price": 386.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "GVT&D",
-      "price": 4263.0,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "GOODLUCK",
-      "price": 518.1,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "GODFRYPHLP",
-      "price": 1797.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "GICRE",
-      "price": 335.5,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "ENRIN",
-      "price": 3102.0,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "ENGINERSIN",
-      "price": 300.75,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "CYIENTDLM",
-      "price": 787.5,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "CGPOWER",
-      "price": 793.0,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2458.5,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "BALAMINES",
-      "price": 1792.4,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "AZAD",
-      "price": 2405.6,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "ASTRAMICRO",
-      "price": 1666.9,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "ARVIND",
-      "price": 515.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "AETHER",
-      "price": 1761.4,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "ABDL",
-      "price": 838.0,
-      "date": "2026-11-30",
-      "lookback_day": 22
-    },
-    {
-      "symbol": "ABB",
-      "price": 7060.0,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "360ONE",
-      "price": 1230.0,
-      "date": "2026-11-30",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "VAML",
-      "price": 353.15,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "TITAN",
-      "price": 4631.1,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "TIL",
-      "price": 202.36,
-      "date": "2026-11-27",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "TBZ",
-      "price": 539.35,
-      "date": "2026-11-27",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "SYRMA",
-      "price": 1479.0,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "SWARAJ",
-      "price": 378.6,
-      "date": "2026-11-27",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "RAYMOND",
-      "price": 1183.2,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "MUTHOOTFIN",
-      "price": 2558.0,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "KMEW",
-      "price": 693.8,
-      "date": "2026-11-27",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "KALYANKJIL",
-      "price": 639.8,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "JINDALSTEL",
-      "price": 1114.8,
-      "date": "2026-11-27",
-      "lookback_day": 23
-    },
-    {
-      "symbol": "IDEAFORGE",
-      "price": 731.15,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "EMMVEE",
-      "price": 268.2,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "APLAPOLLO",
-      "price": 1481.5,
-      "date": "2026-11-27",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "VEDL",
-      "price": 232.8,
-      "date": "2026-11-26",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "TORNTPHARM",
-      "price": 4895.5,
-      "date": "2026-11-26",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "STYLEBAAZA",
-      "price": 515.5,
-      "date": "2026-11-26",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "OLIL",
-      "price": 389.35,
-      "date": "2026-11-26",
-      "lookback_day": 24
-    },
-    {
-      "symbol": "JWL",
-      "price": 222.46,
-      "date": "2026-11-26",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "HEROMOTOCO",
-      "price": 5751.5,
-      "date": "2026-11-26",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "STARHEALTH",
-      "price": 564.1,
-      "date": "2026-11-25",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "POLICYBZR",
-      "price": 1089.1,
-      "date": "2026-11-25",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "NH",
-      "price": 1974.2,
-      "date": "2026-11-25",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "MPHASIS",
-      "price": 2468.4,
-      "date": "2026-11-25",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "MILKYMIST",
-      "price": 339.45,
-      "date": "2026-11-25",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "MFSL",
-      "price": 1431.9,
-      "date": "2026-11-25",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "M&MFIN",
-      "price": 286.85,
-      "date": "2026-11-25",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "LTF",
-      "price": 274.0,
-      "date": "2026-11-25",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "ICICILIFE",
-      "price": 465.0,
-      "date": "2026-11-25",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "GRANULES",
-      "price": 837.75,
-      "date": "2026-11-25",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "CREDITACC",
-      "price": 983.8,
-      "date": "2026-11-25",
-      "lookback_day": 25
-    },
-    {
-      "symbol": "BRIGADE",
-      "price": 581.65,
-      "date": "2026-11-25",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "WINDMACHIN",
-      "price": 321.2,
-      "date": "2026-11-23",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "TITAN",
-      "price": 4620.0,
-      "date": "2026-11-23",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "TECHNOCRAF",
-      "price": 492.2,
-      "date": "2026-11-23",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "SGMART",
-      "price": 1097.05,
-      "date": "2026-11-23",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "MAXESTATES",
-      "price": 602.75,
-      "date": "2026-11-23",
-      "lookback_day": 26
-    },
-    {
-      "symbol": "KRISHANA",
-      "price": 246.17,
-      "date": "2026-11-23",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "ITI",
-      "price": 245.72,
-      "date": "2026-11-23",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "DIVISLAB",
-      "price": 11180.5,
-      "date": "2026-11-23",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "ASTERDM",
-      "price": 779.3,
-      "date": "2026-11-23",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "ONIXSOLAR",
-      "price": 249.0,
-      "date": "2026-11-20",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "MAXHEALTH",
-      "price": 1040.65,
-      "date": "2026-11-20",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2470.0,
-      "date": "2026-11-20",
-      "lookback_day": 28
-    },
-    {
-      "symbol": "ASHIKAG",
-      "price": 371.45,
-      "date": "2026-11-20",
-      "lookback_day": 27
-    },
-    {
-      "symbol": "APOLLOHOSP",
-      "price": 8738.0,
-      "date": "2026-11-20",
-      "lookback_day": 28
-    },
-    {
-      "symbol": "LTFOODS",
-      "price": 419.25,
-      "date": "2026-11-19",
-      "lookback_day": 28
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2458.5,
-      "date": "2026-11-19",
-      "lookback_day": 29
-    },
-    {
-      "symbol": "BLUESTARCO",
-      "price": 1621.8,
-      "date": "2026-11-19",
-      "lookback_day": 28
-    },
-    {
-      "symbol": "SMLMAH",
-      "price": 4892.89,
-      "date": "2026-11-18",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "SIGMAADV",
-      "price": 917.75,
-      "date": "2026-11-18",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "FREDUN",
-      "price": 1572.0,
-      "date": "2026-11-18",
-      "lookback_day": 29
-    },
-    {
-      "symbol": "ADANIENSOL",
-      "price": 1493.7,
-      "date": "2026-11-18",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "YATHARTH",
-      "price": 1069.05,
-      "date": "2026-11-17",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "TATACONSUM",
-      "price": 1117.5,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "MAXHEALTH",
-      "price": 1009.9,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "HINDUNILVR",
-      "price": 2000.3,
-      "date": "2026-11-17",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "HINDPETRO",
-      "price": 386.95,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "GREAVESCOT",
-      "price": 228.12,
-      "date": "2026-11-17",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "GODREJCP",
-      "price": 892.7,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "BPCL",
-      "price": 305.3,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2439.75,
-      "date": "2026-11-17",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "BFINVEST",
-      "price": 473.65,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "BECTORFOOD",
-      "price": 219.8,
-      "date": "2026-11-17",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "AFCONS",
-      "price": 215.63,
-      "date": "2026-11-17",
-      "lookback_day": 30
-    },
-    {
-      "symbol": "SMT",
-      "price": 533.95,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "SGMART",
-      "price": 941.45,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "SAREGAMA",
-      "price": 653.45,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "PFOCUS",
-      "price": 269.95,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "NATCOPHARM",
-      "price": 810.45,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "KOTAKBANK",
-      "price": 488.55,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "HEROMOTOCO",
-      "price": 5385.0,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "DEEPAKFERT",
-      "price": 1261.8,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "BOROLTD",
-      "price": 311.5,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "BLISSGVS",
-      "price": 673.1,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "BHARTIARTL",
-      "price": 2106.0,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "BFINVEST",
-      "price": 446.15,
-      "date": "2026-11-16",
-      "lookback_day": 31
-    },
-    {
-      "symbol": "BELRISE",
-      "price": 215.2,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "APLAPOLLO",
-      "price": 2251.6,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "AHLUCONT",
-      "price": 528.0,
-      "date": "2026-11-16",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "POWERINDIA",
-      "price": 28545.0,
-      "date": "2026-11-13",
-      "lookback_day": 33
-    },
-    {
-      "symbol": "MSTCLTD",
-      "price": 652.8,
-      "date": "2026-11-13",
-      "lookback_day": 32
-    },
-    {
-      "symbol": "BONFIG",
-      "price": 722.35,
-      "date": "2026-11-13",
-      "lookback_day": 33
-    },
-    {
-      "symbol": "TMB",
-      "price": 873.05,
-      "date": "2026-11-12",
-      "lookback_day": 33
-    },
-    {
-      "symbol": "STLTECH",
-      "price": 704.45,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "SKYGOLD",
-      "price": 983.4,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "RUNWALENTR",
-      "price": 221.2,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "NAVINFLUOR",
-      "price": 9659.0,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "MEDANTA",
-      "price": 1429.0,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "LENSKART",
-      "price": 723.1,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "ITC",
-      "price": 285.0,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "ICICILIFE",
-      "price": 450.0,
-      "date": "2026-11-12",
-      "lookback_day": 33
-    },
-    {
-      "symbol": "FRONTSP",
-      "price": 1487.4,
-      "date": "2026-11-12",
-      "lookback_day": 33
-    },
-    {
-      "symbol": "ESDS",
-      "price": 1205.0,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "ENRIN",
-      "price": 2962.3,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "E2E",
-      "price": 515.0,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2524.5,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "BONFIG",
-      "price": 716.0,
-      "date": "2026-11-12",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "WESTLIFE",
-      "price": 674.5,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "WAAREEENER",
-      "price": 2444.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "VOLTAS",
-      "price": 1090.1,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "UPL",
-      "price": 541.5,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "UFLEX",
-      "price": 606.5,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "TRITURBINE",
-      "price": 503.0,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "TMCV",
-      "price": 436.65,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "TITAGARH",
-      "price": 702.45,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "TIINDIA",
-      "price": 2209.5,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "TBZ",
-      "price": 636.15,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "STYLEBAAZA",
-      "price": 417.9,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "SHRIRAMFIN",
-      "price": 965.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "SHAKTIPUMP",
-      "price": 355.8,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "SGFIN",
-      "price": 703.6,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "SBIN",
-      "price": 1042.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "RKFORGE",
-      "price": 713.4,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "RELIANCE",
-      "price": 1324.4,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "RECLTD",
-      "price": 305.15,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "RBLBANK",
-      "price": 379.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "PARAS",
-      "price": 1256.3,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "NAM-INDIA",
-      "price": 1073.5,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "MEESHO",
-      "price": 238.48,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "MAZDOCK",
-      "price": 1878.0,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "M&M",
-      "price": 3290.6,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "LT",
-      "price": 4185.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "KTKBANK",
-      "price": 331.9,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "KNACK",
-      "price": 205.26,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "KISSHT",
-      "price": 359.5,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "KAYNES",
-      "price": 3300.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "KALYANKJIL",
-      "price": 611.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "JSWDULUX",
-      "price": 279.2,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "JIOFIN",
-      "price": 230.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "INDUSTOWER",
-      "price": 383.55,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "INDOMIM",
-      "price": 1274.4,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "INDIGO",
-      "price": 5430.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "INDIANB",
-      "price": 933.7,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "ICICIGI",
-      "price": 1659.9,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ICICIAMC",
-      "price": 2970.8,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "HINDPETRO",
-      "price": 385.75,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "HDFCBANK",
-      "price": 798.15,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "HDFCAMC",
-      "price": 2619.6,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "GUJENERGY",
-      "price": 227.49,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "GROWW",
-      "price": 222.02,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "GOPAL",
-      "price": 252.9,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "GOKULAGRO",
-      "price": 226.18,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "GODREJCP",
-      "price": 850.65,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "GOCOLORS",
-      "price": 274.71,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "EXIDEIND",
-      "price": 385.05,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ENRIN",
-      "price": 2837.2,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "DELHIVERY",
-      "price": 433.15,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "DCBBANK",
-      "price": 210.33,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "CUB",
-      "price": 225.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "COLPAL",
-      "price": 1695.0,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "CLEAN",
-      "price": 695.95,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "CHOLAFIN",
-      "price": 1790.8,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "CGPOWER",
-      "price": 800.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "CDSL",
-      "price": 1356.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BSE",
-      "price": 3816.6,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BOSCHLTD",
-      "price": 2477.5,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BHARTIARTL",
-      "price": 2072.1,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "BEML",
-      "price": 1991.6,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BDL",
-      "price": 1109.65,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BANKBARODA",
-      "price": 260.01,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BAJAJELEC",
-      "price": 278.9,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "BAJAJ-AUTO",
-      "price": 10979.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "AXISBANK",
-      "price": 1310.7,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "AUBANK",
-      "price": 929.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ASIANPAINT",
-      "price": 2509.3,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "ARE&M",
-      "price": 761.8,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "AONESTEELS",
-      "price": 399.45,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ADANIPOWER",
-      "price": 206.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ADANIGREEN",
-      "price": 1448.9,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ABDL",
-      "price": 719.1,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "ABCAPITAL",
-      "price": 401.65,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "AARTIIND",
-      "price": 459.8,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "63MOONS",
-      "price": 898.7,
-      "date": "2026-11-11",
-      "lookback_day": 34
-    },
-    {
-      "symbol": "360ONE",
-      "price": 1138.0,
-      "date": "2026-11-11",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "YATHARTH",
-      "price": 1026.95,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "VIYASH",
-      "price": 229.48,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "VGUARD",
-      "price": 292.25,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "TITAGARH",
-      "price": 677.85,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "TIPSMUSIC",
-      "price": 769.25,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "SYNGENE",
-      "price": 417.3,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "SUNPHARMA",
-      "price": 1860.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "SUMICHEM",
-      "price": 328.95,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "SOLARA",
-      "price": 633.7,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "SIEMENS",
-      "price": 3560.0,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "SFL",
-      "price": 530.6,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "SBIN",
-      "price": 1018.5,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "REPCOHOME",
-      "price": 331.25,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "RAYMONDLSL",
-      "price": 530.6,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "PRIVISCL",
-      "price": 3365.2,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "PPLPHARMA",
-      "price": 239.32,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "NEOGEN",
-      "price": 2548.6,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "NELCO",
-      "price": 727.45,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "NAVINFLUOR",
-      "price": 9010.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "MUTHOOTFIN",
-      "price": 2869.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "MSTCLTD",
-      "price": 589.8,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "MOTILALOFS",
-      "price": 1102.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "MMFL",
-      "price": 629.4,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "MANKIND",
-      "price": 2540.0,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "LAURUSLABS",
-      "price": 2340.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "KROSS",
-      "price": 291.0,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "IGIL",
-      "price": 407.4,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "ICICIBANK",
-      "price": 1571.2,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "HSCL",
-      "price": 568.15,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "GYFTR",
-      "price": 210.86,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "GVT&D",
-      "price": 4018.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "GREENPLY",
-      "price": 266.3,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "GMDCLTD",
-      "price": 463.7,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "GLAXO",
-      "price": 2524.8,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "GHCL",
-      "price": 417.1,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ENRIN",
-      "price": 2809.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "EMMVEE",
-      "price": 251.31,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "DIVISLAB",
-      "price": 10320.5,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "CLEAN",
-      "price": 668.95,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "CDSL",
-      "price": 1331.4,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "BIOCON",
-      "price": 365.1,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "BAJAJCON",
-      "price": 396.7,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "ASTRAMICRO",
-      "price": 1557.8,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "ARTEMISMED",
-      "price": 306.1,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "APLLTD",
-      "price": 965.15,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "AONESTEELS",
-      "price": 395.5,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "ANTHEM",
-      "price": 915.55,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ANTELOPUS",
-      "price": 888.6,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "AETHER",
-      "price": 1561.8,
-      "date": "2026-11-09",
-      "lookback_day": 35
-    },
-    {
-      "symbol": "ABB",
-      "price": 6774.0,
-      "date": "2026-11-09",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "SYMBIOTEC",
-      "price": 1271.5,
-      "date": "2026-11-06",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SAILIFE",
-      "price": 1594.5,
-      "date": "2026-11-06",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "OSWALPUMPS",
-      "price": 226.56,
-      "date": "2026-11-06",
-      "lookback_day": 36
-    },
-    {
-      "symbol": "INFY",
-      "price": 1167.4,
-      "date": "2026-11-06",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "ZENSARTECH",
-      "price": 533.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "WHIRLPOOL",
-      "price": 826.15,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "WABAG",
-      "price": 1854.6,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "VIPIND",
-      "price": 251.3,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "VEDL",
-      "price": 257.35,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "VBL",
-      "price": 420.45,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "UTIAMC",
-      "price": 820.05,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "UNOMINDA",
-      "price": 1196.9,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "UNIMECH",
-      "price": 1772.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ULTRACEMCO",
-      "price": 11816.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "UFLEX",
-      "price": 581.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "UBL",
-      "price": 1204.5,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "TVSMOTOR",
-      "price": 4331.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "TRENT",
-      "price": 3060.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "TMPV",
-      "price": 278.5,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "TMCV",
-      "price": 402.8,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "TMB",
-      "price": 800.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "TI",
-      "price": 473.6,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "TENNIND",
-      "price": 464.25,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "TECHNOE",
-      "price": 884.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "TECHM",
-      "price": 891.5,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "TATATECH",
-      "price": 652.45,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "TATACAP",
-      "price": 337.75,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SWANCORP",
-      "price": 244.59,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SURYAROSNI",
-      "price": 206.1,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "STARHEALTH",
-      "price": 530.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SONATSOFTW",
-      "price": 227.04,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SIGNATURE",
-      "price": 707.1,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SIGMAADV",
-      "price": 938.7,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SHRIRAMFIN",
-      "price": 908.75,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SHARDACROP",
-      "price": 677.95,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SHAKTIPUMP",
-      "price": 359.45,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SGFIN",
-      "price": 708.55,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SESHAPAPER",
-      "price": 217.99,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SENCO",
-      "price": 311.25,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SBIN",
-      "price": 979.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SBILIFE",
-      "price": 1710.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SBICARD",
-      "price": 553.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SATIN",
-      "price": 256.69,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "SARDAEN",
-      "price": 441.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "SANDHAR",
-      "price": 479.75,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "RUNWALENTR",
-      "price": 212.18,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "RKFORGE",
-      "price": 697.1,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "RISHABH",
-      "price": 640.55,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "RELIGARE",
-      "price": 224.14,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "REFEX",
-      "price": 222.36,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "RECLTD",
-      "price": 287.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "RAYMONDLSL",
-      "price": 511.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "RAMCOCEM",
-      "price": 771.05,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "RAILTEL",
-      "price": 236.34,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "RADICO",
-      "price": 4396.5,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "QUADFUTURE",
-      "price": 425.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "PVRINOX",
-      "price": 1577.3,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "PRICOLLTD",
-      "price": 676.6,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "PRESTIGE",
-      "price": 1580.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "PRAJIND",
-      "price": 255.34,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "POONAWALLA",
-      "price": 469.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "PNGJL",
-      "price": 581.6,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "PIRAMALFIN",
-      "price": 1946.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "PDSL",
-      "price": 359.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "PARKHOSPS",
-      "price": 230.45,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "OSWALPUMPS",
-      "price": 216.26,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "OFSS",
-      "price": 10194.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "OBEROIRLTY",
-      "price": 1710.9,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "NEWGEN",
-      "price": 441.65,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "NAUKRI",
-      "price": 1170.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "NAM-INDIA",
-      "price": 1000.35,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "MUTHOOTFIN",
-      "price": 2709.8,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MSTCLTD",
-      "price": 583.9,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "MOTILALOFS",
-      "price": 1013.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MOMSBELIEF",
-      "price": 251.36,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MOLDTKPAC",
-      "price": 330.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "MOIL",
-      "price": 217.9,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MINDACORP",
-      "price": 678.55,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MEDANTA",
-      "price": 1402.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MAZDOCK",
-      "price": 1828.1,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "MASFIN",
-      "price": 252.82,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "MARUTI",
-      "price": 11995.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "MANINDS",
-      "price": 772.7,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "MANAPPURAM",
-      "price": 314.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "M&MFIN",
-      "price": 270.1,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "M&M",
-      "price": 2961.9,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "LUMAXTECH",
-      "price": 2100.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "LTF",
-      "price": 263.7,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "LT",
-      "price": 3944.4,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "LODHA",
-      "price": 1122.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "LICI",
-      "price": 408.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "LICHSGFIN",
-      "price": 520.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "KUSUMGAR",
-      "price": 584.95,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "KTKBANK",
-      "price": 310.9,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "KSCL",
-      "price": 680.25,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "KPITTECH",
-      "price": 520.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "KPIL",
-      "price": 1366.1,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "KPIGREEN",
-      "price": 296.85,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "KARURVYSYA",
-      "price": 343.9,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "JSWSTEEL",
-      "price": 1343.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "JSWDULUX",
-      "price": 263.7,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "JSFB",
-      "price": 405.25,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "JKTYRE",
-      "price": 332.85,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "IRCTC",
-      "price": 450.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "INTELLECT",
-      "price": 529.9,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "INDUSINDBK",
-      "price": 865.15,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "INDIANB",
-      "price": 854.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "INDIACEM",
-      "price": 332.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "ICICIBANK",
-      "price": 1424.1,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ICICIAMC",
-      "price": 2880.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HYUNDAI",
-      "price": 2063.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HSCL",
-      "price": 562.05,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HPL",
-      "price": 246.57,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HINDZINC",
-      "price": 550.15,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HINDPETRO",
-      "price": 366.35,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "HINDALCO",
-      "price": 935.8,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HEXT",
-      "price": 501.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "HEROMOTOCO",
-      "price": 5399.5,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "HDFCLIFE",
-      "price": 532.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "HDFCAMC",
-      "price": 2505.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "HAPPSTMNDS",
-      "price": 312.1,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GUJENERGY",
-      "price": 221.19,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GRSE",
-      "price": 2143.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "GROWW",
-      "price": 207.23,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GRAVITA",
-      "price": 1474.6,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "GRASIM",
-      "price": 3138.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "GPIL",
-      "price": 205.72,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GOKEX",
-      "price": 731.85,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GODREJPROP",
-      "price": 1739.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "GODREJIND",
-      "price": 978.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "GODREJAGRO",
-      "price": 595.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GICRE",
-      "price": 323.85,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "GHCL",
-      "price": 407.3,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "FORCEMOT",
-      "price": 18148.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
+      "date": "2027-01-01",
       "symbol": "FIVESTAR",
-      "price": 397.15,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "open": 341.85,
+      "day_high": 363.55,
+      "movement": 6.35,
+      "candle_high": 363.55,
+      "current_volume": 617988
     },
     {
-      "symbol": "EPL",
-      "price": 223.99,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2027-01-01",
+      "symbol": "DBL",
+      "open": 375.0,
+      "day_high": 397.95,
+      "movement": 6.12,
+      "candle_high": 397.95,
+      "current_volume": 840793
     },
     {
-      "symbol": "EMMVEE",
-      "price": 246.41,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2027-01-01",
+      "symbol": "TARIL",
+      "open": 260.0,
+      "day_high": 273.85,
+      "movement": 5.33,
+      "candle_high": 273.85,
+      "current_volume": 1203829
     },
     {
-      "symbol": "EICHERMOT",
-      "price": 7420.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2027-01-01",
+      "symbol": "TMCV",
+      "open": 384.7,
+      "day_high": 404.25,
+      "movement": 5.08,
+      "candle_high": 404.25,
+      "current_volume": 5743072
     },
     {
-      "symbol": "DENTA",
-      "price": 240.29,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2027-01-01",
+      "symbol": "HONASA",
+      "open": 580.8,
+      "day_high": 608.9,
+      "movement": 4.84,
+      "candle_high": 608.9,
+      "current_volume": 1814747
     },
     {
-      "symbol": "DELHIVERY",
-      "price": 418.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2027-01-01",
+      "symbol": "SOLARA",
+      "open": 762.2,
+      "day_high": 798.0,
+      "movement": 4.7,
+      "candle_high": 798.0,
+      "current_volume": 708939
     },
     {
-      "symbol": "DEEPA",
-      "price": 214.11,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2027-01-01",
+      "symbol": "GUJTHEM",
+      "open": 317.9,
+      "day_high": 328.5,
+      "movement": 3.33,
+      "candle_high": 328.5,
+      "current_volume": 1052525
     },
     {
-      "symbol": "CSBBANK",
-      "price": 303.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "DBL",
+      "open": 342.5,
+      "day_high": 407.6,
+      "movement": 19.01,
+      "candle_high": 407.6,
+      "current_volume": 16838740
     },
     {
-      "symbol": "CREDITACC",
-      "price": 1073.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "ELEVATE",
+      "open": 266.0,
+      "day_high": 300.9,
+      "movement": 13.12,
+      "candle_high": 300.9,
+      "current_volume": 1093543
     },
     {
-      "symbol": "COROMANDEL",
-      "price": 1837.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "MPIMANIPAL",
+      "open": 296.3,
+      "day_high": 333.65,
+      "movement": 12.61,
+      "candle_high": 333.65,
+      "current_volume": 21868956
     },
     {
-      "symbol": "COLPAL",
-      "price": 1660.7,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "IVALUE",
+      "open": 317.29,
+      "day_high": 339.0,
+      "movement": 6.84,
+      "candle_high": 339.0,
+      "current_volume": 3831835
     },
     {
-      "symbol": "CMSINFO",
-      "price": 217.23,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "HSCL",
+      "open": 536.0,
+      "day_high": 572.25,
+      "movement": 6.76,
+      "candle_high": 572.25,
+      "current_volume": 2206284
     },
     {
-      "symbol": "CLEAN",
-      "price": 656.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "MILEGEARS",
+      "open": 255.15,
+      "day_high": 269.56,
+      "movement": 5.65,
+      "candle_high": 269.56,
+      "current_volume": 2993367
     },
     {
-      "symbol": "CHOLAFIN",
-      "price": 1658.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "MEESHO",
+      "open": 272.0,
+      "day_high": 285.0,
+      "movement": 4.78,
+      "candle_high": 285.0,
+      "current_volume": 10036691
     },
     {
-      "symbol": "CELLO",
-      "price": 351.55,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "CHEMPLASTS",
+      "open": 330.85,
+      "day_high": 345.8,
+      "movement": 4.52,
+      "candle_high": 345.8,
+      "current_volume": 742288
     },
     {
-      "symbol": "CAMS",
-      "price": 695.25,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "LALITHAA",
+      "open": 272.0,
+      "day_high": 283.75,
+      "movement": 4.32,
+      "candle_high": 283.75,
+      "current_volume": 2869987
     },
     {
-      "symbol": "BRIGADE",
-      "price": 541.1,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "EXIDEIND",
+      "open": 396.45,
+      "day_high": 413.2,
+      "movement": 4.22,
+      "candle_high": 413.2,
+      "current_volume": 1837156
     },
     {
-      "symbol": "BOSCHLTD",
-      "price": 2546.25,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "LODHA",
+      "open": 1214.0,
+      "day_high": 1265.1,
+      "movement": 4.21,
+      "candle_high": 1265.1,
+      "current_volume": 1721558
     },
     {
-      "symbol": "BONFIG",
-      "price": 660.65,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "STLTECH",
+      "open": 566.6,
+      "day_high": 589.9,
+      "movement": 4.11,
+      "candle_high": 589.9,
+      "current_volume": 936426
     },
     {
-      "symbol": "BLUESTONE",
-      "price": 690.65,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "IIFL",
+      "open": 449.0,
+      "day_high": 466.0,
+      "movement": 3.79,
+      "candle_high": 466.0,
+      "current_volume": 4518219
     },
     {
-      "symbol": "BLS",
-      "price": 216.73,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "BSE",
+      "open": 3999.9,
+      "day_high": 4139.9,
+      "movement": 3.5,
+      "candle_high": 4139.9,
+      "current_volume": 2547096
     },
     {
-      "symbol": "BIKAJI",
-      "price": 472.9,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "MILKYMIST",
+      "open": 313.95,
+      "day_high": 324.9,
+      "movement": 3.49,
+      "candle_high": 324.9,
+      "current_volume": 1340609
     },
     {
-      "symbol": "BHARATFORG",
-      "price": 1812.8,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "ACI",
+      "open": 538.45,
+      "day_high": 556.8,
+      "movement": 3.41,
+      "candle_high": 556.8,
+      "current_volume": 1062630
     },
     {
-      "symbol": "BERGEPAINT",
-      "price": 485.1,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "MARINE",
+      "open": 401.05,
+      "day_high": 414.65,
+      "movement": 3.39,
+      "candle_high": 414.65,
+      "current_volume": 839842
     },
     {
-      "symbol": "BEML",
-      "price": 2123.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "AMAGI",
+      "open": 588.5,
+      "day_high": 608.3,
+      "movement": 3.36,
+      "candle_high": 608.3,
+      "current_volume": 798562
     },
     {
-      "symbol": "BELRISE",
-      "price": 219.7,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-31",
+      "symbol": "JAINREC",
+      "open": 300.0,
+      "day_high": 310.0,
+      "movement": 3.33,
+      "candle_high": 310.0,
+      "current_volume": 1654625
     },
     {
-      "symbol": "BBOX",
-      "price": 807.7,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-31",
+      "symbol": "EMAMILTD",
+      "open": 427.9,
+      "day_high": 442.0,
+      "movement": 3.3,
+      "candle_high": 442.0,
+      "current_volume": 1349563
     },
     {
-      "symbol": "BATAINDIA",
-      "price": 633.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-30",
+      "symbol": "MPIMANIPAL",
+      "open": 276.85,
+      "day_high": 314.15,
+      "movement": 13.47,
+      "candle_high": 314.15,
+      "current_volume": 26792899
     },
     {
-      "symbol": "BANKBARODA",
-      "price": 245.37,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-30",
+      "symbol": "AXISCADES",
+      "open": 1715.8,
+      "day_high": 1906.1,
+      "movement": 11.09,
+      "candle_high": 1906.1,
+      "current_volume": 2397547
     },
     {
-      "symbol": "BALUFORGE",
-      "price": 504.05,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-30",
+      "symbol": "CPPLUS",
+      "open": 4420.9,
+      "day_high": 4838.9,
+      "movement": 9.46,
+      "candle_high": 4838.9,
+      "current_volume": 1477464
     },
     {
-      "symbol": "BALKRISIND",
-      "price": 2243.7,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-30",
+      "symbol": "RUBICON",
+      "open": 2081.1,
+      "day_high": 2249.0,
+      "movement": 8.07,
+      "candle_high": 2249.0,
+      "current_volume": 595490
     },
     {
-      "symbol": "BAJFINANCE",
-      "price": 994.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-30",
+      "symbol": "CLEANMAX",
+      "open": 1275.0,
+      "day_high": 1340.0,
+      "movement": 5.1,
+      "candle_high": 1340.0,
+      "current_volume": 804330
     },
     {
-      "symbol": "BAJAJHCARE",
-      "price": 308.6,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-30",
+      "symbol": "SYRMA",
+      "open": 1619.3,
+      "day_high": 1698.5,
+      "movement": 4.89,
+      "candle_high": 1698.5,
+      "current_volume": 2416080
     },
     {
-      "symbol": "BAJAJELEC",
-      "price": 271.45,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-30",
+      "symbol": "MEESHO",
+      "open": 265.9,
+      "day_high": 276.0,
+      "movement": 3.8,
+      "candle_high": 276.0,
+      "current_volume": 11368235
     },
     {
-      "symbol": "BAJAJCON",
-      "price": 403.15,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-30",
+      "symbol": "JAINREC",
+      "open": 294.35,
+      "day_high": 304.55,
+      "movement": 3.47,
+      "candle_high": 304.55,
+      "current_volume": 1370970
     },
     {
-      "symbol": "AXISBANK",
-      "price": 1232.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-30",
+      "symbol": "PAYTM",
+      "open": 1628.9,
+      "day_high": 1680.5,
+      "movement": 3.17,
+      "candle_high": 1680.5,
+      "current_volume": 5505373
     },
     {
-      "symbol": "AVANTIFEED",
-      "price": 706.55,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-29",
+      "symbol": "TIMEX",
+      "open": 727.55,
+      "day_high": 759.0,
+      "movement": 4.32,
+      "candle_high": 759.0,
+      "current_volume": 582814
     },
     {
-      "symbol": "AURIONPRO",
-      "price": 576.5,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-29",
+      "symbol": "SHADOWFAX",
+      "open": 312.55,
+      "day_high": 324.65,
+      "movement": 3.87,
+      "candle_high": 324.65,
+      "current_volume": 1931720
     },
     {
-      "symbol": "AUBANK",
-      "price": 904.35,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-29",
+      "symbol": "HBLENGINE",
+      "open": 717.9,
+      "day_high": 742.4,
+      "movement": 3.41,
+      "candle_high": 742.4,
+      "current_volume": 1121066
     },
     {
-      "symbol": "ARVSMART",
-      "price": 598.35,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-28",
+      "symbol": "TENNIND",
+      "open": 458.8,
+      "day_high": 546.9,
+      "movement": 19.2,
+      "candle_high": 546.9,
+      "current_volume": 39403357
     },
     {
-      "symbol": "ARMANFIN",
-      "price": 1584.0,
-      "date": "2026-11-05",
-      "lookback_day": 37
+      "date": "2026-12-28",
+      "symbol": "GALAPREC",
+      "open": 1408.9,
+      "day_high": 1530.0,
+      "movement": 8.6,
+      "candle_high": 1530.0,
+      "current_volume": 938250
     },
     {
-      "symbol": "APOLLOTYRE",
-      "price": 402.4,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-28",
+      "symbol": "TEJASNET",
+      "open": 388.95,
+      "day_high": 420.3,
+      "movement": 8.06,
+      "candle_high": 420.3,
+      "current_volume": 3776782
     },
     {
-      "symbol": "ANGELONE",
-      "price": 312.1,
-      "date": "2026-11-05",
-      "lookback_day": 38
+      "date": "2026-12-28",
+      "symbol": "JAINREC",
+      "open": 287.6,
+      "day_high": 307.65,
+      "movement": 6.97,
+      "candle_high": 307.65,
+      "current_volume": 2179212
     },
     {
-      "symbol": "AMBUJACEM",
-      "price": 375.95,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "AGIIL",
-      "price": 258.94,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ADANIGREEN",
-      "price": 1388.0,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ADANIENT",
-      "price": 2709.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ACC",
-      "price": 1185.3,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ABSLAMC",
-      "price": 855.2,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ABREL",
-      "price": 1061.4,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "ABDL",
-      "price": 697.5,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "ABCAPITAL",
-      "price": 379.95,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "AADHARHFC",
-      "price": 431.2,
-      "date": "2026-11-05",
-      "lookback_day": 37
-    },
-    {
-      "symbol": "360ONE",
-      "price": 1068.7,
-      "date": "2026-11-05",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "ZYDUSLIFE",
-      "price": 1240.6,
-      "date": "2026-11-04",
-      "lookback_day": 39
-    },
-    {
-      "symbol": "SFCTECH",
-      "price": 426.1,
-      "date": "2026-11-04",
-      "lookback_day": 38
-    },
-    {
-      "symbol": "JSWINFRA",
-      "price": 326.3,
-      "date": "2026-11-04",
-      "lookback_day": 38
-    },
-    {
+      "date": "2026-12-28",
       "symbol": "HEGAM",
-      "price": 240.66,
-      "date": "2026-11-04",
-      "lookback_day": 39
+      "open": 328.4,
+      "day_high": 343.95,
+      "movement": 4.74,
+      "candle_high": 343.95,
+      "current_volume": 4864893
     },
     {
-      "symbol": "HDFCAMC",
-      "price": 2440.0,
-      "date": "2026-11-04",
-      "lookback_day": 38
+      "date": "2026-12-28",
+      "symbol": "UNOMINDA",
+      "open": 1334.9,
+      "day_high": 1390.0,
+      "movement": 4.13,
+      "candle_high": 1390.0,
+      "current_volume": 1345106
     },
     {
-      "symbol": "FRACTAL",
-      "price": 732.8,
-      "date": "2026-11-04",
-      "lookback_day": 38
+      "date": "2026-12-24",
+      "symbol": "TRUALT",
+      "open": 305.65,
+      "day_high": 347.4,
+      "movement": 13.66,
+      "candle_high": 347.4,
+      "current_volume": 4454547
     },
     {
-      "symbol": "EBGNG",
-      "price": 687.2,
-      "date": "2026-11-04",
-      "lookback_day": 39
+      "date": "2026-12-24",
+      "symbol": "ENCUBE",
+      "open": 1040.0,
+      "day_high": 1114.85,
+      "movement": 7.2,
+      "candle_high": 1114.85,
+      "current_volume": 3494628
     },
     {
-      "symbol": "CEATLTD",
-      "price": 3331.1,
-      "date": "2026-11-04",
-      "lookback_day": 38
+      "date": "2026-12-24",
+      "symbol": "JSFB",
+      "open": 358.0,
+      "day_high": 379.95,
+      "movement": 6.13,
+      "candle_high": 379.95,
+      "current_volume": 678611
     },
     {
+      "date": "2026-12-24",
+      "symbol": "HARSHA",
+      "open": 488.6,
+      "day_high": 518.0,
+      "movement": 6.02,
+      "candle_high": 518.0,
+      "current_volume": 1052246
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "LICHSGFIN",
+      "open": 541.2,
+      "day_high": 572.35,
+      "movement": 5.76,
+      "candle_high": 572.35,
+      "current_volume": 5410285
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "JAINREC",
+      "open": 279.7,
+      "day_high": 292.8,
+      "movement": 4.68,
+      "candle_high": 292.8,
+      "current_volume": 1189071
+    },
+    {
+      "date": "2026-12-24",
+      "symbol": "RENTOMOJO",
+      "open": 613.9,
+      "day_high": 637.8,
+      "movement": 3.89,
+      "candle_high": 637.8,
+      "current_volume": 1250436
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "JBMA",
+      "open": 408.95,
+      "day_high": 492.45,
+      "movement": 20.42,
+      "candle_high": 492.45,
+      "current_volume": 17962078
+    },
+    {
+      "date": "2026-12-23",
       "symbol": "BOSCHLTD",
-      "price": 2482.25,
-      "date": "2026-11-04",
-      "lookback_day": 39
+      "open": 2790.0,
+      "day_high": 3275.0,
+      "movement": 17.38,
+      "candle_high": 3275.0,
+      "current_volume": 6163726
     },
     {
+      "date": "2026-12-23",
+      "symbol": "STLTECH",
+      "open": 533.0,
+      "day_high": 565.2,
+      "movement": 6.04,
+      "candle_high": 565.2,
+      "current_volume": 868897
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "BLUESTONE",
+      "open": 733.2,
+      "day_high": 769.95,
+      "movement": 5.01,
+      "candle_high": 769.95,
+      "current_volume": 687376
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "WELSPUNLIV",
+      "open": 263.0,
+      "day_high": 273.25,
+      "movement": 3.9,
+      "candle_high": 273.25,
+      "current_volume": 2527593
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "MARKSANS",
+      "open": 277.3,
+      "day_high": 287.15,
+      "movement": 3.55,
+      "candle_high": 287.15,
+      "current_volume": 701484
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "LALITHAA",
+      "open": 282.55,
+      "day_high": 291.75,
+      "movement": 3.26,
+      "candle_high": 291.75,
+      "current_volume": 3472783
+    },
+    {
+      "date": "2026-12-23",
+      "symbol": "JUBLINGREA",
+      "open": 562.35,
+      "day_high": 580.0,
+      "movement": 3.14,
+      "candle_high": 580.0,
+      "current_volume": 533550
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "AJAXENGG",
+      "open": 659.6,
+      "day_high": 717.25,
+      "movement": 8.74,
+      "candle_high": 717.25,
+      "current_volume": 641883
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "AMAGI",
+      "open": 559.95,
+      "day_high": 585.6,
+      "movement": 4.58,
+      "candle_high": 585.6,
+      "current_volume": 3226428
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "LAURUSLABS",
+      "open": 2740.0,
+      "day_high": 2857.5,
+      "movement": 4.29,
+      "candle_high": 2857.5,
+      "current_volume": 5282607
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "SBCL",
+      "open": 1094.4,
+      "day_high": 1139.2,
+      "movement": 4.09,
+      "candle_high": 1139.2,
+      "current_volume": 514370
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "CSBBANK",
+      "open": 263.5,
+      "day_high": 273.9,
+      "movement": 3.95,
+      "candle_high": 273.9,
+      "current_volume": 656155
+    },
+    {
+      "date": "2026-12-22",
+      "symbol": "SETL",
+      "open": 549.9,
+      "day_high": 567.0,
+      "movement": 3.11,
+      "candle_high": 567.0,
+      "current_volume": 1042997
+    },
+    {
+      "date": "2026-12-21",
+      "symbol": "ENGINERSIN",
+      "open": 305.0,
+      "day_high": 331.9,
+      "movement": 8.82,
+      "candle_high": 331.9,
+      "current_volume": 9908220
+    },
+    {
+      "date": "2026-12-21",
+      "symbol": "ONIXSOLAR",
+      "open": 300.1,
+      "day_high": 315.35,
+      "movement": 5.08,
+      "candle_high": 315.35,
+      "current_volume": 1268018
+    },
+    {
+      "date": "2026-12-21",
+      "symbol": "PRIVISCL",
+      "open": 4036.5,
+      "day_high": 4194.9,
+      "movement": 3.92,
+      "candle_high": 4194.9,
+      "current_volume": 516341
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "CEMPRO",
+      "open": 1305.2,
+      "day_high": 1407.0,
+      "movement": 7.8,
+      "candle_high": 1407.0,
+      "current_volume": 1160925
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "POLYMED",
+      "open": 1733.6,
+      "day_high": 1849.0,
+      "movement": 6.66,
+      "candle_high": 1849.0,
+      "current_volume": 650720
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "SETL",
+      "open": 520.9,
+      "day_high": 551.95,
+      "movement": 5.96,
+      "candle_high": 551.95,
+      "current_volume": 2156998
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "AEGISLOG",
+      "open": 1396.0,
+      "day_high": 1478.0,
+      "movement": 5.87,
+      "candle_high": 1478.0,
+      "current_volume": 1239199
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "EMCURE",
+      "open": 2231.1,
+      "day_high": 2358.6,
+      "movement": 5.71,
+      "candle_high": 2358.6,
+      "current_volume": 801575
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "ARMEE",
+      "open": 335.7,
+      "day_high": 353.5,
+      "movement": 5.3,
+      "candle_high": 353.5,
+      "current_volume": 663112
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "CELLO",
+      "open": 339.3,
+      "day_high": 356.0,
+      "movement": 4.92,
+      "candle_high": 356.0,
+      "current_volume": 514911
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BLACKBUCK",
+      "open": 514.25,
+      "day_high": 538.55,
+      "movement": 4.73,
+      "candle_high": 538.55,
+      "current_volume": 536322
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "WELCORP",
+      "open": 2240.9,
+      "day_high": 2344.6,
+      "movement": 4.63,
+      "candle_high": 2344.6,
+      "current_volume": 869516
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BLS",
+      "open": 281.95,
+      "day_high": 294.78,
+      "movement": 4.55,
+      "candle_high": 294.78,
+      "current_volume": 23894735
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "SOLARA",
+      "open": 765.5,
+      "day_high": 800.0,
+      "movement": 4.51,
+      "candle_high": 800.0,
+      "current_volume": 951050
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "ASTERDM",
+      "open": 864.7,
+      "day_high": 900.65,
+      "movement": 4.16,
+      "candle_high": 900.65,
+      "current_volume": 5267559
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "AVANTIFEED",
+      "open": 769.85,
+      "day_high": 798.75,
+      "movement": 3.75,
+      "candle_high": 798.75,
+      "current_volume": 1237751
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BLUEJET",
+      "open": 478.8,
+      "day_high": 496.4,
+      "movement": 3.68,
+      "candle_high": 496.4,
+      "current_volume": 507537
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BSE",
+      "open": 4174.9,
+      "day_high": 4325.5,
+      "movement": 3.61,
+      "candle_high": 4325.5,
+      "current_volume": 13045208
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "BANKBARODA",
+      "open": 291.7,
+      "day_high": 302.2,
+      "movement": 3.6,
+      "candle_high": 302.2,
+      "current_volume": 14619427
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "MEESHO",
+      "open": 263.0,
+      "day_high": 272.0,
+      "movement": 3.42,
+      "candle_high": 272.0,
+      "current_volume": 24357597
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "SWANCORP",
+      "open": 266.0,
+      "day_high": 274.81,
+      "movement": 3.31,
+      "candle_high": 274.81,
+      "current_volume": 2790986
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "LUPIN",
+      "open": 2205.1,
+      "day_high": 2274.2,
+      "movement": 3.13,
+      "candle_high": 2274.2,
+      "current_volume": 1400223
+    },
+    {
+      "date": "2026-12-18",
+      "symbol": "HINDPETRO",
+      "open": 385.45,
+      "day_high": 397.15,
+      "movement": 3.04,
+      "candle_high": 397.15,
+      "current_volume": 4694821
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "AWHCL",
+      "open": 302.0,
+      "day_high": 361.95,
+      "movement": 19.85,
+      "candle_high": 361.95,
+      "current_volume": 8480095
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "UNICHEMLAB",
+      "open": 487.75,
+      "day_high": 558.15,
+      "movement": 14.43,
+      "candle_high": 558.15,
+      "current_volume": 13401926
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "INOXINDIA",
+      "open": 2394.0,
+      "day_high": 2720.0,
+      "movement": 13.62,
+      "candle_high": 2720.0,
+      "current_volume": 4384065
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "BLS",
+      "open": 254.99,
+      "day_high": 288.72,
+      "movement": 13.23,
+      "candle_high": 288.72,
+      "current_volume": 41605341
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "HUBTOWN",
+      "open": 254.04,
+      "day_high": 277.24,
+      "movement": 9.13,
+      "candle_high": 277.24,
+      "current_volume": 16539476
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SETL",
+      "open": 459.95,
+      "day_high": 501.8,
+      "movement": 9.1,
+      "candle_high": 501.8,
+      "current_volume": 1412334
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SAREGAMA",
+      "open": 545.0,
+      "day_high": 584.65,
+      "movement": 7.28,
+      "candle_high": 584.65,
+      "current_volume": 1101715
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "INDOMIM",
+      "open": 1461.0,
+      "day_high": 1565.6,
+      "movement": 7.16,
+      "candle_high": 1565.6,
+      "current_volume": 1644635
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "UNIMECH",
+      "open": 1846.1,
+      "day_high": 1971.8,
+      "movement": 6.81,
+      "candle_high": 1971.8,
+      "current_volume": 624121
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SURAKSHA",
+      "open": 291.65,
+      "day_high": 311.2,
+      "movement": 6.7,
+      "candle_high": 311.2,
+      "current_volume": 740310
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "GLENMARK",
+      "open": 3117.8,
+      "day_high": 3306.3,
+      "movement": 6.05,
+      "candle_high": 3306.3,
+      "current_volume": 2130948
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "ARMEE",
+      "open": 316.5,
+      "day_high": 334.4,
+      "movement": 5.66,
+      "candle_high": 334.4,
+      "current_volume": 1293344
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SYRMA",
+      "open": 1595.8,
+      "day_high": 1684.7,
+      "movement": 5.57,
+      "candle_high": 1684.7,
+      "current_volume": 1499522
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "ATHERENERG",
+      "open": 2060.0,
+      "day_high": 2174.3,
+      "movement": 5.55,
+      "candle_high": 2174.3,
+      "current_volume": 3524539
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SYNGENE",
+      "open": 418.05,
+      "day_high": 439.85,
+      "movement": 5.21,
+      "candle_high": 439.85,
+      "current_volume": 1286570
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SAILIFE",
+      "open": 2071.9,
+      "day_high": 2166.4,
+      "movement": 4.56,
+      "candle_high": 2166.4,
+      "current_volume": 829745
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "QUICKHEAL",
+      "open": 304.87,
+      "day_high": 317.47,
+      "movement": 4.13,
+      "candle_high": 317.47,
+      "current_volume": 4655477
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "AEGISLOG",
+      "open": 1345.0,
+      "day_high": 1400.0,
+      "movement": 4.09,
+      "candle_high": 1400.0,
+      "current_volume": 605474
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "TEMPSENS",
+      "open": 549.5,
+      "day_high": 570.9,
+      "movement": 3.89,
+      "candle_high": 570.9,
+      "current_volume": 833731
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "AEROFLEX",
+      "open": 465.0,
+      "day_high": 481.95,
+      "movement": 3.65,
+      "candle_high": 481.95,
+      "current_volume": 768019
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "GMDCLTD",
+      "open": 423.15,
+      "day_high": 437.9,
+      "movement": 3.49,
+      "candle_high": 437.9,
+      "current_volume": 915590
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "COHANCE",
+      "open": 548.9,
+      "day_high": 567.9,
+      "movement": 3.46,
+      "candle_high": 567.9,
+      "current_volume": 1769799
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "IGIL",
+      "open": 449.8,
+      "day_high": 465.0,
+      "movement": 3.38,
+      "candle_high": 465.0,
+      "current_volume": 881930
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "AKUMS",
+      "open": 894.35,
+      "day_high": 922.0,
+      "movement": 3.09,
+      "candle_high": 922.0,
+      "current_volume": 678249
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "SHADOWFAX",
+      "open": 324.05,
+      "day_high": 333.95,
+      "movement": 3.06,
+      "candle_high": 333.95,
+      "current_volume": 2987433
+    },
+    {
+      "date": "2026-12-17",
+      "symbol": "ESDS",
+      "open": 939.0,
+      "day_high": 967.3,
+      "movement": 3.01,
+      "candle_high": 967.3,
+      "current_volume": 628260
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "HPL",
+      "open": 286.67,
+      "day_high": 332.67,
+      "movement": 16.05,
+      "candle_high": 332.67,
+      "current_volume": 24082421
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "QUICKHEAL",
+      "open": 267.37,
+      "day_high": 306.16,
+      "movement": 14.51,
+      "candle_high": 306.16,
+      "current_volume": 29777573
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "BAJAJHCARE",
+      "open": 436.65,
+      "day_high": 494.0,
+      "movement": 13.13,
+      "candle_high": 494.0,
+      "current_volume": 21718099
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "DATAPATTNS",
+      "open": 4627.0,
+      "day_high": 5069.0,
+      "movement": 9.55,
+      "candle_high": 5069.0,
+      "current_volume": 4156805
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "TMCINDIA",
+      "open": 705.5,
+      "day_high": 755.8,
+      "movement": 7.13,
+      "candle_high": 755.8,
+      "current_volume": 787204
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "EMUDHRA",
+      "open": 605.0,
+      "day_high": 645.8,
+      "movement": 6.74,
+      "candle_high": 645.8,
+      "current_volume": 882077
+    },
+    {
+      "date": "2026-12-16",
+      "symbol": "ARMEE",
+      "open": 306.0,
+      "day_high": 319.9,
+      "movement": 4.54,
+      "candle_high": 319.9,
+      "current_volume": 1027487
+    },
+    {
+      "date": "2026-12-16",
       "symbol": "BHEL",
-      "price": 400.0,
-      "date": "2026-11-04",
-      "lookback_day": 39
+      "open": 433.1,
+      "day_high": 448.5,
+      "movement": 3.56,
+      "candle_high": 448.5,
+      "current_volume": 12334522
     },
     {
-      "symbol": "AWFIS",
-      "price": 241.2,
-      "date": "2026-11-04",
-      "lookback_day": 38
+      "date": "2026-12-16",
+      "symbol": "MANAPPURAM",
+      "open": 251.4,
+      "day_high": 260.0,
+      "movement": 3.42,
+      "candle_high": 260.0,
+      "current_volume": 3893427
     },
     {
-      "symbol": "APOLLOHOSP",
-      "price": 8440.0,
+      "date": "2026-12-16",
+      "symbol": "PVRINOX",
+      "open": 1670.0,
+      "day_high": 1725.0,
+      "movement": 3.29,
+      "candle_high": 1725.0,
+      "current_volume": 1088889
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "GALAPREC",
+      "open": 1180.5,
+      "day_high": 1436.4,
+      "movement": 21.68,
+      "candle_high": 1436.4,
+      "current_volume": 5245085
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "RAYMONDLSL",
+      "open": 545.0,
+      "day_high": 605.2,
+      "movement": 11.05,
+      "candle_high": 605.2,
+      "current_volume": 3348458
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "MENONBE",
+      "open": 354.1,
+      "day_high": 389.35,
+      "movement": 9.95,
+      "candle_high": 389.35,
+      "current_volume": 618518
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "BAJAJHCARE",
+      "open": 382.1,
+      "day_high": 419.9,
+      "movement": 9.89,
+      "candle_high": 419.9,
+      "current_volume": 8002888
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "ONIXSOLAR",
+      "open": 272.0,
+      "day_high": 298.65,
+      "movement": 9.8,
+      "candle_high": 298.65,
+      "current_volume": 1214595
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "SHRIPISTON",
+      "open": 4410.1,
+      "day_high": 4806.9,
+      "movement": 9.0,
+      "candle_high": 4806.9,
+      "current_volume": 746636
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "QUICKHEAL",
+      "open": 259.35,
+      "day_high": 280.97,
+      "movement": 8.34,
+      "candle_high": 280.97,
+      "current_volume": 10970621
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "BLUESTONE",
+      "open": 707.0,
+      "day_high": 748.0,
+      "movement": 5.8,
+      "candle_high": 748.0,
+      "current_volume": 1237900
+    },
+    {
+      "date": "2026-12-15",
+      "symbol": "HLEGLAS",
+      "open": 458.1,
+      "day_high": 474.95,
+      "movement": 3.68,
+      "candle_high": 474.95,
+      "current_volume": 1025531
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "BAJAJHCARE",
+      "open": 342.05,
+      "day_high": 392.05,
+      "movement": 14.62,
+      "candle_high": 392.05,
+      "current_volume": 7143442
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "RATNAVEER",
+      "open": 477.85,
+      "day_high": 517.1,
+      "movement": 8.21,
+      "candle_high": 517.1,
+      "current_volume": 4993439
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "SHILPAMED",
+      "open": 899.8,
+      "day_high": 967.0,
+      "movement": 7.47,
+      "candle_high": 967.0,
+      "current_volume": 2073062
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "LODHA",
+      "open": 1210.0,
+      "day_high": 1257.9,
+      "movement": 3.96,
+      "candle_high": 1257.9,
+      "current_volume": 2627618
+    },
+    {
+      "date": "2026-12-14",
+      "symbol": "STYLEBAAZA",
+      "open": 632.0,
+      "day_high": 652.5,
+      "movement": 3.24,
+      "candle_high": 652.5,
+      "current_volume": 3424433
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "LODHA",
+      "open": 1150.5,
+      "day_high": 1205.5,
+      "movement": 4.78,
+      "candle_high": 1205.5,
+      "current_volume": 834886
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "TVSMOTOR",
+      "open": 4295.0,
+      "day_high": 4493.7,
+      "movement": 4.63,
+      "candle_high": 4493.7,
+      "current_volume": 922172
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "AURIONPRO",
+      "open": 645.25,
+      "day_high": 670.75,
+      "movement": 3.95,
+      "candle_high": 670.75,
+      "current_volume": 588601
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "DIACABS",
+      "open": 404.0,
+      "day_high": 419.5,
+      "movement": 3.84,
+      "candle_high": 419.5,
+      "current_volume": 3194911
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "AXISBANK",
+      "open": 1417.0,
+      "day_high": 1470.0,
+      "movement": 3.74,
+      "candle_high": 1470.0,
+      "current_volume": 8574787
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "PPLPHARMA",
+      "open": 252.06,
+      "day_high": 261.08,
+      "movement": 3.58,
+      "candle_high": 261.08,
+      "current_volume": 2962882
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "M&M",
+      "open": 3388.6,
+      "day_high": 3500.2,
+      "movement": 3.29,
+      "candle_high": 3500.2,
+      "current_volume": 2068362
+    },
+    {
+      "date": "2026-12-11",
+      "symbol": "KOTAKBANK",
+      "open": 505.0,
+      "day_high": 520.9,
+      "movement": 3.15,
+      "candle_high": 520.9,
+      "current_volume": 10738038
+    },
+    {
+      "date": "2026-12-10",
+      "symbol": "CHEMPLASTS",
+      "open": 309.85,
+      "day_high": 356.0,
+      "movement": 14.89,
+      "candle_high": 356.0,
+      "current_volume": 7337477
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "IVALUE",
+      "open": 276.55,
+      "day_high": 316.81,
+      "movement": 14.56,
+      "candle_high": 316.81,
+      "current_volume": 25549204
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "ENNATURE",
+      "open": 256.7,
+      "day_high": 275.0,
+      "movement": 7.13,
+      "candle_high": 275.0,
+      "current_volume": 869888
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "CUPID",
+      "open": 445.5,
+      "day_high": 469.95,
+      "movement": 5.49,
+      "candle_high": 469.95,
+      "current_volume": 27217939
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "ARVIND",
+      "open": 506.0,
+      "day_high": 531.9,
+      "movement": 5.12,
+      "candle_high": 531.9,
+      "current_volume": 1035685
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "STLTECH",
+      "open": 588.9,
+      "day_high": 618.3,
+      "movement": 4.99,
+      "candle_high": 618.3,
+      "current_volume": 1486216
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "ACI",
+      "open": 524.0,
+      "day_high": 547.2,
+      "movement": 4.43,
+      "candle_high": 547.2,
+      "current_volume": 999274
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "HCLTECH",
+      "open": 1540.2,
+      "day_high": 1603.0,
+      "movement": 4.08,
+      "candle_high": 1603.0,
+      "current_volume": 7085414
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "GLENMARK",
+      "open": 2945.0,
+      "day_high": 3062.4,
+      "movement": 3.99,
+      "candle_high": 3062.4,
+      "current_volume": 768667
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "MPHASIS",
+      "open": 2453.6,
+      "day_high": 2544.2,
+      "movement": 3.69,
+      "candle_high": 2544.2,
+      "current_volume": 843114
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "APOLLOTYRE",
+      "open": 415.5,
+      "day_high": 430.8,
+      "movement": 3.68,
+      "candle_high": 430.8,
+      "current_volume": 1447929
+    },
+    {
+      "date": "2026-12-09",
+      "symbol": "360ONE",
+      "open": 1242.7,
+      "day_high": 1281.2,
+      "movement": 3.1,
+      "candle_high": 1281.2,
+      "current_volume": 956218
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "AURIONPRO",
+      "open": 575.0,
+      "day_high": 680.15,
+      "movement": 18.29,
+      "candle_high": 680.15,
+      "current_volume": 11770216
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "MANCREDIT",
+      "open": 264.45,
+      "day_high": 308.15,
+      "movement": 16.52,
+      "candle_high": 308.15,
+      "current_volume": 1540718
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "CARRARO",
+      "open": 634.95,
+      "day_high": 689.9,
+      "movement": 8.65,
+      "candle_high": 689.9,
+      "current_volume": 5589414
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "ROSSTECH",
+      "open": 1599.9,
+      "day_high": 1727.3,
+      "movement": 7.96,
+      "candle_high": 1727.3,
+      "current_volume": 613317
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "TEMPSENS",
+      "open": 523.1,
+      "day_high": 556.05,
+      "movement": 6.3,
+      "candle_high": 556.05,
+      "current_volume": 1496616
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "SFCTECH",
+      "open": 455.0,
+      "day_high": 478.35,
+      "movement": 5.13,
+      "candle_high": 478.35,
+      "current_volume": 735879
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "GABRIEL",
+      "open": 1451.6,
+      "day_high": 1525.9,
+      "movement": 5.12,
+      "candle_high": 1525.9,
+      "current_volume": 516010
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "ZENSARTECH",
+      "open": 567.0,
+      "day_high": 589.0,
+      "movement": 3.88,
+      "candle_high": 589.0,
+      "current_volume": 951910
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "TENNIND",
+      "open": 453.0,
+      "day_high": 469.95,
+      "movement": 3.74,
+      "candle_high": 469.95,
+      "current_volume": 2004075
+    },
+    {
+      "date": "2026-12-08",
+      "symbol": "AKUMS",
+      "open": 869.0,
+      "day_high": 899.0,
+      "movement": 3.45,
+      "candle_high": 899.0,
+      "current_volume": 586133
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "CARRARO",
+      "open": 574.7,
+      "day_high": 662.65,
+      "movement": 15.3,
+      "candle_high": 662.65,
+      "current_volume": 9059455
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "AGIIL",
+      "open": 325.7,
+      "day_high": 349.25,
+      "movement": 7.23,
+      "candle_high": 349.25,
+      "current_volume": 1417434
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "JYOTICNC",
+      "open": 1126.9,
+      "day_high": 1195.9,
+      "movement": 6.12,
+      "candle_high": 1195.9,
+      "current_volume": 1642901
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "KARURVYSYA",
+      "open": 331.2,
+      "day_high": 350.05,
+      "movement": 5.69,
+      "candle_high": 350.05,
+      "current_volume": 7419649
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "STYLEBAAZA",
+      "open": 562.0,
+      "day_high": 590.95,
+      "movement": 5.15,
+      "candle_high": 590.95,
+      "current_volume": 1498454
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "COFORGE",
+      "open": 2150.3,
+      "day_high": 2249.9,
+      "movement": 4.63,
+      "candle_high": 2249.9,
+      "current_volume": 4231308
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "TI",
+      "open": 548.2,
+      "day_high": 571.5,
+      "movement": 4.25,
+      "candle_high": 571.5,
+      "current_volume": 1210631
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "TCS",
+      "open": 2571.4,
+      "day_high": 2665.0,
+      "movement": 3.64,
+      "candle_high": 2665.0,
+      "current_volume": 5771927
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "CUPID",
+      "open": 438.85,
+      "day_high": 454.0,
+      "movement": 3.45,
+      "candle_high": 454.0,
+      "current_volume": 17128288
+    },
+    {
+      "date": "2026-12-07",
+      "symbol": "JSWSTEEL",
+      "open": 1304.4,
+      "day_high": 1344.0,
+      "movement": 3.04,
+      "candle_high": 1344.0,
+      "current_volume": 1278052
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "PRECWIRE",
+      "open": 386.15,
+      "day_high": 419.25,
+      "movement": 8.57,
+      "candle_high": 419.25,
+      "current_volume": 2626820
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "TATACHEM",
+      "open": 660.1,
+      "day_high": 714.0,
+      "movement": 8.17,
+      "candle_high": 714.0,
+      "current_volume": 8510180
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "RATNAVEER",
+      "open": 456.75,
+      "day_high": 482.8,
+      "movement": 5.7,
+      "candle_high": 482.8,
+      "current_volume": 5366894
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "AARTIPHARM",
+      "open": 1078.9,
+      "day_high": 1139.9,
+      "movement": 5.65,
+      "candle_high": 1139.9,
+      "current_volume": 773912
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "TMCV",
+      "open": 414.25,
+      "day_high": 436.35,
+      "movement": 5.33,
+      "candle_high": 436.35,
+      "current_volume": 7997213
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "UTLSOLAR",
+      "open": 310.0,
+      "day_high": 326.4,
+      "movement": 5.29,
+      "candle_high": 326.4,
+      "current_volume": 1137423
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "UTTAMSUGAR",
+      "open": 390.5,
+      "day_high": 408.6,
+      "movement": 4.64,
+      "candle_high": 408.6,
+      "current_volume": 536146
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "STARHEALTH",
+      "open": 569.95,
+      "day_high": 595.0,
+      "movement": 4.4,
+      "candle_high": 595.0,
+      "current_volume": 830981
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "AKUMS",
+      "open": 820.15,
+      "day_high": 853.3,
+      "movement": 4.04,
+      "candle_high": 853.3,
+      "current_volume": 553743
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "CSBBANK",
+      "open": 289.05,
+      "day_high": 300.3,
+      "movement": 3.89,
+      "candle_high": 300.3,
+      "current_volume": 651570
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "PETRONET",
+      "open": 333.0,
+      "day_high": 345.0,
+      "movement": 3.6,
+      "candle_high": 345.0,
+      "current_volume": 4264071
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "DIACABS",
+      "open": 370.1,
+      "day_high": 382.2,
+      "movement": 3.27,
+      "candle_high": 382.2,
+      "current_volume": 3740470
+    },
+    {
+      "date": "2026-12-04",
+      "symbol": "CUPID",
+      "open": 427.4,
+      "day_high": 440.45,
+      "movement": 3.05,
+      "candle_high": 440.45,
+      "current_volume": 10815269
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "SOLEX",
+      "open": 604.5,
+      "day_high": 715.6,
+      "movement": 18.38,
+      "candle_high": 715.6,
+      "current_volume": 1113878
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "UTLSOLAR",
+      "open": 284.7,
+      "day_high": 310.9,
+      "movement": 9.2,
+      "candle_high": 310.9,
+      "current_volume": 700694
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "MANIPALHOS",
+      "open": 718.65,
+      "day_high": 763.0,
+      "movement": 6.17,
+      "candle_high": 763.0,
+      "current_volume": 1274466
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "QPOWER",
+      "open": 1650.0,
+      "day_high": 1748.8,
+      "movement": 5.99,
+      "candle_high": 1748.8,
+      "current_volume": 504097
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "LCL",
+      "open": 443.15,
+      "day_high": 469.25,
+      "movement": 5.89,
+      "candle_high": 469.25,
+      "current_volume": 671019
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "FSL",
+      "open": 274.2,
+      "day_high": 288.95,
+      "movement": 5.38,
+      "candle_high": 288.95,
+      "current_volume": 2621380
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "ASTERDM",
+      "open": 741.0,
+      "day_high": 775.0,
+      "movement": 4.59,
+      "candle_high": 775.0,
+      "current_volume": 1087143
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "MEDANTA",
+      "open": 1463.3,
+      "day_high": 1520.0,
+      "movement": 3.87,
+      "candle_high": 1520.0,
+      "current_volume": 847016
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "DIACABS",
+      "open": 351.0,
+      "day_high": 364.0,
+      "movement": 3.7,
+      "candle_high": 364.0,
+      "current_volume": 1607452
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "SETL",
+      "open": 388.85,
+      "day_high": 403.05,
+      "movement": 3.65,
+      "candle_high": 403.05,
+      "current_volume": 1117126
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "INDOMIM",
+      "open": 1356.0,
+      "day_high": 1402.0,
+      "movement": 3.39,
+      "candle_high": 1402.0,
+      "current_volume": 838990
+    },
+    {
+      "date": "2026-12-03",
+      "symbol": "BLUESTONE",
+      "open": 659.25,
+      "day_high": 681.05,
+      "movement": 3.31,
+      "candle_high": 681.05,
+      "current_volume": 594765
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "HEGAM",
+      "open": 323.0,
+      "day_high": 384.5,
+      "movement": 19.04,
+      "candle_high": 384.5,
+      "current_volume": 74776429
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "AONESTEELS",
+      "open": 470.85,
+      "day_high": 528.95,
+      "movement": 12.34,
+      "candle_high": 528.95,
+      "current_volume": 9511138
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "GMMPFAUDLR",
+      "open": 1420.0,
+      "day_high": 1525.5,
+      "movement": 7.43,
+      "candle_high": 1525.5,
+      "current_volume": 1524004
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "MARINE",
+      "open": 425.9,
+      "day_high": 455.75,
+      "movement": 7.01,
+      "candle_high": 455.75,
+      "current_volume": 1844835
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "GLASSWALL",
+      "open": 252.85,
+      "day_high": 268.9,
+      "movement": 6.35,
+      "candle_high": 268.9,
+      "current_volume": 2155632
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "IPCALAB",
+      "open": 1738.0,
+      "day_high": 1828.2,
+      "movement": 5.19,
+      "candle_high": 1828.2,
+      "current_volume": 976110
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "STYLEBAAZA",
+      "open": 532.0,
+      "day_high": 554.4,
+      "movement": 4.21,
+      "candle_high": 554.4,
+      "current_volume": 4013515
+    },
+    {
+      "date": "2026-12-02",
+      "symbol": "STLTECH",
+      "open": 649.95,
+      "day_high": 674.85,
+      "movement": 3.83,
+      "candle_high": 674.85,
+      "current_volume": 2064321
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "HEGAM",
+      "open": 284.4,
+      "day_high": 332.85,
+      "movement": 17.04,
+      "candle_high": 332.85,
+      "current_volume": 43864423
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "MTARTECH",
+      "open": 6265.0,
+      "day_high": 7047.5,
+      "movement": 12.49,
+      "candle_high": 7047.5,
+      "current_volume": 1273879
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "PARAGMILK",
+      "open": 320.5,
+      "day_high": 343.65,
+      "movement": 7.22,
+      "candle_high": 343.65,
+      "current_volume": 1999672
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "SUVEN",
+      "open": 284.4,
+      "day_high": 304.3,
+      "movement": 7.0,
+      "candle_high": 304.3,
+      "current_volume": 1878670
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "BBOX",
+      "open": 884.8,
+      "day_high": 944.0,
+      "movement": 6.69,
+      "candle_high": 944.0,
+      "current_volume": 1550485
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "PCBL",
+      "open": 259.85,
+      "day_high": 272.9,
+      "movement": 5.02,
+      "candle_high": 272.9,
+      "current_volume": 1272510
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "SKYGOLD",
+      "open": 896.0,
+      "day_high": 940.0,
+      "movement": 4.91,
+      "candle_high": 940.0,
+      "current_volume": 1131008
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "RAYMOND",
+      "open": 1279.9,
+      "day_high": 1329.0,
+      "movement": 3.84,
+      "candle_high": 1329.0,
+      "current_volume": 786835
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "POONAWALLA",
+      "open": 503.3,
+      "day_high": 522.0,
+      "movement": 3.72,
+      "candle_high": 522.0,
+      "current_volume": 2796964
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "TDPOWERSYS",
+      "open": 656.0,
+      "day_high": 679.7,
+      "movement": 3.61,
+      "candle_high": 679.7,
+      "current_volume": 4714732
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "ICIL",
+      "open": 646.0,
+      "day_high": 668.75,
+      "movement": 3.52,
+      "candle_high": 668.75,
+      "current_volume": 1203525
+    },
+    {
+      "date": "2026-12-01",
+      "symbol": "RENTOMOJO",
+      "open": 595.0,
+      "day_high": 615.0,
+      "movement": 3.36,
+      "candle_high": 615.0,
+      "current_volume": 777578
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "INDOBORAX",
+      "open": 337.2,
+      "day_high": 400.0,
+      "movement": 18.62,
+      "candle_high": 400.0,
+      "current_volume": 3999953
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "IGIL",
+      "open": 436.2,
+      "day_high": 472.6,
+      "movement": 8.34,
+      "candle_high": 472.6,
+      "current_volume": 5067609
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "CUPID",
+      "open": 391.55,
+      "day_high": 422.0,
+      "movement": 7.78,
+      "candle_high": 422.0,
+      "current_volume": 31696614
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "VAML",
+      "open": 367.0,
+      "day_high": 390.8,
+      "movement": 6.49,
+      "candle_high": 390.8,
+      "current_volume": 23255024
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SYRMA",
+      "open": 1513.8,
+      "day_high": 1610.9,
+      "movement": 6.41,
+      "candle_high": 1610.9,
+      "current_volume": 2321234
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "AGARWALEYE",
+      "open": 584.3,
+      "day_high": 618.3,
+      "movement": 5.82,
+      "candle_high": 618.3,
+      "current_volume": 835590
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SHILPAMED",
+      "open": 849.95,
+      "day_high": 897.05,
+      "movement": 5.54,
+      "candle_high": 897.05,
+      "current_volume": 765712
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ATHERENERG",
+      "open": 1900.1,
+      "day_high": 2002.8,
+      "movement": 5.4,
+      "candle_high": 2002.8,
+      "current_volume": 1928332
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PAYTM",
+      "open": 1748.3,
+      "day_high": 1838.7,
+      "movement": 5.17,
+      "candle_high": 1838.7,
+      "current_volume": 5518141
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "NTPC",
+      "open": 319.3,
+      "day_high": 335.35,
+      "movement": 5.03,
+      "candle_high": 335.35,
+      "current_volume": 25333352
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "DIVISLAB",
+      "open": 11597.5,
+      "day_high": 12158.5,
+      "movement": 4.84,
+      "candle_high": 12158.5,
+      "current_volume": 948401
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ETERNAL",
+      "open": 364.35,
+      "day_high": 381.8,
+      "movement": 4.79,
+      "candle_high": 381.8,
+      "current_volume": 31231251
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "OBEROIRLTY",
+      "open": 1896.0,
+      "day_high": 1985.9,
+      "movement": 4.74,
+      "candle_high": 1985.9,
+      "current_volume": 1394539
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "TECHM",
+      "open": 908.7,
+      "day_high": 950.5,
+      "movement": 4.6,
+      "candle_high": 950.5,
+      "current_volume": 4886117
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PRESTIGE",
+      "open": 1809.9,
+      "day_high": 1891.9,
+      "movement": 4.53,
+      "candle_high": 1891.9,
+      "current_volume": 1112094
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ICICILIFE",
+      "open": 471.2,
+      "day_high": 492.4,
+      "movement": 4.5,
+      "candle_high": 492.4,
+      "current_volume": 2023093
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ICICIBANK",
+      "open": 1612.7,
+      "day_high": 1685.1,
+      "movement": 4.49,
+      "candle_high": 1685.1,
+      "current_volume": 19790135
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "EIHOTEL",
+      "open": 337.75,
+      "day_high": 351.9,
+      "movement": 4.19,
+      "candle_high": 351.9,
+      "current_volume": 2179654
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SONACOMS",
+      "open": 882.95,
+      "day_high": 918.9,
+      "movement": 4.07,
+      "candle_high": 918.9,
+      "current_volume": 3631381
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "FEDERALBNK",
+      "open": 363.25,
+      "day_high": 377.6,
+      "movement": 3.95,
+      "candle_high": 377.6,
+      "current_volume": 15929689
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "OIL",
+      "open": 432.15,
+      "day_high": 449.1,
+      "movement": 3.92,
+      "candle_high": 449.1,
+      "current_volume": 3306556
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "VBL",
+      "open": 423.9,
+      "day_high": 440.1,
+      "movement": 3.82,
+      "candle_high": 440.1,
+      "current_volume": 4472066
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PHOENIXLTD",
+      "open": 2246.4,
+      "day_high": 2331.6,
+      "movement": 3.79,
+      "candle_high": 2331.6,
+      "current_volume": 1592688
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "GRASIM",
+      "open": 3121.2,
+      "day_high": 3239.0,
+      "movement": 3.77,
+      "candle_high": 3239.0,
+      "current_volume": 1582976
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "INDOMIM",
+      "open": 1354.5,
+      "day_high": 1405.0,
+      "movement": 3.73,
+      "candle_high": 1405.0,
+      "current_volume": 1595203
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "MCX",
+      "open": 3953.2,
+      "day_high": 4100.7,
+      "movement": 3.73,
+      "candle_high": 4100.7,
+      "current_volume": 2905068
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "POWERGRID",
+      "open": 269.7,
+      "day_high": 279.75,
+      "movement": 3.73,
+      "candle_high": 279.75,
+      "current_volume": 26015443
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "NATIONALUM",
+      "open": 302.2,
+      "day_high": 313.25,
+      "movement": 3.66,
+      "candle_high": 313.25,
+      "current_volume": 8643690
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "APLAPOLLO",
+      "open": 1548.4,
+      "day_high": 1603.8,
+      "movement": 3.58,
+      "candle_high": 1603.8,
+      "current_volume": 11370691
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SBIN",
+      "open": 1125.8,
+      "day_high": 1164.5,
+      "movement": 3.44,
+      "candle_high": 1164.5,
+      "current_volume": 13895695
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "SUNPHARMA",
+      "open": 1905.0,
+      "day_high": 1970.0,
+      "movement": 3.41,
+      "candle_high": 1970.0,
+      "current_volume": 4688800
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ABCAPITAL",
+      "open": 413.4,
+      "day_high": 427.15,
+      "movement": 3.33,
+      "candle_high": 427.15,
+      "current_volume": 6580172
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "PFC",
+      "open": 328.4,
+      "day_high": 339.35,
+      "movement": 3.33,
+      "candle_high": 339.35,
+      "current_volume": 8779713
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "AUBANK",
+      "open": 990.5,
+      "day_high": 1021.95,
+      "movement": 3.18,
+      "candle_high": 1021.95,
+      "current_volume": 3300244
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ANURAS",
+      "open": 1323.0,
+      "day_high": 1365.0,
+      "movement": 3.17,
+      "candle_high": 1365.0,
+      "current_volume": 590612
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "ASTRAMICRO",
+      "open": 1693.3,
+      "day_high": 1746.5,
+      "movement": 3.14,
+      "candle_high": 1746.5,
+      "current_volume": 527777
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "AUROPHARMA",
+      "open": 1802.0,
+      "day_high": 1858.0,
+      "movement": 3.11,
+      "candle_high": 1858.0,
+      "current_volume": 1817526
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "UTLSOLAR",
+      "open": 288.0,
+      "day_high": 296.85,
+      "movement": 3.07,
+      "candle_high": 296.85,
+      "current_volume": 638693
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "RECLTD",
+      "open": 296.0,
+      "day_high": 305.0,
+      "movement": 3.04,
+      "candle_high": 305.0,
+      "current_volume": 12708537
+    },
+    {
+      "date": "2026-11-30",
+      "symbol": "BBOX",
+      "open": 865.0,
+      "day_high": 891.1,
+      "movement": 3.02,
+      "candle_high": 891.1,
+      "current_volume": 586336
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "JLHL",
+      "open": 298.0,
+      "day_high": 357.6,
+      "movement": 20.0,
+      "candle_high": 357.6,
+      "current_volume": 6781121
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "WAAREERTL",
+      "open": 699.5,
+      "day_high": 825.7,
+      "movement": 18.04,
+      "candle_high": 825.7,
+      "current_volume": 21936789
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "GSPCROP",
+      "open": 447.95,
+      "day_high": 498.0,
+      "movement": 11.17,
+      "candle_high": 498.0,
+      "current_volume": 819321
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "POCL",
+      "open": 353.5,
+      "day_high": 386.35,
+      "movement": 9.29,
+      "candle_high": 386.35,
+      "current_volume": 1663339
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "DALMIASUG",
+      "open": 450.65,
+      "day_high": 489.0,
+      "movement": 8.51,
+      "candle_high": 489.0,
+      "current_volume": 567918
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "AEGISLOG",
+      "open": 1225.0,
+      "day_high": 1313.3,
+      "movement": 7.21,
+      "candle_high": 1313.3,
+      "current_volume": 1591601
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "KARAMTARA",
+      "open": 344.25,
+      "day_high": 368.7,
+      "movement": 7.1,
+      "candle_high": 368.7,
+      "current_volume": 763239
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "RAYMOND",
+      "open": 1208.3,
+      "day_high": 1294.1,
+      "movement": 7.1,
+      "candle_high": 1294.1,
+      "current_volume": 1365851
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "EBGNG",
+      "open": 493.8,
+      "day_high": 524.0,
+      "movement": 6.12,
+      "candle_high": 524.0,
+      "current_volume": 596884
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "STLTECH",
+      "open": 589.9,
+      "day_high": 618.85,
+      "movement": 4.91,
+      "candle_high": 618.85,
+      "current_volume": 2758060
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "BALRAMCHIN",
+      "open": 648.65,
+      "day_high": 679.2,
+      "movement": 4.71,
+      "candle_high": 679.2,
+      "current_volume": 1764580
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "ENGINERSIN",
+      "open": 290.0,
+      "day_high": 301.9,
+      "movement": 4.1,
+      "candle_high": 301.9,
+      "current_volume": 1765506
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "EXIDEIND",
+      "open": 387.6,
+      "day_high": 402.5,
+      "movement": 3.84,
+      "candle_high": 402.5,
+      "current_volume": 1222707
+    },
+    {
+      "date": "2026-11-27",
+      "symbol": "E2E",
+      "open": 482.2,
+      "day_high": 499.65,
+      "movement": 3.62,
+      "candle_high": 499.65,
+      "current_volume": 1424293
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "GREAVESCOT",
+      "open": 301.39,
+      "day_high": 330.0,
+      "movement": 9.49,
+      "candle_high": 330.0,
+      "current_volume": 33220606
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "ACE",
+      "open": 1196.0,
+      "day_high": 1298.9,
+      "movement": 8.6,
+      "candle_high": 1298.9,
+      "current_volume": 3209703
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "MOLBIO",
+      "open": 1436.8,
+      "day_high": 1530.0,
+      "movement": 6.49,
+      "candle_high": 1530.0,
+      "current_volume": 612324
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "HCLTECH",
+      "open": 1394.2,
+      "day_high": 1468.6,
+      "movement": 5.34,
+      "candle_high": 1468.6,
+      "current_volume": 4744020
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "TCS",
+      "open": 2530.7,
+      "day_high": 2640.3,
+      "movement": 4.33,
+      "candle_high": 2640.3,
+      "current_volume": 5036004
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "E2E",
+      "open": 460.0,
+      "day_high": 475.9,
+      "movement": 3.46,
+      "candle_high": 475.9,
+      "current_volume": 587294
+    },
+    {
+      "date": "2026-11-26",
+      "symbol": "KISSHT",
+      "open": 324.55,
+      "day_high": 335.35,
+      "movement": 3.33,
+      "candle_high": 335.35,
+      "current_volume": 771730
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "HINDUNILVR",
+      "open": 2027.0,
+      "day_high": 2141.8,
+      "movement": 5.66,
+      "candle_high": 2141.8,
+      "current_volume": 5003014
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "GODREJCP",
+      "open": 916.0,
+      "day_high": 963.0,
+      "movement": 5.13,
+      "candle_high": 963.0,
+      "current_volume": 3700232
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "IIFLCAPS",
+      "open": 323.15,
+      "day_high": 336.45,
+      "movement": 4.12,
+      "candle_high": 336.45,
+      "current_volume": 2569505
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "BRITANNIA",
+      "open": 4876.9,
+      "day_high": 5076.2,
+      "movement": 4.09,
+      "candle_high": 5076.2,
+      "current_volume": 591367
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "DIVISLAB",
+      "open": 11287.0,
+      "day_high": 11716.5,
+      "movement": 3.81,
+      "candle_high": 11716.5,
+      "current_volume": 746631
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "SARDAEN",
+      "open": 461.0,
+      "day_high": 478.0,
+      "movement": 3.69,
+      "candle_high": 478.0,
+      "current_volume": 515190
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "NESTLEIND",
+      "open": 1311.2,
+      "day_high": 1358.5,
+      "movement": 3.61,
+      "candle_high": 1358.5,
+      "current_volume": 1451766
+    },
+    {
+      "date": "2026-11-25",
+      "symbol": "DMART",
+      "open": 3468.9,
+      "day_high": 3592.0,
+      "movement": 3.55,
+      "candle_high": 3592.0,
+      "current_volume": 1057377
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "MILKYMIST",
+      "open": 320.9,
+      "day_high": 339.8,
+      "movement": 5.89,
+      "candle_high": 339.8,
+      "current_volume": 2016849
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "SUNSHINE",
+      "open": 515.0,
+      "day_high": 541.8,
+      "movement": 5.2,
+      "candle_high": 541.8,
+      "current_volume": 816460
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "TECHNOCRAF",
+      "open": 502.3,
+      "day_high": 523.8,
+      "movement": 4.28,
+      "candle_high": 523.8,
+      "current_volume": 1388234
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "EBGNG",
+      "open": 473.0,
+      "day_high": 491.0,
+      "movement": 3.81,
+      "candle_high": 491.0,
+      "current_volume": 731503
+    },
+    {
+      "date": "2026-11-23",
+      "symbol": "JSWINFRA",
+      "open": 343.3,
+      "day_high": 355.1,
+      "movement": 3.44,
+      "candle_high": 355.1,
+      "current_volume": 4704316
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "OAL",
+      "open": 433.05,
+      "day_high": 516.7,
+      "movement": 19.32,
+      "candle_high": 516.7,
+      "current_volume": 5265869
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "INDUSINDBK",
+      "open": 910.0,
+      "day_high": 1003.0,
+      "movement": 10.22,
+      "candle_high": 1003.0,
+      "current_volume": 18936773
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "EIHOTEL",
+      "open": 309.1,
+      "day_high": 337.1,
+      "movement": 9.06,
+      "candle_high": 337.1,
+      "current_volume": 5072703
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "SGMART",
+      "open": 1018.6,
+      "day_high": 1105.9,
+      "movement": 8.57,
+      "candle_high": 1105.9,
+      "current_volume": 1834428
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "ASTERDM",
+      "open": 735.8,
+      "day_high": 781.8,
+      "movement": 6.25,
+      "candle_high": 781.8,
+      "current_volume": 2640014
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "MILKYMIST",
+      "open": 311.0,
+      "day_high": 325.1,
+      "movement": 4.53,
+      "candle_high": 325.1,
+      "current_volume": 887977
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "AEGISVOPAK",
+      "open": 282.6,
+      "day_high": 295.16,
+      "movement": 4.44,
+      "candle_high": 295.16,
+      "current_volume": 598390
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "MFSL",
+      "open": 1389.2,
+      "day_high": 1435.1,
+      "movement": 3.3,
+      "candle_high": 1435.1,
+      "current_volume": 2008715
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "TMCV",
+      "open": 445.0,
+      "day_high": 458.5,
+      "movement": 3.03,
+      "candle_high": 458.5,
+      "current_volume": 4795851
+    },
+    {
+      "date": "2026-11-20",
+      "symbol": "JINDALSTEL",
+      "open": 1098.7,
+      "day_high": 1131.9,
+      "movement": 3.02,
+      "candle_high": 1131.9,
+      "current_volume": 1184364
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "TINNARUBR",
+      "open": 833.15,
+      "day_high": 993.3,
+      "movement": 19.22,
+      "candle_high": 993.3,
+      "current_volume": 5088920
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "GLOBUSSPR",
+      "open": 706.45,
+      "day_high": 826.3,
+      "movement": 16.97,
+      "candle_high": 826.3,
+      "current_volume": 5687642
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "ARVINDFASN",
+      "open": 343.0,
+      "day_high": 366.75,
+      "movement": 6.92,
+      "candle_high": 366.75,
+      "current_volume": 1575804
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "MILKYMIST",
+      "open": 302.0,
+      "day_high": 318.85,
+      "movement": 5.58,
+      "candle_high": 318.85,
+      "current_volume": 1215474
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "SHADOWFAX",
+      "open": 299.0,
+      "day_high": 315.0,
+      "movement": 5.35,
+      "candle_high": 315.0,
+      "current_volume": 8082115
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "TVSMOTOR",
+      "open": 4396.5,
+      "day_high": 4601.4,
+      "movement": 4.66,
+      "candle_high": 4601.4,
+      "current_volume": 1554968
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "TMPV",
+      "open": 251.95,
+      "day_high": 263.5,
+      "movement": 4.58,
+      "candle_high": 263.5,
+      "current_volume": 21224683
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "HINDCOPPER",
+      "open": 409.05,
+      "day_high": 426.55,
+      "movement": 4.28,
+      "candle_high": 426.55,
+      "current_volume": 4406000
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "BANKBARODA",
+      "open": 274.18,
+      "day_high": 285.9,
+      "movement": 4.27,
+      "candle_high": 285.9,
+      "current_volume": 23900068
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "HINDUNILVR",
+      "open": 1990.0,
+      "day_high": 2074.2,
+      "movement": 4.23,
+      "candle_high": 2074.2,
+      "current_volume": 2747661
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "MVELECTRO",
+      "open": 777.9,
+      "day_high": 809.2,
+      "movement": 4.02,
+      "candle_high": 809.2,
+      "current_volume": 1065596
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "PRICOLLTD",
+      "open": 611.35,
+      "day_high": 635.0,
+      "movement": 3.87,
+      "candle_high": 635.0,
+      "current_volume": 721334
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "AEGISVOPAK",
+      "open": 278.03,
+      "day_high": 288.75,
+      "movement": 3.86,
+      "candle_high": 288.75,
+      "current_volume": 765822
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "CUMMINSIND",
+      "open": 3996.9,
+      "day_high": 4141.5,
+      "movement": 3.62,
+      "candle_high": 4141.5,
+      "current_volume": 564047
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "EMAMILTD",
+      "open": 412.0,
+      "day_high": 425.5,
+      "movement": 3.28,
+      "candle_high": 425.5,
+      "current_volume": 930251
+    },
+    {
+      "date": "2026-11-19",
+      "symbol": "NAZARA",
+      "open": 414.4,
+      "day_high": 428.0,
+      "movement": 3.28,
+      "candle_high": 428.0,
+      "current_volume": 554871
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "KDDL",
+      "open": 4400.0,
+      "day_high": 5187.3,
+      "movement": 17.89,
+      "candle_high": 5187.3,
+      "current_volume": 869516
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "APOLLOPIPE",
+      "open": 494.0,
+      "day_high": 561.15,
+      "movement": 13.59,
+      "candle_high": 561.15,
+      "current_volume": 1153223
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "VESUVIUS",
+      "open": 340.6,
+      "day_high": 382.65,
+      "movement": 12.35,
+      "candle_high": 382.65,
+      "current_volume": 19899052
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "INOXINDIA",
+      "open": 1933.4,
+      "day_high": 2155.0,
+      "movement": 11.46,
+      "candle_high": 2155.0,
+      "current_volume": 3149163
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "STLTECH",
+      "open": 622.0,
+      "day_high": 673.55,
+      "movement": 8.29,
+      "candle_high": 673.55,
+      "current_volume": 2768938
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "GREAVESCOT",
+      "open": 250.22,
+      "day_high": 268.98,
+      "movement": 7.5,
+      "candle_high": 268.98,
+      "current_volume": 35392709
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "SUNTV",
+      "open": 661.05,
+      "day_high": 703.65,
+      "movement": 6.44,
+      "candle_high": 703.65,
+      "current_volume": 2988757
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "PGIL",
+      "open": 1371.7,
+      "day_high": 1450.0,
+      "movement": 5.71,
+      "candle_high": 1450.0,
+      "current_volume": 683691
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "ICIL",
+      "open": 550.05,
+      "day_high": 581.0,
+      "movement": 5.63,
+      "candle_high": 581.0,
+      "current_volume": 1285516
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "DEEPAKFERT",
+      "open": 1419.2,
+      "day_high": 1492.4,
+      "movement": 5.16,
+      "candle_high": 1492.4,
+      "current_volume": 1133477
+    },
+    {
+      "date": "2026-11-18",
+      "symbol": "VIJAYA",
+      "open": 1500.0,
+      "day_high": 1547.4,
+      "movement": 3.16,
+      "candle_high": 1547.4,
+      "current_volume": 552596
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "KDDL",
+      "open": 3933.2,
+      "day_high": 4651.0,
+      "movement": 18.25,
+      "candle_high": 4651.0,
+      "current_volume": 905789
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "SIGNATURE",
+      "open": 769.55,
+      "day_high": 844.0,
+      "movement": 9.67,
+      "candle_high": 844.0,
+      "current_volume": 1797423
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "DEEPAKFERT",
+      "open": 1367.4,
+      "day_high": 1458.0,
+      "movement": 6.63,
+      "candle_high": 1458.0,
+      "current_volume": 2426738
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "TTKHLTCARE",
+      "open": 1050.0,
+      "day_high": 1110.9,
+      "movement": 5.8,
+      "candle_high": 1110.9,
+      "current_volume": 1027240
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "IGIL",
+      "open": 430.15,
+      "day_high": 453.0,
+      "movement": 5.31,
+      "candle_high": 453.0,
+      "current_volume": 1209672
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "ARTEMISMED",
+      "open": 332.75,
+      "day_high": 350.4,
+      "movement": 5.3,
+      "candle_high": 350.4,
+      "current_volume": 713812
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "RHIM",
+      "open": 327.65,
+      "day_high": 344.6,
+      "movement": 5.17,
+      "candle_high": 344.6,
+      "current_volume": 975892
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "SGMART",
+      "open": 977.1,
+      "day_high": 1024.75,
+      "movement": 4.88,
+      "candle_high": 1024.75,
+      "current_volume": 592971
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "CSBBANK",
+      "open": 318.15,
+      "day_high": 332.2,
+      "movement": 4.42,
+      "candle_high": 332.2,
+      "current_volume": 1004862
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "SHANTIGOLD",
+      "open": 254.0,
+      "day_high": 263.85,
+      "movement": 3.88,
+      "candle_high": 263.85,
+      "current_volume": 668078
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "MANINDS",
+      "open": 763.9,
+      "day_high": 792.5,
+      "movement": 3.74,
+      "candle_high": 792.5,
+      "current_volume": 795363
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "GHCL",
+      "open": 445.2,
+      "day_high": 459.4,
+      "movement": 3.19,
+      "candle_high": 459.4,
+      "current_volume": 541778
+    },
+    {
+      "date": "2026-11-17",
+      "symbol": "ADANIENSOL",
+      "open": 1450.0,
+      "day_high": 1493.7,
+      "movement": 3.01,
+      "candle_high": 1493.7,
+      "current_volume": 1602885
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "BOROLTD",
+      "open": 318.9,
+      "day_high": 345.95,
+      "movement": 8.48,
+      "candle_high": 345.95,
+      "current_volume": 4498577
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "DEEPAKFERT",
+      "open": 1286.2,
+      "day_high": 1369.6,
+      "movement": 6.48,
+      "candle_high": 1369.6,
+      "current_volume": 3407968
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "MAXHEALTH",
+      "open": 950.0,
+      "day_high": 1009.9,
+      "movement": 6.31,
+      "candle_high": 1009.9,
+      "current_volume": 8154631
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "TATACOMM",
+      "open": 1768.5,
+      "day_high": 1858.6,
+      "movement": 5.09,
+      "candle_high": 1858.6,
+      "current_volume": 638667
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "CSBBANK",
+      "open": 303.5,
+      "day_high": 318.8,
+      "movement": 5.04,
+      "candle_high": 318.8,
+      "current_volume": 522335
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "KPRMILL",
+      "open": 1160.0,
+      "day_high": 1215.8,
+      "movement": 4.81,
+      "candle_high": 1215.8,
+      "current_volume": 566075
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "PARAGMILK",
+      "open": 330.0,
+      "day_high": 345.14,
+      "movement": 4.59,
+      "candle_high": 345.14,
+      "current_volume": 2755829
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "ABDL",
+      "open": 757.5,
+      "day_high": 792.0,
+      "movement": 4.55,
+      "candle_high": 792.0,
+      "current_volume": 840031
+    },
+    {
+      "date": "2026-11-16",
+      "symbol": "TATACONSUM",
+      "open": 1078.4,
+      "day_high": 1117.5,
+      "movement": 3.63,
+      "candle_high": 1117.5,
+      "current_volume": 1406146
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ANUP",
+      "open": 1445.2,
+      "day_high": 1725.0,
+      "movement": 19.36,
+      "candle_high": 1725.0,
+      "current_volume": 1246179
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ALICON",
+      "open": 850.0,
+      "day_high": 994.7,
+      "movement": 17.02,
+      "candle_high": 994.7,
+      "current_volume": 3363505
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "MSTCLTD",
+      "open": 705.0,
+      "day_high": 783.35,
+      "movement": 11.11,
+      "candle_high": 783.35,
+      "current_volume": 5941338
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ANURAS",
+      "open": 1205.0,
+      "day_high": 1305.8,
+      "movement": 8.37,
+      "candle_high": 1305.8,
+      "current_volume": 1728157
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "GCSL",
+      "open": 786.95,
+      "day_high": 824.0,
+      "movement": 4.71,
+      "candle_high": 824.0,
+      "current_volume": 711684
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "ASHAPURMIN",
+      "open": 407.25,
+      "day_high": 424.0,
+      "movement": 4.11,
+      "candle_high": 424.0,
+      "current_volume": 630540
+    },
+    {
+      "date": "2026-11-13",
+      "symbol": "VIYASH",
+      "open": 251.25,
+      "day_high": 258.9,
+      "movement": 3.04,
+      "candle_high": 258.9,
+      "current_volume": 3068970
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "JARO",
+      "open": 347.0,
+      "day_high": 414.0,
+      "movement": 19.31,
+      "candle_high": 414.0,
+      "current_volume": 9194478
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PREMEXPLN",
+      "open": 544.3,
+      "day_high": 624.0,
+      "movement": 14.64,
+      "candle_high": 624.0,
+      "current_volume": 731634
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "GODREJIND",
+      "open": 975.0,
+      "day_high": 1098.75,
+      "movement": 12.69,
+      "candle_high": 1098.75,
+      "current_volume": 4506922
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SFCTECH",
+      "open": 428.15,
+      "day_high": 471.3,
+      "movement": 10.08,
+      "candle_high": 471.3,
+      "current_volume": 1801453
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "AARTIPHARM",
+      "open": 927.5,
+      "day_high": 1019.0,
+      "movement": 9.87,
+      "candle_high": 1019.0,
+      "current_volume": 1764684
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "INDGN",
+      "open": 616.0,
+      "day_high": 672.2,
+      "movement": 9.12,
+      "candle_high": 672.2,
+      "current_volume": 2848427
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "RAYMONDREL",
+      "open": 557.0,
+      "day_high": 601.4,
+      "movement": 7.97,
+      "candle_high": 601.4,
+      "current_volume": 799180
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PAYTM",
+      "open": 1789.4,
+      "day_high": 1925.0,
+      "movement": 7.58,
+      "candle_high": 1925.0,
+      "current_volume": 8792568
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SYMBIOTEC",
+      "open": 1538.4,
+      "day_high": 1654.7,
+      "movement": 7.56,
+      "candle_high": 1654.7,
+      "current_volume": 979966
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "POLICYBZR",
+      "open": 976.4,
+      "day_high": 1050.1,
+      "movement": 7.55,
+      "candle_high": 1050.1,
+      "current_volume": 5290472
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SHILPAMED",
+      "open": 942.6,
+      "day_high": 1005.0,
+      "movement": 6.62,
+      "candle_high": 1005.0,
+      "current_volume": 898088
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PHOENIXLTD",
+      "open": 2165.0,
+      "day_high": 2292.0,
+      "movement": 5.87,
+      "candle_high": 2292.0,
+      "current_volume": 742242
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PFOCUS",
+      "open": 262.5,
+      "day_high": 277.0,
+      "movement": 5.52,
+      "candle_high": 277.0,
+      "current_volume": 3801180
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SSWL",
+      "open": 545.0,
+      "day_high": 575.0,
+      "movement": 5.5,
+      "candle_high": 575.0,
+      "current_volume": 984526
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "KTKBANK",
+      "open": 349.0,
+      "day_high": 367.85,
+      "movement": 5.4,
+      "candle_high": 367.85,
+      "current_volume": 4007624
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "MARKSANS",
+      "open": 306.3,
+      "day_high": 322.6,
+      "movement": 5.32,
+      "candle_high": 322.6,
+      "current_volume": 2027853
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "ABDL",
+      "open": 730.35,
+      "day_high": 767.0,
+      "movement": 5.02,
+      "candle_high": 767.0,
+      "current_volume": 720187
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SSRETAIL",
+      "open": 675.7,
+      "day_high": 708.0,
+      "movement": 4.78,
+      "candle_high": 708.0,
+      "current_volume": 1900764
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "MFSL",
+      "open": 1313.8,
+      "day_high": 1375.0,
+      "movement": 4.66,
+      "candle_high": 1375.0,
+      "current_volume": 1911678
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "PVRINOX",
+      "open": 1588.8,
+      "day_high": 1658.7,
+      "movement": 4.4,
+      "candle_high": 1658.7,
+      "current_volume": 916375
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "TENNIND",
+      "open": 440.65,
+      "day_high": 460.0,
+      "movement": 4.39,
+      "candle_high": 460.0,
+      "current_volume": 1022148
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "RADICO",
+      "open": 4445.3,
+      "day_high": 4638.2,
+      "movement": 4.34,
+      "candle_high": 4638.2,
+      "current_volume": 657188
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "MPIMANIPAL",
+      "open": 326.0,
+      "day_high": 340.0,
+      "movement": 4.29,
+      "candle_high": 340.0,
+      "current_volume": 663782
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SETL",
+      "open": 334.85,
+      "day_high": 348.7,
+      "movement": 4.14,
+      "candle_high": 348.7,
+      "current_volume": 596800
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "SUNTV",
+      "open": 645.5,
+      "day_high": 672.0,
+      "movement": 4.11,
+      "candle_high": 672.0,
+      "current_volume": 620093
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "HDFCLIFE",
+      "open": 575.45,
+      "day_high": 597.8,
+      "movement": 3.88,
+      "candle_high": 597.8,
+      "current_volume": 6141646
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "GRAPHITE",
+      "open": 773.5,
+      "day_high": 801.0,
+      "movement": 3.56,
+      "candle_high": 801.0,
+      "current_volume": 1137395
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "KRN",
+      "open": 1005.0,
+      "day_high": 1040.1,
+      "movement": 3.49,
+      "candle_high": 1040.1,
+      "current_volume": 555033
+    },
+    {
+      "date": "2026-11-12",
+      "symbol": "INDUSINDBK",
+      "open": 900.8,
+      "day_high": 931.35,
+      "movement": 3.39,
+      "candle_high": 931.35,
+      "current_volume": 3027107
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "MSTCLTD",
+      "open": 604.1,
+      "day_high": 665.5,
+      "movement": 10.16,
+      "candle_high": 665.5,
+      "current_volume": 971749
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "ORIENTCABL",
+      "open": 345.05,
+      "day_high": 377.65,
+      "movement": 9.45,
+      "candle_high": 377.65,
+      "current_volume": 756014
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "APOLLO",
+      "open": 418.6,
+      "day_high": 457.75,
+      "movement": 9.35,
+      "candle_high": 457.75,
+      "current_volume": 27764903
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "JSLL",
+      "open": 338.45,
+      "day_high": 364.0,
+      "movement": 7.55,
+      "candle_high": 364.0,
+      "current_volume": 1339672
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "TDPOWERSYS",
+      "open": 583.0,
+      "day_high": 620.2,
+      "movement": 6.38,
+      "candle_high": 620.2,
+      "current_volume": 12549900
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "RKFORGE",
+      "open": 724.4,
+      "day_high": 769.9,
+      "movement": 6.28,
+      "candle_high": 769.9,
+      "current_volume": 2269592
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "JSFB",
+      "open": 407.65,
+      "day_high": 431.5,
+      "movement": 5.85,
+      "candle_high": 431.5,
+      "current_volume": 1000372
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "STLTECH",
+      "open": 672.0,
+      "day_high": 704.45,
+      "movement": 4.83,
+      "candle_high": 704.45,
+      "current_volume": 2772986
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "MANINDS",
+      "open": 809.9,
+      "day_high": 846.0,
+      "movement": 4.46,
+      "candle_high": 846.0,
+      "current_volume": 647448
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "JSL",
+      "open": 695.0,
+      "day_high": 720.0,
+      "movement": 3.6,
+      "candle_high": 720.0,
+      "current_volume": 611271
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "M&M",
+      "open": 3347.7,
+      "day_high": 3465.0,
+      "movement": 3.5,
+      "candle_high": 3465.0,
+      "current_volume": 4934239
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "INDUSTOWER",
+      "open": 384.5,
+      "day_high": 397.5,
+      "movement": 3.38,
+      "candle_high": 397.5,
+      "current_volume": 4154761
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "CUPID",
+      "open": 345.65,
+      "day_high": 357.0,
+      "movement": 3.28,
+      "candle_high": 357.0,
+      "current_volume": 8175755
+    },
+    {
+      "date": "2026-11-11",
+      "symbol": "CIEINDIA",
+      "open": 365.0,
+      "day_high": 376.75,
+      "movement": 3.22,
+      "candle_high": 376.75,
+      "current_volume": 662027
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "GUFICBIO",
+      "open": 438.45,
+      "day_high": 480.95,
+      "movement": 9.69,
+      "candle_high": 480.95,
+      "current_volume": 706342
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "QUESS",
+      "open": 318.55,
+      "day_high": 348.0,
+      "movement": 9.25,
+      "candle_high": 348.0,
+      "current_volume": 1420077
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "GHCL",
+      "open": 426.25,
+      "day_high": 453.45,
+      "movement": 6.38,
+      "candle_high": 453.45,
+      "current_volume": 797968
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "AEGISLOG",
+      "open": 1162.2,
+      "day_high": 1232.8,
+      "movement": 6.07,
+      "candle_high": 1232.8,
+      "current_volume": 1551653
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "VOLTAS",
+      "open": 1032.2,
+      "day_high": 1090.1,
+      "movement": 5.61,
+      "candle_high": 1090.1,
+      "current_volume": 2359005
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "GRAPHITE",
+      "open": 730.0,
+      "day_high": 766.45,
+      "movement": 4.99,
+      "candle_high": 766.45,
+      "current_volume": 832649
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "ENTERO",
+      "open": 2040.1,
+      "day_high": 2137.6,
+      "movement": 4.78,
+      "candle_high": 2137.6,
+      "current_volume": 751151
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "BALUFORGE",
+      "open": 513.1,
+      "day_high": 533.25,
+      "movement": 3.93,
+      "candle_high": 533.25,
+      "current_volume": 891167
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "AARTIIND",
+      "open": 444.2,
+      "day_high": 461.25,
+      "movement": 3.84,
+      "candle_high": 461.25,
+      "current_volume": 757038
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "KTKBANK",
+      "open": 321.05,
+      "day_high": 333.0,
+      "movement": 3.72,
+      "candle_high": 333.0,
+      "current_volume": 1737514
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "SAREGAMA",
+      "open": 627.25,
+      "day_high": 649.95,
+      "movement": 3.62,
+      "candle_high": 649.95,
+      "current_volume": 844096
+    },
+    {
+      "date": "2026-11-09",
+      "symbol": "SHRINGARMS",
+      "open": 310.15,
+      "day_high": 320.25,
+      "movement": 3.26,
+      "candle_high": 320.25,
+      "current_volume": 608684
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SYMBIOTEC",
+      "open": 1334.2,
+      "day_high": 1525.8,
+      "movement": 14.36,
+      "candle_high": 1525.8,
+      "current_volume": 6786288
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "CLEANMAX",
+      "open": 1155.1,
+      "day_high": 1284.5,
+      "movement": 11.2,
+      "candle_high": 1284.5,
+      "current_volume": 752836
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "MMFL",
+      "open": 576.2,
+      "day_high": 629.6,
+      "movement": 9.27,
+      "candle_high": 629.6,
+      "current_volume": 4888937
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "KMEW",
+      "open": 633.3,
+      "day_high": 675.0,
+      "movement": 6.58,
+      "candle_high": 675.0,
+      "current_volume": 934431
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "CEMPRO",
+      "open": 1272.7,
+      "day_high": 1356.0,
+      "movement": 6.55,
+      "candle_high": 1356.0,
+      "current_volume": 840454
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "KISSHT",
+      "open": 329.45,
+      "day_high": 349.1,
+      "movement": 5.96,
+      "candle_high": 349.1,
+      "current_volume": 1028426
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SIEMENS",
+      "open": 3367.6,
+      "day_high": 3560.0,
+      "movement": 5.71,
+      "candle_high": 3560.0,
+      "current_volume": 774169
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HAVELLS",
+      "open": 1068.0,
+      "day_high": 1128.0,
+      "movement": 5.62,
+      "candle_high": 1128.0,
+      "current_volume": 2620204
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "IIFL",
+      "open": 594.0,
+      "day_high": 626.9,
+      "movement": 5.54,
+      "candle_high": 626.9,
+      "current_volume": 4836905
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "TATACAP",
+      "open": 341.05,
+      "day_high": 359.15,
+      "movement": 5.31,
+      "candle_high": 359.15,
+      "current_volume": 3431558
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SOMANYCERA",
+      "open": 540.5,
+      "day_high": 568.8,
+      "movement": 5.24,
+      "candle_high": 568.8,
+      "current_volume": 584552
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "ABB",
+      "open": 6485.5,
+      "day_high": 6774.0,
+      "movement": 4.45,
+      "candle_high": 6774.0,
+      "current_volume": 747881
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HINDPETRO",
+      "open": 371.2,
+      "day_high": 387.15,
+      "movement": 4.3,
+      "candle_high": 387.15,
+      "current_volume": 3949778
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HDFCLIFE",
+      "open": 543.0,
+      "day_high": 565.3,
+      "movement": 4.11,
+      "candle_high": 565.3,
+      "current_volume": 5777280
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "TECHNOCRAF",
+      "open": 496.75,
+      "day_high": 516.4,
+      "movement": 3.96,
+      "candle_high": 516.4,
+      "current_volume": 913207
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "M&M",
+      "open": 3165.0,
+      "day_high": 3287.2,
+      "movement": 3.86,
+      "candle_high": 3287.2,
+      "current_volume": 7246228
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "VAML",
+      "open": 368.05,
+      "day_high": 382.05,
+      "movement": 3.8,
+      "candle_high": 382.05,
+      "current_volume": 3700117
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HINDALCO",
+      "open": 923.6,
+      "day_high": 958.4,
+      "movement": 3.77,
+      "candle_high": 958.4,
+      "current_volume": 11920201
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SBILIFE",
+      "open": 1719.3,
+      "day_high": 1784.0,
+      "movement": 3.76,
+      "candle_high": 1784.0,
+      "current_volume": 1404425
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "BAJFINANCE",
+      "open": 1048.85,
+      "day_high": 1087.75,
+      "movement": 3.71,
+      "candle_high": 1087.75,
+      "current_volume": 8367619
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "SHYAMMETL",
+      "open": 1259.8,
+      "day_high": 1305.0,
+      "movement": 3.59,
+      "candle_high": 1305.0,
+      "current_volume": 1146556
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "ICICIBANK",
+      "open": 1517.1,
+      "day_high": 1571.2,
+      "movement": 3.57,
+      "candle_high": 1571.2,
+      "current_volume": 33589998
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "NTPC",
+      "open": 312.55,
+      "day_high": 323.45,
+      "movement": 3.49,
+      "candle_high": 323.45,
+      "current_volume": 11740511
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "KOTAKBANK",
+      "open": 464.45,
+      "day_high": 480.0,
+      "movement": 3.35,
+      "candle_high": 480.0,
+      "current_volume": 23003056
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "JAINREC",
+      "open": 279.8,
+      "day_high": 289.1,
+      "movement": 3.32,
+      "candle_high": 289.1,
+      "current_volume": 728200
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "HDFCBANK",
+      "open": 763.0,
+      "day_high": 788.25,
+      "movement": 3.31,
+      "candle_high": 788.25,
+      "current_volume": 64990932
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "ICICILIFE",
+      "open": 424.95,
+      "day_high": 438.9,
+      "movement": 3.28,
+      "candle_high": 438.9,
+      "current_volume": 2972819
+    },
+    {
+      "date": "2026-11-06",
+      "symbol": "INDIGO",
+      "open": 5307.3,
+      "day_high": 5476.0,
+      "movement": 3.18,
+      "candle_high": 5476.0,
+      "current_volume": 1093165
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "POKARNA",
+      "open": 711.15,
+      "day_high": 810.4,
+      "movement": 13.96,
+      "candle_high": 810.4,
+      "current_volume": 2012950
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "UNOMINDA",
+      "open": 1221.0,
+      "day_high": 1335.0,
+      "movement": 9.34,
+      "candle_high": 1335.0,
+      "current_volume": 6175897
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "SANGHVIMOV",
+      "open": 354.7,
+      "day_high": 381.95,
+      "movement": 7.68,
+      "candle_high": 381.95,
+      "current_volume": 1045474
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "PIRAMALFIN",
+      "open": 1988.0,
+      "day_high": 2132.0,
+      "movement": 7.24,
+      "candle_high": 2132.0,
+      "current_volume": 754697
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "CYIENTDLM",
+      "open": 765.0,
+      "day_high": 819.95,
+      "movement": 7.18,
+      "candle_high": 819.95,
+      "current_volume": 513343
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "GICRE",
+      "open": 327.75,
+      "day_high": 340.85,
+      "movement": 4.0,
+      "candle_high": 340.85,
+      "current_volume": 848709
+    },
+    {
+      "date": "2026-11-05",
+      "symbol": "KALYANKJIL",
+      "open": 543.3,
+      "day_high": 560.0,
+      "movement": 3.07,
+      "candle_high": 560.0,
+      "current_volume": 5574044
+    },
+    {
       "date": "2026-11-04",
-      "lookback_day": 39
+      "symbol": "DALMIASUG",
+      "open": 420.8,
+      "day_high": 495.0,
+      "movement": 17.63,
+      "candle_high": 495.0,
+      "current_volume": 5588414
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SAREGAMA",
+      "open": 561.7,
+      "day_high": 652.0,
+      "movement": 16.08,
+      "candle_high": 652.0,
+      "current_volume": 21224639
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ICIL",
+      "open": 468.8,
+      "day_high": 535.95,
+      "movement": 14.32,
+      "candle_high": 535.95,
+      "current_volume": 10640501
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "VRLLOG",
+      "open": 297.4,
+      "day_high": 340.0,
+      "movement": 14.32,
+      "candle_high": 340.0,
+      "current_volume": 3939512
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "FAZE3Q",
+      "open": 475.0,
+      "day_high": 541.8,
+      "movement": 14.06,
+      "candle_high": 541.8,
+      "current_volume": 1749935
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HEGAM",
+      "open": 255.01,
+      "day_high": 288.79,
+      "movement": 13.25,
+      "candle_high": 288.79,
+      "current_volume": 20384813
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AEROFLEX",
+      "open": 513.45,
+      "day_high": 570.0,
+      "movement": 11.01,
+      "candle_high": 570.0,
+      "current_volume": 5965005
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AEGISLOG",
+      "open": 1142.9,
+      "day_high": 1259.0,
+      "movement": 10.16,
+      "candle_high": 1259.0,
+      "current_volume": 2674824
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "APOLLO",
+      "open": 398.35,
+      "day_high": 438.0,
+      "movement": 9.95,
+      "candle_high": 438.0,
+      "current_volume": 18105206
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SANGHVIMOV",
+      "open": 324.95,
+      "day_high": 353.55,
+      "movement": 8.8,
+      "candle_high": 353.55,
+      "current_volume": 753236
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "STLTECH",
+      "open": 738.3,
+      "day_high": 797.6,
+      "movement": 8.03,
+      "candle_high": 797.6,
+      "current_volume": 2168541
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "DHOOTTRANS",
+      "open": 1517.9,
+      "day_high": 1637.2,
+      "movement": 7.86,
+      "candle_high": 1637.2,
+      "current_volume": 1742546
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "MARINE",
+      "open": 417.75,
+      "day_high": 449.9,
+      "movement": 7.7,
+      "candle_high": 449.9,
+      "current_volume": 1124336
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "RENTOMOJO",
+      "open": 556.0,
+      "day_high": 598.8,
+      "movement": 7.7,
+      "candle_high": 598.8,
+      "current_volume": 1322502
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LALPATHLAB",
+      "open": 1905.3,
+      "day_high": 2049.0,
+      "movement": 7.54,
+      "candle_high": 2049.0,
+      "current_volume": 729836
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "INDSWFTLAB",
+      "open": 347.5,
+      "day_high": 373.0,
+      "movement": 7.34,
+      "candle_high": 373.0,
+      "current_volume": 669799
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HSCL",
+      "open": 526.5,
+      "day_high": 564.95,
+      "movement": 7.3,
+      "candle_high": 564.95,
+      "current_volume": 3476581
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "JSFB",
+      "open": 379.35,
+      "day_high": 407.0,
+      "movement": 7.29,
+      "candle_high": 407.0,
+      "current_volume": 518938
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDCOPPER",
+      "open": 397.55,
+      "day_high": 426.5,
+      "movement": 7.28,
+      "candle_high": 426.5,
+      "current_volume": 7211328
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ELLEN",
+      "open": 328.0,
+      "day_high": 351.55,
+      "movement": 7.18,
+      "candle_high": 351.55,
+      "current_volume": 537814
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "IIFL",
+      "open": 546.7,
+      "day_high": 585.0,
+      "movement": 7.01,
+      "candle_high": 585.0,
+      "current_volume": 1983610
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LODHA",
+      "open": 1049.3,
+      "day_high": 1122.0,
+      "movement": 6.93,
+      "candle_high": 1122.0,
+      "current_volume": 2271357
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "DIACABS",
+      "open": 361.0,
+      "day_high": 385.85,
+      "movement": 6.88,
+      "candle_high": 385.85,
+      "current_volume": 2392473
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "E2E",
+      "open": 486.1,
+      "day_high": 519.35,
+      "movement": 6.84,
+      "candle_high": 519.35,
+      "current_volume": 2025356
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LCL",
+      "open": 515.2,
+      "day_high": 547.8,
+      "movement": 6.33,
+      "candle_high": 547.8,
+      "current_volume": 906929
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "NAZARA",
+      "open": 399.25,
+      "day_high": 424.0,
+      "movement": 6.2,
+      "candle_high": 424.0,
+      "current_volume": 2300292
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "GOODLUCK",
+      "open": 514.0,
+      "day_high": 545.5,
+      "movement": 6.13,
+      "candle_high": 545.5,
+      "current_volume": 565297
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDZINC",
+      "open": 519.1,
+      "day_high": 550.15,
+      "movement": 5.98,
+      "candle_high": 550.15,
+      "current_volume": 4603711
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "JSWINFRA",
+      "open": 329.4,
+      "day_high": 349.0,
+      "movement": 5.95,
+      "candle_high": 349.0,
+      "current_volume": 2295025
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "PFOCUS",
+      "open": 290.55,
+      "day_high": 307.75,
+      "movement": 5.92,
+      "candle_high": 307.75,
+      "current_volume": 4838788
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ENGINERSIN",
+      "open": 286.1,
+      "day_high": 302.5,
+      "movement": 5.73,
+      "candle_high": 302.5,
+      "current_volume": 4526738
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ENRIN",
+      "open": 2804.5,
+      "day_high": 2963.0,
+      "movement": 5.65,
+      "candle_high": 2963.0,
+      "current_volume": 575311
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "TARIL",
+      "open": 301.55,
+      "day_high": 318.45,
+      "movement": 5.6,
+      "candle_high": 318.45,
+      "current_volume": 2721963
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "OLECTRA",
+      "open": 1008.85,
+      "day_high": 1063.0,
+      "movement": 5.37,
+      "candle_high": 1063.0,
+      "current_volume": 602488
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "GVT&D",
+      "open": 4051.0,
+      "day_high": 4265.0,
+      "movement": 5.28,
+      "candle_high": 4265.0,
+      "current_volume": 768788
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SSWL",
+      "open": 514.25,
+      "day_high": 541.3,
+      "movement": 5.26,
+      "candle_high": 541.3,
+      "current_volume": 887189
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "TITAN",
+      "open": 4520.2,
+      "day_high": 4754.4,
+      "movement": 5.18,
+      "candle_high": 4754.4,
+      "current_volume": 1194308
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "ANANTRAJ",
+      "open": 439.95,
+      "day_high": 462.0,
+      "movement": 5.01,
+      "candle_high": 462.0,
+      "current_volume": 1916255
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "WELCORP",
+      "open": 2312.5,
+      "day_high": 2427.0,
+      "movement": 4.95,
+      "candle_high": 2427.0,
+      "current_volume": 860298
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LTF",
+      "open": 251.36,
+      "day_high": 263.7,
+      "movement": 4.91,
+      "candle_high": 263.7,
+      "current_volume": 5001694
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SUMICHEM",
+      "open": 313.95,
+      "day_high": 328.7,
+      "movement": 4.7,
+      "candle_high": 328.7,
+      "current_volume": 629128
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AUGMONT",
+      "open": 976.3,
+      "day_high": 1021.1,
+      "movement": 4.59,
+      "candle_high": 1021.1,
+      "current_volume": 760105
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "CGPOWER",
+      "open": 804.6,
+      "day_high": 841.45,
+      "movement": 4.58,
+      "candle_high": 841.45,
+      "current_volume": 2570527
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SENCO",
+      "open": 299.0,
+      "day_high": 312.05,
+      "movement": 4.36,
+      "candle_high": 312.05,
+      "current_volume": 785800
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "WAAREEENER",
+      "open": 2308.4,
+      "day_high": 2408.0,
+      "movement": 4.31,
+      "candle_high": 2408.0,
+      "current_volume": 639107
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SCI",
+      "open": 258.79,
+      "day_high": 269.6,
+      "movement": 4.18,
+      "candle_high": 269.6,
+      "current_volume": 2324628
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "SBIFUNDS",
+      "open": 480.25,
+      "day_high": 499.95,
+      "movement": 4.1,
+      "candle_high": 499.95,
+      "current_volume": 1735371
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "MANIPALHOS",
+      "open": 645.95,
+      "day_high": 671.55,
+      "movement": 3.96,
+      "candle_high": 671.55,
+      "current_volume": 1466132
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "KEC",
+      "open": 311.0,
+      "day_high": 322.75,
+      "movement": 3.78,
+      "candle_high": 322.75,
+      "current_volume": 10151703
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "RAMCOCEM",
+      "open": 750.0,
+      "day_high": 777.0,
+      "movement": 3.6,
+      "candle_high": 777.0,
+      "current_volume": 566711
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "RADICO",
+      "open": 4244.0,
+      "day_high": 4396.5,
+      "movement": 3.59,
+      "candle_high": 4396.5,
+      "current_volume": 606382
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "INTELLECT",
+      "open": 514.05,
+      "day_high": 531.8,
+      "movement": 3.45,
+      "candle_high": 531.8,
+      "current_volume": 1123772
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDALCO",
+      "open": 904.85,
+      "day_high": 935.8,
+      "movement": 3.42,
+      "candle_high": 935.8,
+      "current_volume": 5108600
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "LICI",
+      "open": 396.25,
+      "day_high": 409.8,
+      "movement": 3.42,
+      "candle_high": 409.8,
+      "current_volume": 5649962
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "AADHARHFC",
+      "open": 420.1,
+      "day_high": 433.95,
+      "movement": 3.3,
+      "candle_high": 433.95,
+      "current_volume": 807232
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "MAXHEALTH",
+      "open": 898.3,
+      "day_high": 927.15,
+      "movement": 3.21,
+      "candle_high": 927.15,
+      "current_volume": 3746817
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "JYOTICNC",
+      "open": 1008.0,
+      "day_high": 1039.55,
+      "movement": 3.13,
+      "candle_high": 1039.55,
+      "current_volume": 3060304
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "HINDPETRO",
+      "open": 355.35,
+      "day_high": 366.35,
+      "movement": 3.1,
+      "candle_high": 366.35,
+      "current_volume": 3723211
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "UNITDSPR",
+      "open": 1376.9,
+      "day_high": 1419.3,
+      "movement": 3.08,
+      "candle_high": 1419.3,
+      "current_volume": 524362
+    },
+    {
+      "date": "2026-11-04",
+      "symbol": "EMCURE",
+      "open": 2110.1,
+      "day_high": 2174.2,
+      "movement": 3.04,
+      "candle_high": 2174.2,
+      "current_volume": 953919
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "IZMO",
+      "open": 695.2,
+      "day_high": 825.95,
+      "movement": 18.81,
+      "candle_high": 825.95,
+      "current_volume": 2264110
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "AONESTEELS",
+      "open": 355.0,
+      "day_high": 385.0,
+      "movement": 8.45,
+      "candle_high": 385.0,
+      "current_volume": 735504
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "MARICO",
+      "open": 836.65,
+      "day_high": 878.4,
+      "movement": 4.99,
+      "candle_high": 878.4,
+      "current_volume": 12531680
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "BRITANNIA",
+      "open": 4700.3,
+      "day_high": 4930.0,
+      "movement": 4.89,
+      "candle_high": 4930.0,
+      "current_volume": 571419
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "PAYTM",
+      "open": 1651.0,
+      "day_high": 1720.0,
+      "movement": 4.18,
+      "candle_high": 1720.0,
+      "current_volume": 2847578
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "STARHEALTH",
+      "open": 512.9,
+      "day_high": 533.85,
+      "movement": 4.08,
+      "candle_high": 533.85,
+      "current_volume": 501553
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "MENONBE",
+      "open": 309.65,
+      "day_high": 322.05,
+      "movement": 4.0,
+      "candle_high": 322.05,
+      "current_volume": 546869
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "TATACONSUM",
+      "open": 1033.2,
+      "day_high": 1073.0,
+      "movement": 3.85,
+      "candle_high": 1073.0,
+      "current_volume": 2605836
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "EBGNG",
+      "open": 665.95,
+      "day_high": 691.35,
+      "movement": 3.81,
+      "candle_high": 691.35,
+      "current_volume": 606842
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "NESTLEIND",
+      "open": 1202.8,
+      "day_high": 1248.4,
+      "movement": 3.79,
+      "candle_high": 1248.4,
+      "current_volume": 3339553
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "DIACABS",
+      "open": 356.0,
+      "day_high": 367.5,
+      "movement": 3.23,
+      "candle_high": 367.5,
+      "current_volume": 2775276
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "DMART",
+      "open": 3254.7,
+      "day_high": 3359.0,
+      "movement": 3.2,
+      "candle_high": 3359.0,
+      "current_volume": 741739
+    },
+    {
+      "date": "2026-11-03",
+      "symbol": "ICICIGI",
+      "open": 1547.2,
+      "day_high": 1595.4,
+      "movement": 3.12,
+      "candle_high": 1595.4,
+      "current_volume": 804545
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "BOROLTD",
+      "open": 293.8,
+      "day_high": 333.95,
+      "movement": 13.67,
+      "candle_high": 333.95,
+      "current_volume": 8703814
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "POONAWALLA",
+      "open": 454.65,
+      "day_high": 491.2,
+      "movement": 8.04,
+      "candle_high": 491.2,
+      "current_volume": 4512115
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "JKTYRE",
+      "open": 304.75,
+      "day_high": 324.8,
+      "movement": 6.58,
+      "candle_high": 324.8,
+      "current_volume": 826638
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "RELIANCE",
+      "open": 1228.1,
+      "day_high": 1300.0,
+      "movement": 5.85,
+      "candle_high": 1300.0,
+      "current_volume": 73289654
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "KPIGREEN",
+      "open": 273.1,
+      "day_high": 288.9,
+      "movement": 5.79,
+      "candle_high": 288.9,
+      "current_volume": 710052
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "RAYMOND",
+      "open": 1089.2,
+      "day_high": 1142.0,
+      "movement": 4.85,
+      "candle_high": 1142.0,
+      "current_volume": 738670
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "CUPID",
+      "open": 325.7,
+      "day_high": 341.0,
+      "movement": 4.7,
+      "candle_high": 341.0,
+      "current_volume": 16372431
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "TEJASNET",
+      "open": 403.8,
+      "day_high": 421.0,
+      "movement": 4.26,
+      "candle_high": 421.0,
+      "current_volume": 1256067
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "STYLEBAAZA",
+      "open": 355.0,
+      "day_high": 369.7,
+      "movement": 4.14,
+      "candle_high": 369.7,
+      "current_volume": 710768
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "GANDHAR",
+      "open": 250.96,
+      "day_high": 261.23,
+      "movement": 4.09,
+      "candle_high": 261.23,
+      "current_volume": 1099990
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "GMDCLTD",
+      "open": 411.65,
+      "day_high": 427.1,
+      "movement": 3.75,
+      "candle_high": 427.1,
+      "current_volume": 1658245
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "COALINDIA",
+      "open": 395.6,
+      "day_high": 408.0,
+      "movement": 3.13,
+      "candle_high": 408.0,
+      "current_volume": 11357066
+    },
+    {
+      "date": "2026-11-02",
+      "symbol": "HINDCOPPER",
+      "open": 399.85,
+      "day_high": 411.9,
+      "movement": 3.01,
+      "candle_high": 411.9,
+      "current_volume": 4068516
     }
-  ],
-  "coverage_days": 59,
-  "note": "Intraday data requested with explicit dates inside Yahoo Finance's 60-calendar-day limit."
+  ]
 }
